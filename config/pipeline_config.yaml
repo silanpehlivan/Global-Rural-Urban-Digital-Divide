@@ -1,0 +1,99 @@
+# Pipeline configuration - Global Rural-Urban Digital Divide
+# Two run modes share this file:
+#   sample : real Ookla S3 slice (Türkiye + neighbours bbox) + real M-Lab NDT statistics,
+#            runs end-to-end on a laptop (pandas/DuckDB ETL, Spark local[*] for MLlib).
+#   full   : global Ookla 2019Q1-2026Q3 on Spark (s3a://), M-Lab NDT via BigQuery.
+
+project:
+  name: Global-Rural-Urban-Digital-Divide
+  author: "Şilan Pehlivan"
+  course: "Büyük Veri ve Açık Veri Analitiği"
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  cache: data/cache
+  outputs: outputs
+  figures: outputs/figures
+  tables: outputs/tables
+  maps: outputs/maps
+  models: outputs/models
+  canva_assets: deliverables/canva_assets
+
+h3:
+  global_res: 7        # ~5.2 km2 hexagons, global comparison
+  turkey_res: 8        # ~0.74 km2 hexagons, Türkiye detail
+  block_res: 4         # ~1 770 km2 parent hexagons = spatial CV blocks
+
+degurba:               # Eurostat / UN-Habitat Degree of Urbanisation, stage I (1 km grid)
+  urban_centre_density: 1500     # inh./km2
+  urban_centre_min_pop: 50000
+  urban_cluster_density: 300     # inh./km2
+  urban_cluster_min_pop: 5000
+
+ookla:
+  bucket: ookla-open-data
+  https_base: https://ookla-open-data.s3.amazonaws.com
+  s3a_base: s3a://ookla-open-data
+  net_types: [fixed, mobile]
+  first_quarter: "2019Q1"
+  last_quarter: "2026Q3"
+
+mlab:
+  stats_base: https://statistics.measurementlab.net/v0
+  bq_table: measurement-lab.ndt.unified_downloads
+  bq_upload_table: measurement-lab.ndt.unified_uploads
+
+worldpop:
+  base: https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj
+  year: 2020
+
+boundaries:
+  natural_earth_countries: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson
+  gadm_turkey_l1: https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_TUR_1.json
+
+roads:
+  natural_earth_roads: https://naciscdn.org/naturalearth/10m/cultural/ne_10m_roads.zip
+  osm_pbf_turkey: https://download.geofabrik.de/europe/turkey-latest.osm.pbf   # full mode
+
+terrain:
+  terrarium_tiles: https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png
+  zoom: 7
+
+viirs:
+  # VIIRS annual VNL v2.2 requires a free EOG account; drop the GeoTIFF here to use it.
+  local_glob: data/raw/viirs/*.tif
+
+sample:
+  quarters: ["2024Q1", "2026Q3"]
+  join_quarter: "2024Q1"          # last quarter with public M-Lab statistics coverage
+  bbox: [25.5, 35.7, 45.0, 42.3]  # lon_min, lat_min, lon_max, lat_max
+  countries: [TR, GR, BG, GE, AM, AZ, CY, SY, IQ, IR]
+
+full:
+  quarters: "2019Q1..2026Q3"
+  countries: all
+  spark_profile: cluster
+
+models:
+  seed: 42
+  ml:
+    cv_folds: 3
+    gbt: {maxDepth: [3, 5], maxIter: [40, 80]}
+    rf: {numTrees: [60, 120], maxDepth: [6, 10]}
+  cnn:
+    patch: 9
+    epochs: 30
+    batch_size: 256
+    lr: 0.001
+    folds: 5
+  selection:
+    bootstrap: 200
+
+uncertainty:
+  bootstrap: 1000
+  ci: 0.95
+  min_tests_reliable: 10
+
+visualization:
+  dpi: 300

@@ -1,0 +1,39 @@
+# Türkiye Köprüsü - official source registry.
+# Official tables are not machine-downloadable (BTK publishes PDF/Excel reports, TÜİK uses a JS portal).
+# Put the cleaned CSVs at the paths below; the integrator validates the schema and uses them.
+# If a file is missing, the pipeline falls back as described in `fallback` and FLAGS every
+# derived output (column `source_flag`, report footnote) - nothing is silently substituted.
+
+btk:
+  title: "BTK Elektronik Haberleşme Pazarı Raporu - il bazında genişbant abone ve fiber"
+  publisher: "Bilgi Teknolojileri ve İletişim Kurumu (BTK)"
+  url: "https://www.btk.gov.tr/pazar-verileri"
+  local_csv: data/raw/turkey/btk_il_genisbant.csv
+  schema:
+    il_kodu: int            # 1..81 (plaka)
+    yil: int
+    ceyrek: int
+    sabit_genisbant_abone: float
+    fiber_abone: float
+    mobil_genisbant_abone: float
+    fiber_uzunluk_km: float
+    operator: str           # "TOPLAM" or operator name
+  fallback: "placeholder"   # synthetic placeholder clearly flagged as SENTETİK_YER_TUTUCU
+  license: "Resmi kamu verisi - kaynak gösterilerek kullanılır"
+
+tuik_adnks:
+  title: "TÜİK Adrese Dayalı Nüfus Kayıt Sistemi - il/ilçe merkezleri ve belde-köy nüfusu"
+  publisher: "Türkiye İstatistik Kurumu (TÜİK)"
+  url: "https://data.tuik.gov.tr/Kategori/GetKategori?p=Nufus-ve-Demografi-109"
+  local_csv: data/raw/turkey/tuik_adnks_il.csv
+  schema:
+    il_kodu: int
+    yil: int
+    toplam_nufus: float
+    il_ilce_merkezi_nufus: float   # kentsel (idari tanım)
+    belde_koy_nufus: float         # kırsal (idari tanım)
+  fallback: "worldpop_degurba"     # real WorldPop 2020 + DEGURBA estimate, flagged
+  license: "Resmi kamu verisi - kaynak gösterilerek kullanılır"
+
+province_codes:
+  source: "GADM 4.1 ISO_1 (TR-01 ... TR-81)"
