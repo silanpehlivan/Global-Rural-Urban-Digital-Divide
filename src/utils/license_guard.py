@@ -197,7 +197,8 @@ def _stamp_docx(path: Path) -> None:
 
     d = docx.Document(str(path))
     cp = d.core_properties
-    cp.comments = f"{STAMP_KEY}: {NOTICE}"
+    cp.comments = f"{STAMP_KEY}: {LICENSE_ID} - non-commercial, share-alike. {LICENSE_URL}"[:255]
+    cp.subject = ("Derived from Ookla Open Data; M-Lab NDT; WorldPop; GADM; Natural Earth; BTK")[:255]
     cp.keywords = f"{LICENSE_ID}; non-commercial; share-alike"
     d.save(str(path))
 

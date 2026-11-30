@@ -49,3 +49,13 @@ def test_audit_finds_unstamped(tmp_path):
     assert lg.stamp_tree([tmp_path]) == 1
     assert lg.audit([tmp_path])["stamped"].all()
     assert lg.main(["--audit", str(tmp_path)]) == 0
+
+
+def test_docx_core_properties_stamp(tmp_path):
+    import docx
+
+    p = tmp_path / "r.docx"
+    docx.Document().save(str(p))
+    lg.stamp_file(p)
+    assert lg.verify_stamp(p)
+    assert len(docx.Document(str(p)).core_properties.comments) <= 255

@@ -467,10 +467,10 @@
       "observed_share_rural": 0.0676685964037879,
       "observed_share_urban": 0.7672600955275727
     },
-    "Bölge (10 ülke) 2026Q3": {
+    "Bölge (9 ülke) 2026Q3": {
       "table": [
         {
-          "kapsam": "Bölge (10 ülke) 2026Q3",
+          "kapsam": "Bölge (9 ülke) 2026Q3",
           "yontem": "Naif (test ağırlıklı, testli hücreler)",
           "kirsal_mbps": 43.86459617065032,
           "kentsel_mbps": 156.39987757928162,
@@ -481,7 +481,7 @@
           "naif_ucuruma_gore_yanlilik_payi_yuzde": 0.0
         },
         {
-          "kapsam": "Bölge (10 ülke) 2026Q3",
+          "kapsam": "Bölge (9 ülke) 2026Q3",
           "yontem": "Nüfus ağırlıklı (testli hücreler)",
           "kirsal_mbps": 30.166811066213732,
           "kentsel_mbps": 126.50093427905483,
@@ -492,7 +492,7 @@
           "naif_ucuruma_gore_yanlilik_payi_yuzde": -5.836172011919843
         },
         {
-          "kapsam": "Bölge (10 ülke) 2026Q3",
+          "kapsam": "Bölge (9 ülke) 2026Q3",
           "yontem": "IPW (nüfus × 1/ê, gözlenenlere göre)",
           "kirsal_mbps": 26.90061060459752,
           "kentsel_mbps": 102.99006873053136,
@@ -503,7 +503,7 @@
           "naif_ucuruma_gore_yanlilik_payi_yuzde": -2.6778699810302897
         },
         {
-          "kapsam": "Bölge (10 ülke) 2026Q3",
+          "kapsam": "Bölge (9 ülke) 2026Q3",
           "yontem": "Heckman (tüm nüfuslu hücreler, E[y*|X])",
           "kirsal_mbps": 21.692066274491694,
           "kentsel_mbps": 80.10409136308243,

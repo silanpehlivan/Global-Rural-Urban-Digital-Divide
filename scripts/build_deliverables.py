@@ -39,6 +39,7 @@ def render_equation(tex: str, idx: int) -> Path:
     fig.text(0, 0, f"${tex}$", fontsize=15)
     fig.savefig(path, dpi=300, bbox_inches="tight", pad_inches=0.06, transparent=False, facecolor="white")
     plt.close(fig)
+    lg.stamp_file(path)
     return path
 
 
@@ -184,7 +185,13 @@ def build_docx(md_path: Path, out: Path) -> Path:
         elif line.strip() in ("---", "***") or line.strip().startswith("<!--"):
             pass
         elif line.strip():
-            add_inline(doc.add_paragraph(), line.strip())
+            text = re.sub(r"</?(sub|sup|br)\s*/?>", "", line.strip())
+            p = doc.add_paragraph()
+            add_inline(p, text)
+            if line.strip().startswith("<sub>"):
+                for r in p.runs:
+                    r.font.size = Pt(8.5)
+                    r.italic = True
         i += 1
     cp = doc.core_properties
     cp.title = "İnternet Hızında Kırsal-Kentsel Uçurum (Dünya & Türkiye)"

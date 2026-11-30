@@ -323,7 +323,7 @@ def step_selection(ctx: Ctx) -> None:
     cells7 = ctx.load("population_h3_r7")
     B = ctx.cfg["models"]["selection"]["bootstrap"]
     res_all: dict[str, Any] = {}
-    for scope, filt in (("TR", lambda d: d["country_code"] == "TR"), ("Bölge (10 ülke)", lambda d: d["country_code"].notna())):
+    for scope, filt in (("TR", lambda d: d["country_code"] == "TR"), (f"Bölge ({len(ctx.countries)} ülke)", lambda d: d["country_code"].notna())):
         runs = [(ctx.latest, B)] + ([(ctx.join_q, max(B // 2, 50))] if scope == "TR" and ctx.join_q != ctx.latest else [])
         for q, nb in runs:
             d = _cells_with_speed(ctx, cells7[filt(cells7)], agg7, q)
