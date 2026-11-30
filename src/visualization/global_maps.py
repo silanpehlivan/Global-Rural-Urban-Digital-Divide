@@ -18,7 +18,8 @@ from src.visualization.style import (AXIS, BLUE, CLASS_COLORS, INK_2, MUTED, ORA
 
 def _hex_collection(cells: Sequence[str], values: np.ndarray, cmap, norm, ax, lw: float = 0.0) -> PolyCollection:
     polys = [h3_boundary(c) for c in cells]
-    pc = PolyCollection(polys, array=np.asarray(values, float), cmap=cmap, norm=norm, linewidths=lw, edgecolors="none")
+    pc = PolyCollection(polys, array=np.asarray(values, float), cmap=cmap, norm=norm, linewidths=lw, edgecolors="none",
+                        rasterized=True)  # keeps SVGs small: hexes as embedded 300-DPI raster, text stays vector
     ax.add_collection(pc)
     return pc
 

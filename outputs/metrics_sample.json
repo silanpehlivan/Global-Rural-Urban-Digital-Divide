@@ -11,10 +11,10 @@
     "AM": "Ermenistan"
   },
   "timings_s": {
-    "boundaries": 1.6,
-    "population": 3.9,
+    "boundaries": 1.8,
+    "population": 4.7,
     "covariates": 0.6,
-    "figures": 219.8
+    "figures": 136.1
   },
   "covariate_sources": {
     "pop": "WorldPop 2020 1km UNadj",
@@ -977,7 +977,7 @@
     "btk_infra_spearman": -0.25729448961156276
   },
   "license_audit": {
-    "files": 69,
+    "files": 68,
     "unstamped": 0,
     "newly_stamped": 0
   },
