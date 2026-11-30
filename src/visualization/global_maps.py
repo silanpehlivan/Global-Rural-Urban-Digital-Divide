@@ -1,0 +1,158 @@
+"""Global / regional figures: H3 speed and uncertainty maps, country rural-urban gap, inequality, Folium map."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Sequence
+
+import numpy as np
+import pandas as pd
+from matplotlib.collections import PolyCollection
+from matplotlib.colors import LogNorm, Normalize
+
+from src.utils.geo_utils import h3_boundary
+from src.utils.license_guard import save_figure, stamp_file
+from src.visualization.style import (AXIS, BLUE, CLASS_COLORS, INK_2, MUTED, ORANGE, SEQ_BLUE, SEQ_ORANGE, map_axes,
+                                     plt)
+
+
+def _hex_collection(cells: Sequence[str], values: np.ndarray, cmap, norm, ax, lw: float = 0.0) -> PolyCollection:
+    polys = [h3_boundary(c) for c in cells]
+    pc = PolyCollection(polys, array=np.asarray(values, float), cmap=cmap, norm=norm, linewidths=lw, edgecolors="none")
+    ax.add_collection(pc)
+    return pc
+
+
+def _basemap(ax, boundaries, bbox: Sequence[float] | None = None) -> None:
+    if boundaries is not None:
+        boundaries.boundary.plot(ax=ax, color=AXIS, linewidth=0.5, zorder=3)
+    if bbox is not None:
+        ax.set_xlim(bbox[0], bbox[2])
+        ax.set_ylim(bbox[1], bbox[3])
+    map_axes(ax)
+
+
+def h3_speed_map(cells: pd.DataFrame, value_col: str, out: Path, title: str, boundaries=None,
+                 bbox: Sequence[float] | None = None, label: str = "Mbps (nüfus ağırlıklı)", vmin: float = 2,
+                 vmax: float = 300, log: bool = True, cmap=SEQ_BLUE) -> list[Path]:
+    fig, ax = plt.subplots(figsize=(11, 5.2))
+    norm = LogNorm(vmin, vmax) if log else Normalize(vmin, vmax)
+    pc = _hex_collection(cells["h3"], cells[value_col].clip(vmin, vmax), cmap, norm, ax)
+    _basemap(ax, boundaries, bbox)
+    cb = fig.colorbar(pc, ax=ax, shrink=0.7, pad=0.01)
+    cb.set_label(label, color=INK_2)
+    cb.outline.set_visible(False)
+    ax.set_title(title)
+    paths = save_figure(fig, out)
+    plt.close(fig)
+    return paths
+
+
+def uncertainty_map(cells: pd.DataFrame, out: Path, boundaries=None, bbox=None) -> list[Path]:
+    """Relative width of the 95% EB posterior interval per H3 cell (wide = few tests, unreliable)."""
+    return h3_speed_map(cells, "ci_rel_width", out, "Belirsizlik: %95 güven aralığı göreli genişliği (az testli hücreler)",
+                        boundaries, bbox, label="(üst - alt) / tahmin", vmin=0.0, vmax=1.5, log=False, cmap=SEQ_ORANGE)
+
+
+def country_gap_chart(rq1: pd.DataFrame, out: Path, net_type: str, quarter: str, names: dict[str, str]) -> list[Path]:
+    """Dot plot: rural & urban population-weighted speed per country, with the ratio CI as text."""
+    d = rq1[(rq1["net_type"] == net_type) & (rq1["year_quarter"] == quarter)].dropna(subset=["kirsal_mbps"])
+    d = d.sort_values("oran").reset_index(drop=True)
+    fig, ax = plt.subplots(figsize=(8, 0.42 * len(d) + 1.6))
+    y = np.arange(len(d))
+    ax.hlines(y, d["kirsal_mbps"], d["kentsel_mbps"], color=AXIS, linewidth=2, zorder=1)
+    ax.scatter(d["kirsal_mbps"], y, s=64, color=ORANGE, label="Kırsal", zorder=3, edgecolors="white", linewidths=1.5)
+    ax.scatter(d["kentsel_mbps"], y, s=64, color=BLUE, label="Kentsel", zorder=3, edgecolors="white", linewidths=1.5)
+    ax.set_yticks(y, [names.get(c, c) for c in d["country_code"]])
+    ax.set_xscale("log")
+    ax.set_xlabel("İndirme hızı, Mbps (nüfus ağırlıklı, EB-düzeltilmiş; log ölçek)")
+    for i, r in d.iterrows():
+        ax.annotate(f"oran {r['oran']:.2f} [{r['oran_ci_low']:.2f}–{r['oran_ci_high']:.2f}]",
+                    (max(r["kentsel_mbps"], r["kirsal_mbps"]), i), xytext=(8, 0), textcoords="offset points",
+                    va="center", fontsize=7.5, color=INK_2)
+    ax.grid(axis="y", visible=False)
+    ax.legend(loc="upper right", ncols=2)
+    from matplotlib.ticker import FixedLocator, NullFormatter, ScalarFormatter
+    ax.xaxis.set_major_locator(FixedLocator([5, 10, 20, 50, 100, 200, 500]))
+    ax.xaxis.set_major_formatter(ScalarFormatter())
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.set_title(f"Kırsal–kentsel hız uçurumu ülkelere göre ({'sabit' if net_type == 'fixed' else 'mobil'}, {quarter})")
+    ax.set_xlim(right=ax.get_xlim()[1] * 3)
+    paths = save_figure(fig, out)
+    plt.close(fig)
+    return paths
+
+
+def inequality_chart(ineq: pd.DataFrame, out: Path, names: dict[str, str]) -> list[Path]:
+    """Gini per country and the share of Theil inequality that lies *between* rural and urban areas."""
+    d = ineq.sort_values("gini").reset_index(drop=True)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 0.38 * len(d) + 1.8), sharey=True)
+    y = np.arange(len(d))
+    lab = [names.get(c, c) for c in d["country_code"]]
+    axes[0].barh(y, d["gini"], color=BLUE, height=0.6)
+    axes[0].set_yticks(y, lab)
+    axes[0].set_xlabel("Gini katsayısı (nüfus ağırlıklı hız)")
+    axes[0].set_title("Hız eşitsizliği")
+    axes[1].barh(y, d["between_share"] * 100, color=ORANGE, height=0.6)
+    axes[1].set_xlabel("Theil'in kır–kent ARASI payı (%)")
+    axes[1].set_title("Eşitsizliğin ne kadarı kır–kent farkı?")
+    for ax in axes:
+        ax.grid(axis="y", visible=False)
+    for i, v in enumerate(d["gini"]):
+        axes[0].text(v, i, f" {v:.2f}", va="center", fontsize=7.5, color=INK_2)
+    for i, v in enumerate(d["between_share"] * 100):
+        axes[1].text(v, i, f" {v:.0f}%", va="center", fontsize=7.5, color=INK_2)
+    paths = save_figure(fig, out)
+    plt.close(fig)
+    return paths
+
+
+def lorenz_chart(curves: dict[str, tuple[np.ndarray, np.ndarray]], out: Path, title: str) -> list[Path]:
+    fig, ax = plt.subplots(figsize=(5.2, 5))
+    ax.plot([0, 1], [0, 1], color=MUTED, linewidth=1, linestyle="--", label="Tam eşitlik")
+    for (name, (x, y)), col in zip(curves.items(), [ORANGE, BLUE, "#1baf7a"]):
+        ax.plot(x, y, color=col, label=name)
+    ax.set_xlabel("Nüfusun kümülatif payı (yavaştan hızlıya)")
+    ax.set_ylabel("Hız 'kütlesinin' kümülatif payı")
+    ax.legend(loc="upper left")
+    ax.set_title(title)
+    paths = save_figure(fig, out)
+    plt.close(fig)
+    return paths
+
+
+def folium_speed_map(cells: pd.DataFrame, value_col: str, out: Path, center: tuple[float, float] = (39.0, 35.0),
+                     zoom: int = 6, extra_cols: Sequence[str] = ()) -> Path:
+    """Interactive hexagon map (Folium/Leaflet) with tooltip per cell; license footer stamped."""
+    import branca.colormap as bcm
+    import folium
+
+    vals = cells[value_col].clip(2, 300)
+    cmap = bcm.LinearColormap(["#cde2fb", "#86b6ef", "#3987e5", "#1c5cab", "#0d366b"],
+                              vmin=float(np.log10(2)), vmax=float(np.log10(300)))
+    cmap.caption = f"log10 {value_col} (Mbps)"
+    feats = []
+    for c, v, *rest in zip(cells["h3"], vals, *[cells[k] for k in extra_cols]):
+        props = {"h3": c, value_col: round(float(v), 1), **{k: (round(float(x), 2) if isinstance(x, (float, np.floating)) else str(x))
+                                                             for k, x in zip(extra_cols, rest)}}
+        feats.append({"type": "Feature", "properties": props,
+                      "geometry": {"type": "Polygon", "coordinates": [[[round(a, 4), round(b, 4)] for a, b in h3_boundary(c)]]}})
+    m = folium.Map(location=center, zoom_start=zoom, tiles="cartodbpositron")
+    folium.GeoJson({"type": "FeatureCollection", "features": feats},
+                   style_function=lambda f: {"fillColor": cmap(np.log10(max(f["properties"][value_col], 2))),
+                                             "color": "none", "fillOpacity": 0.8},
+                   tooltip=folium.GeoJsonTooltip(fields=["h3", value_col, *extra_cols])).add_to(m)
+    cmap.add_to(m)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    m.save(str(out))
+    stamp_file(out)
+    return out
+
+
+def write_geojson(cells: pd.DataFrame, cols: Sequence[str], out: Path) -> Path:
+    feats = [{"type": "Feature", "properties": {k: (None if pd.isna(r[k]) else (float(r[k]) if isinstance(r[k], (int, float, np.number)) else str(r[k])))
+                                               for k in cols},
+              "geometry": {"type": "Polygon", "coordinates": [[list(p) for p in h3_boundary(r["h3"])]]}}
+             for _, r in cells.iterrows()]
+    out.write_text(json.dumps({"type": "FeatureCollection", "features": feats}), encoding="utf-8")
+    return out

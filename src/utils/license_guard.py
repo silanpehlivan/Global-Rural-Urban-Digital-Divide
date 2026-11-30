@@ -99,7 +99,12 @@ def _json_default(o: Any) -> Any:
 
 def add_figure_footer(fig, text: str = FOOTER_SHORT, fontsize: float = 6.0) -> None:
     """Draw the license footer inside a matplotlib figure (visible stamp)."""
-    fig.text(0.995, 0.004, text, ha="right", va="bottom", fontsize=fontsize, color="#555555", alpha=0.9)
+    # anchored just below the drawn content (tight bbox), so it never overlaps axes and adds no empty band
+    fig.canvas.draw()
+    bb = fig.get_tightbbox(fig.canvas.get_renderer())
+    w, h = fig.get_figwidth(), fig.get_figheight()
+    fig.text(min(bb.x1 / w, 1.0), bb.y0 / h - 0.01, text, ha="right", va="top", fontsize=fontsize,
+             color="#555555", alpha=0.9)
 
 
 def save_figure(fig, path: str | Path, dpi: int = 300, formats: Iterable[str] = ("png", "svg")) -> list[Path]:

@@ -109,17 +109,27 @@ def bootstrap_gap(df: pd.DataFrame, value_col: str, weight_col: str, class_col: 
         return float(np.average(r[value_col], weights=r[weight_col]) / np.average(u[value_col], weights=u[weight_col]))
 
     est = ratio(d)
+    # Vectorised (cluster) bootstrap on sufficient statistics: per cluster, sum(w*v) and sum(w) by class.
+    cl = d[cluster_col].to_numpy() if cluster_col else np.arange(len(d))
+    codes, uniq = pd.factorize(cl)
+    k = len(uniq)
+    wv = (d[value_col] * d[weight_col]).to_numpy(float)
+    w = d[weight_col].to_numpy(float)
+    is_r = (d[class_col] == rural).to_numpy()
+    is_u = (d[class_col] == urban).to_numpy()
+    S = np.zeros((k, 4))
+    np.add.at(S[:, 0], codes[is_r], wv[is_r])
+    np.add.at(S[:, 1], codes[is_r], w[is_r])
+    np.add.at(S[:, 2], codes[is_u], wv[is_u])
+    np.add.at(S[:, 3], codes[is_u], w[is_u])
     boots = np.empty(n_boot)
-    if cluster_col:
-        groups = {k: g for k, g in d.groupby(cluster_col)}
-        keys = np.array(list(groups))
-        for b in range(n_boot):
-            pick = rng.choice(keys, len(keys), replace=True)
-            boots[b] = ratio(pd.concat([groups[k] for k in pick]))
-    else:
-        arr = d.reset_index(drop=True)
-        for b in range(n_boot):
-            boots[b] = ratio(arr.iloc[rng.integers(0, len(arr), len(arr))])
+    chunk = max(1, int(2e7 // max(k, 1)))
+    for start in range(0, n_boot, chunk):
+        b = min(chunk, n_boot - start)
+        counts = rng.multinomial(k, np.full(k, 1.0 / k), size=b).astype(float)
+        T = counts @ S
+        with np.errstate(divide="ignore", invalid="ignore"):
+            boots[start:start + b] = (T[:, 0] / T[:, 1]) / (T[:, 2] / T[:, 3])
     a = (1 - ci) / 2
     lo, hi = np.nanquantile(boots, [a, 1 - a])
     return {"ratio": est, "ci_low": float(lo), "ci_high": float(hi), "gap_pct": (1 - est) * 100,
