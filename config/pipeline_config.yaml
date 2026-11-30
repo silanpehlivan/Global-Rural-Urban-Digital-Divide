@@ -68,7 +68,7 @@ sample:
   quarters: ["2024Q1", "2026Q3"]
   join_quarter: "2024Q1"          # last quarter with public M-Lab statistics coverage
   bbox: [25.5, 35.7, 45.0, 42.3]  # lon_min, lat_min, lon_max, lat_max
-  countries: [TR, GR, BG, GE, AM, AZ, CY, SY, IQ, IR]
+  countries: [TR, GR, BG, GE, AM, AZ, SY, IQ, IR]   # Cyprus lies south of the bbox
 
 full:
   quarters: "2019Q1..2026Q3"

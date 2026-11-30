@@ -31,3 +31,8 @@ Thumbs.db
 .vscode/
 .idea/
 ~$*
+
+# Run logs / scratch
+outputs/*.log
+outputs/metrics_*_partial.json
+outputs/equations/
