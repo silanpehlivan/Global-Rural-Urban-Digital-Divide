@@ -7,8 +7,11 @@
 btk:
   title: "BTK Elektronik Haberleşme Pazarı Raporu - il bazında genişbant abone ve fiber"
   publisher: "Bilgi Teknolojileri ve İletişim Kurumu (BTK)"
-  url: "https://www.btk.gov.tr/pazar-verileri"
-  local_csv: data/raw/turkey/btk_il_genisbant.csv
+  title_bulletin: "Elektronik Haberleşme Sektörüne İlişkin İl Bazında Yıllık İstatistik Bülteni (2020-2025)"
+  url: "https://www.btk.gov.tr/yillik-il-istatistikleri"
+  xlsx_url: "https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/e708565d-ed2c-4863-a0d0-65c5b1755551.xlsx"
+  bulletin_year: 2024           # aligned with the Ookla/M-Lab join quarter (2024Q1); 2025 also available
+  local_csv: data/raw/turkey/btk_il_genisbant.csv   # optional quarterly/operator-level extension
   schema:
     il_kodu: int            # 1..81 (plaka)
     yil: int
@@ -18,7 +21,7 @@ btk:
     mobil_genisbant_abone: float
     fiber_uzunluk_km: float
     operator: str           # "TOPLAM" or operator name
-  fallback: "placeholder"   # synthetic placeholder clearly flagged as SENTETİK_YER_TUTUCU
+  fallback: "none"          # the official Excel bulletin is parsed directly (no synthetic data)
   license: "Resmi kamu verisi - kaynak gösterilerek kullanılır"
 
 tuik_adnks:
