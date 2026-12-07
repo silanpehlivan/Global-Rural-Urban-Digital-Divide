@@ -28,6 +28,7 @@ class Paths:
     maps: Path
     models: Path
     canva_assets: Path
+    results: Path
 
     def ensure(self) -> "Paths":
         for p in self.__dict__.values():
@@ -66,5 +67,10 @@ def quarter_range(spec: str) -> list[str]:
 
 
 def resolve_quarters(cfg: dict[str, Any], mode: str) -> list[str]:
+    """Quarter list for a config section; 'latest' is resolved live against s3://ookla-open-data."""
     spec = cfg[mode]["quarters"]
+    if "latest" in str(spec):
+        from src.etl.live_s3 import resolve_quarter_spec
+
+        return resolve_quarter_spec(spec)
     return quarter_range(spec) if isinstance(spec, str) else list(spec)

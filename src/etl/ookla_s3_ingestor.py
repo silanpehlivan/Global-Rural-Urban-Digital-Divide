@@ -56,19 +56,24 @@ class OoklaS3Ingestor:
     def s3a_url(self, net_type: str, yq: str) -> str:
         return f"{self.s3a_base}/{ookla_key(net_type, *parse_quarter(yq))}"
 
-    # ------------------------------------------------------------------ sample mode (DuckDB)
-    def read_bbox(self, net_type: str, yq: str, bbox: Sequence[float], use_cache: bool = True) -> pd.DataFrame:
-        """Read the tiles of one quarter whose centre falls inside ``bbox`` and normalise them."""
-        tag = "_".join(f"{v:g}" for v in bbox)
-        cache = self.cache_dir / net_type / f"{yq}_{tag}.parquet"
-        if use_cache and cache.exists():
-            raw = pd.read_parquet(cache)
-        else:
-            raw = self._duckdb_bbox_query(self.https_url(net_type, yq), bbox)
-            cache.parent.mkdir(parents=True, exist_ok=True)
-            raw.to_parquet(cache, index=False)
-            log.info("Ookla %s %s: %d tiles in bbox cached -> %s", net_type, yq, len(raw), cache.name)
-        return self.normalize(raw, net_type, yq)
+    # ------------------------------------------------------------------ sample mode (live anonymous S3)
+    def read_bbox(self, net_type: str, yq: str, bbox: Sequence[float], manifest=None, force: bool = False,
+                  engine: str = "duckdb") -> pd.DataFrame:
+        """Fetch the tiles of one quarter inside ``bbox`` live from ``s3://ookla-open-data`` and normalise them.
+
+        Uses :class:`src.etl.live_s3.LiveOoklaClient` (anonymous S3, predicate push-down, ETag-keyed cache)
+        and records rows before/after cleaning in the data manifest.
+        """
+        from src.etl.live_s3 import LiveOoklaClient
+
+        raw = LiveOoklaClient(self.cache_dir, engine).fetch_bbox(net_type, yq, bbox, manifest, force=force)
+        clean = self.normalize(raw, net_type, yq)
+        if manifest is not None:
+            e = manifest.entries[f"ookla/{net_type}/{yq}"]
+            e.rows_clean = len(clean)
+            e.cleaned_share = round(1 - len(clean) / max(len(raw), 1), 6)
+            e.extra["cleaning_rule"] = "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+        return clean
 
     @staticmethod
     def _duckdb_bbox_query(url: str, bbox: Sequence[float]) -> pd.DataFrame:

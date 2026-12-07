@@ -19,6 +19,7 @@ paths:
   maps: outputs/maps
   models: outputs/models
   canva_assets: deliverables/canva_assets
+  results: results                 # single source of truth: metrics_summary.json + data_manifest.json
 
 h3:
   global_res: 7        # ~5.2 km2 hexagons, global comparison
@@ -65,13 +66,18 @@ viirs:
   local_glob: data/raw/viirs/*.tif
 
 sample:
-  quarters: ["2024Q1", "2026Q3"]
+  quarters: ["2024Q1", "latest"]  # "latest" = newest quarter discovered live in s3://ookla-open-data
   join_quarter: "2024Q1"          # last quarter with public M-Lab statistics coverage
   bbox: [25.5, 35.7, 45.0, 42.3]  # lon_min, lat_min, lon_max, lat_max
   countries: [TR, GR, BG, GE, AM, AZ, SY, IQ, IR]   # Cyprus lies south of the bbox
 
+panel:                            # longitudinal layer (live, bbox push-down for every quarter)
+  quarters: "2019Q1..latest"
+  net_types: [fixed, mobile]
+  countries: [TR, GR, GE, AM, IQ]   # comparison countries with enough rural & urban tiles every quarter
+
 full:
-  quarters: "2019Q1..2026Q3"
+  quarters: "2019Q1..latest"
   countries: all
   spark_profile: cluster
 
