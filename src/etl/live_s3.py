@@ -147,6 +147,9 @@ class LiveOoklaClient:
             live = True
             log.info("LIVE s3 %s %s: %d rows in bbox (%.1fs, %s, ETag %s)", net_type, yq, len(raw), info["seconds"],
                      self.engine, meta.etag[:12])
+        prev = manifest.entries.get(f"ookla/{net_type}/{yq}") if manifest is not None else None
+        if prev is not None and prev.fingerprint == meta.etag and prev.live and not live:
+            return raw            # already fetched live earlier in this run (e.g. by the parallel prefetch)
         if manifest is not None:
             manifest.add(ManifestEntry(
                 dataset_id=f"ookla/{net_type}/{yq}", source="Ookla Open Data (Speedtest Intelligence tiles)",
@@ -194,6 +197,21 @@ class LiveOoklaClient:
             flt = pc.is_in(pc.utf8_slice_codeunits(ds.field("quadkey"), 0, 6),
                            value_set=__import__("pyarrow").array(bbox_quadkey_prefixes(bbox, 6)))
         return _exact_bbox(dset.to_table(columns=RAW_COLUMNS, filter=flt).to_pandas(), bbox)
+
+
+def prefetch(jobs: Sequence[tuple[str, str]], bbox: Sequence[float], cache_dir: Path, manifest: DataManifest | None = None,
+             workers: int = 4, engine: str = "duckdb") -> dict[tuple[str, str], int]:
+    """Fetch many (net_type, quarter) objects concurrently. 2019-2022 files hold a single row group, so no
+    predicate can skip bytes there; parallel streams keep the wall-clock time network-bound, not serial."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    client = LiveOoklaClient(Path(cache_dir), engine)
+    out: dict[tuple[str, str], int] = {}
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(client.fetch_bbox, nt, q, bbox, manifest): (nt, q) for nt, q in jobs}
+        for f in as_completed(futs):
+            out[futs[f]] = len(f.result())
+    return out
 
 
 def _exact_bbox(df: pd.DataFrame, bbox: Sequence[float]) -> pd.DataFrame:

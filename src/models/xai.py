@@ -97,11 +97,20 @@ def cnn_attribution_summary(sal: np.ndarray, urban: np.ndarray) -> pd.DataFrame:
     return pd.DataFrame({"Tümü": df.mean(), "Kırsal": df[urban == 0].mean(), "Kentsel": df[urban == 1].mean()})
 
 
+def informative(cams: np.ndarray) -> np.ndarray:
+    """Grad-CAM maps that are not identically zero (all-negative gradients are zeroed by the ReLU)."""
+    return cams.reshape(len(cams), -1).max(axis=1) > 0
+
+
 def centre_focus(cams: np.ndarray, radius: int = 1) -> float:
-    """Share of Grad-CAM mass within ``radius`` pixels of the centre (1 = looks only at the cell itself)."""
+    """Share of Grad-CAM mass within ``radius`` pixels of the centre (1 = looks only at the cell itself),
+    averaged over informative (non-zero) maps."""
+    cams = cams[informative(cams)]
+    if len(cams) == 0:
+        return float("nan")
     c = cams.shape[-1] // 2
     inner = cams[:, c - radius:c + radius + 1, c - radius:c + radius + 1].sum(axis=(1, 2))
-    return float(np.mean(inner / np.clip(cams.sum(axis=(1, 2)), 1e-12, None)))
+    return float(np.mean(inner / cams.sum(axis=(1, 2))))
 
 
 # --------------------------------------------------------------------------- error slices (model card)

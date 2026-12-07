@@ -28,22 +28,33 @@ def block_fold(blocks: Sequence[str], k: int, seed: int = 42) -> np.ndarray:
     return np.array([folds[b] for b in blocks], dtype=int)
 
 
-def target_lag_from(df: pd.DataFrame, cell_col: str, y_col: str, available: np.ndarray, k: int = 1) -> np.ndarray:
-    """Mean target of k-ring neighbours that are in ``available`` (e.g. training cells only)."""
+def target_lag_from(df: pd.DataFrame, cell_col: str, y_col: str, available: np.ndarray, k: int = 1,
+                    block_col: str | None = None) -> np.ndarray:
+    """Mean target of k-ring neighbours that are in ``available`` (e.g. training cells only).
+
+    With ``block_col`` only neighbours in a *different* spatial block count. Training and held-out cells then see
+    the feature in the same way (a held-out block never has same-block training neighbours), which removes the
+    train/test distribution shift that a plain train-only lag would create.
+    """
     src = df.loc[available, [cell_col, y_col]].rename(columns={cell_col: "neighbor"})
     pairs = h3_neighbor_pairs(df[cell_col], k=k).merge(src, on="neighbor", how="inner")
+    if block_col is not None:
+        blk = df.drop_duplicates(cell_col).set_index(cell_col)[block_col]
+        pairs = pairs[pairs["cell"].map(blk).to_numpy() != pairs["neighbor"].map(blk).to_numpy()]
     lag = pairs.groupby("cell")[y_col].mean()
     return df[cell_col].map(lag).to_numpy(float)
 
 
 def build_features(cells: pd.DataFrame, cell_col: str = "h3", y_col: str = "log_speed",
-                   test_mask: np.ndarray | None = None) -> tuple[pd.DataFrame, list[str]]:
-    """Add SLX covariate lags and the train-only target lag. Returns (frame, feature list)."""
+                   test_mask: np.ndarray | None = None, block_col: str | None = "block",
+                   target_k: int = 2) -> tuple[pd.DataFrame, list[str]]:
+    """Add SLX covariate lags and the block-consistent, train-only target lag. Returns (frame, feature list)."""
     d = spatial_lag(cells, cell_col, BASE_FEATURES, k=1)
     for f in BASE_FEATURES:
         d[f"lag_{f}"] = d[f"lag_{f}"].fillna(d[f])
     avail = d[y_col].notna().to_numpy() & (~test_mask if test_mask is not None else True)
-    d["lag_target"] = target_lag_from(d, cell_col, y_col, avail)
+    bc = block_col if block_col in d.columns else None
+    d["lag_target"] = target_lag_from(d, cell_col, y_col, avail, k=target_k if bc else 1, block_col=bc)
     d["has_lag_target"] = d["lag_target"].notna().astype(float)
     d["lag_target"] = d["lag_target"].fillna(np.nanmean(d.loc[avail, y_col]))
     feats = BASE_FEATURES + [f"lag_{f}" for f in BASE_FEATURES] + ["lag_target", "has_lag_target"]

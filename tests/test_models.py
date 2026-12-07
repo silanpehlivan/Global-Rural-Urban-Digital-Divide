@@ -73,7 +73,7 @@ def test_target_lag_uses_only_available_cells():
     df = _cells(3)
     test = np.zeros(len(df), bool)
     test[0] = True                                            # centre cell is test
-    feat, feats = mr.build_features(df, test_mask=test)
+    feat, feats = mr.build_features(df, test_mask=test, block_col=None)
     # the centre's label must not enter any neighbour's lag_target
     ring = [c for c in h3.grid_disk(df["h3"][0], 1) if c != df["h3"][0]]
     manual = []
@@ -83,6 +83,20 @@ def test_target_lag_uses_only_available_cells():
     got = feat.set_index("h3").loc[ring, "lag_target"].to_numpy()
     np.testing.assert_allclose(got, manual)
     assert "lag_target" in feats and len(feats) == 2 * len(mr.BASE_FEATURES) + 2
+
+
+def test_target_lag_is_block_consistent():
+    df = _cells(6)
+    feat, _ = mr.build_features(df, test_mask=np.zeros(len(df), bool), block_col="block", target_k=2)
+    blk = df.set_index("h3")["block"]
+    y = df.set_index("h3")["log_speed"]
+    for c in df["h3"].sample(25, random_state=0):
+        nbs = [n for n in h3.grid_disk(c, 2) if n != c and n in blk.index and blk[n] != blk[c]]
+        got = feat.set_index("h3").loc[c]
+        if nbs:
+            assert got["has_lag_target"] == 1.0 and got["lag_target"] == pytest.approx(y[nbs].mean())
+        else:
+            assert got["has_lag_target"] == 0.0
 
 
 @pytest.mark.slow

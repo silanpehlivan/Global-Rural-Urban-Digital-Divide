@@ -138,7 +138,7 @@ def folium_speed_map(cells: pd.DataFrame, value_col: str, out: Path, center: tup
                                                              for k, x in zip(extra_cols, rest)}}
         feats.append({"type": "Feature", "properties": props,
                       "geometry": {"type": "Polygon", "coordinates": [[[round(a, 4), round(b, 4)] for a, b in h3_boundary(c)]]}})
-    m = folium.Map(location=center, zoom_start=zoom, tiles="cartodbpositron")
+    m = folium.Map(location=center, zoom_start=zoom, tiles="OpenStreetMap")  # key-less basemap
     folium.GeoJson({"type": "FeatureCollection", "features": feats},
                    style_function=lambda f: {"fillColor": cmap(np.log10(max(f["properties"][value_col], 2))),
                                              "color": "none", "fillOpacity": 0.8},
@@ -184,7 +184,8 @@ def panel_ratio_chart(panel: pd.DataFrame, out: Path, names: dict[str, str]) -> 
         ax.set_title("Sabit genişbant" if nt == "fixed" else "Mobil")
         ax.set_xlabel("Yıl")
     axes[0].set_ylabel("Kırsal / kentsel hız oranı (1 = uçurum yok)")
-    axes[1].legend(loc="upper left", fontsize=7.5, ncols=2)
+    h, lab = axes[0].get_legend_handles_labels()
+    fig.legend(h, lab, loc="lower center", ncols=len(lab), bbox_to_anchor=(0.5, -0.06), fontsize=8)
     fig.suptitle("Kır-kent uçurumu zaman içinde (nüfus ağırlıklı, EB; Türkiye için %95 GA bandı)", x=0.01, ha="left",
                  fontsize=11, fontweight="bold")
     paths = save_figure(fig, out)

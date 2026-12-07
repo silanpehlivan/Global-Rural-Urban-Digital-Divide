@@ -22,6 +22,12 @@ def _git_commit() -> str:
         return "unknown"
 
 
+def _exp(v: Any) -> Any:
+    import math
+
+    return math.exp(v) if isinstance(v, (int, float)) else None
+
+
 def _find(rows: list[dict], **kw: Any) -> dict:
     for r in rows:
         if all(r.get(k) == v for k, v in kw.items()):
@@ -60,6 +66,17 @@ def build_summary(m: dict[str, Any], manifest_path: Path, mode: str, quarters: l
         ("rq1_tr_fixed_ratio_join_quarter", tr_fixed_join.get("oran"), "rural/urban", "rq1 table"),
         ("rq2_ookla_over_ndt_ratio", ba.get("ratio"), "x", "outputs/tables/rq2_ookla_vs_ndt_provinces_fixed.csv"),
         ("rq2_n_provinces", ba.get("n"), "provinces", "rq2 table"),
+        ("rq2_ba_ci_low", _exp(ba.get("bias_ci_low")), "x", "rq2"),
+        ("rq2_ba_ci_high", _exp(ba.get("bias_ci_high")), "x", "rq2"),
+        ("rq2_loa_low", _exp(ba.get("loa_low")), "x", "rq2"),
+        ("rq2_loa_high", _exp(ba.get("loa_high")), "x", "rq2"),
+        ("rq2_prop_bias_p", ba.get("prop_p"), "p", "rq2"),
+        ("rq2_ks_d_tr", rq2.get("fixed", {}).get("ks_tr_pooled", {}).get("ks_d"), "D", "rq2"),
+        ("rq2_w1_tr", rq2.get("fixed", {}).get("wasserstein_tr_pooled_log10"), "decades", "rq2"),
+        ("rq2_ndt_ratio_ci_low", eco.get("ndt_ecological", {}).get("ratio_ci_low"), "rural/urban", "rq2"),
+        ("rq2_ndt_ratio_ci_high", eco.get("ndt_ecological", {}).get("ratio_ci_high"), "rural/urban", "rq2"),
+        ("rq2_ookla_ratio_ci_low", eco.get("ookla_ecological", {}).get("ratio_ci_low"), "rural/urban", "rq2"),
+        ("rq2_ookla_ratio_ci_high", eco.get("ookla_ecological", {}).get("ratio_ci_high"), "rural/urban", "rq2"),
         ("rq2_ratio_ookla_ecological", eco.get("ookla_ecological", {}).get("ratio_rural_urban"), "rural/urban", "rq2"),
         ("rq2_ratio_ndt_ecological", eco.get("ndt_ecological", {}).get("ratio_rural_urban"), "rural/urban", "rq2"),
         ("sel_observed_share_rural", sel_tr.get("observed_share_rural"), "share", "selection"),
@@ -99,6 +116,7 @@ def build_summary(m: dict[str, Any], manifest_path: Path, mode: str, quarters: l
                 "panel_quarters": panel.get("quarters"), "timings_s": m.get("timings_s", {})},
         "data": data,
         "key_findings": [{"id": i, "value": v, "unit": u, "source": s} for i, v, u, s in findings],
+        "country_names": m.get("country_names", {}),
         "rq1": m.get("rq1", {}),
         "rq2": rq2,
         "mlab_access": m.get("mlab_access", {}),

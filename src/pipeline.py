@@ -179,10 +179,14 @@ def step_ookla(ctx: Ctx) -> None:
     for q in ctx.quarters:
         for nt in ctx.cfg["ookla"]["net_types"]:
             t = ing.read_bbox(nt, q, ctx.bbox, manifest=ctx.manifest)
+            n_bbox = len(t)
             t = wp.attach_population(t, surface)
             cc = assign_polygons(t["lon"].to_numpy(), t["lat"].to_numpy(), ctx.store["countries"], ["country_code"])
             t["country_code"] = cc["country_code"].to_numpy()
             t = t.dropna(subset=["country_code"])
+            if ctx.manifest is not None:
+                ctx.manifest.entries[f"ookla/{nt}/{q}"].extra["rows_in_study_countries"] = int(len(t))
+                ctx.manifest.entries[f"ookla/{nt}/{q}"].extra["rows_outside_study_countries"] = int(n_bbox - len(t))
             tr = (t["country_code"] == "TR").to_numpy()
             il = assign_polygons(t.loc[tr, "lon"].to_numpy(), t.loc[tr, "lat"].to_numpy(), ctx.store["provinces"],
                                  ["il_kodu", "region_code"])
@@ -305,6 +309,8 @@ def step_methods(ctx: Ctx) -> None:
                       "wasserstein_tr_pooled_log10": w1_tr, "n_provinces": len(jp), "n_countries": len(jc),
                       "share_provinces_ks_p_lt_0_001": float((jp["ks_p"] < 1e-3).mean())}
         reports[scope] = (jp, jc, tr_hist_o, tr_hist_n)
+        jp["oran_ookla_ndt"] = np.exp(jp["log_ratio_median"])
+        jc["oran_ookla_ndt"] = np.exp(jc["log_ratio_median"])
         ctx.table(jp, f"rq2_ookla_vs_ndt_provinces_{scope.replace('+', '_')}")
         ctx.table(jc, f"rq2_ookla_vs_ndt_countries_{scope.replace('+', '_')}")
     # rural/urban ratio under each method (ecological regression on province urban share)
@@ -345,6 +351,12 @@ def _cell_features(ctx: Ctx, cells: pd.DataFrame) -> pd.DataFrame:
 
 def _cells_with_speed(ctx: Ctx, cells: pd.DataFrame, agg: pd.DataFrame, quarter: str, min_pop: float = 5.0) -> pd.DataFrame:
     a = agg[(agg["year_quarter"] == quarter) & (agg["net_type"] == "fixed")][["h3", "tests", "devices", "log_speed", "speed_mbps"]]
+    if a["h3"].duplicated().any():   # border cells aggregated once per country -> merge test-weighted
+        a = a.assign(_lt=a["log_speed"] * a["tests"]).groupby("h3", as_index=False).agg(
+            tests=("tests", "sum"), devices=("devices", "sum"), _lt=("_lt", "sum"))
+        a["log_speed"] = a["_lt"] / a["tests"]
+        a["speed_mbps"] = np.exp(a["log_speed"])
+        a = a.drop(columns="_lt")
     d = cells[cells["population"] >= min_pop].merge(a, on="h3", how="left")
     d["tests"] = d["tests"].fillna(0).astype(int)
     d["devices"] = d["devices"].fillna(0).astype(int)
@@ -400,7 +412,8 @@ def step_cnn(ctx: Ctx) -> None:
     d = _cells_with_speed(ctx, cells8, agg8, ctx.latest, min_pop=10.0)
     obs = d[d["observed"] == 1]
     zero = d[d["observed"] == 0][["h3", "lat", "lon", "population", "il_kodu", "urban_rural"]]
-    res = cnn_blindspot.run_blindspot(ctx.store["stack"], obs, zero, ctx.cfg, seed=ctx.cfg["models"]["seed"], max_train=60000)
+    res = cnn_blindspot.run_blindspot(ctx.store["stack"], obs, zero, ctx.cfg, seed=ctx.cfg["models"]["seed"],
+                                      max_train=int(ctx.cfg["models"]["cnn"].get("max_train", 60000)))
     preds = res.pop("predictions")
     ctx.parquet(preds, "cnn_blindspot_predictions_tr")
     ctx.parquet(res.pop("oof"), "cnn_oof_tr")
@@ -410,6 +423,8 @@ def step_cnn(ctx: Ctx) -> None:
     ctx.store["cnn_scaler"] = res.pop("scaler")
     torch.save(ctx.store["cnn_model"].state_dict(), ctx.paths.models / "cnn_blindspot.pt")
     ctx.store["cnn_obs_full"] = obs[["h3", "lat", "lon", "urban", "tests", "log_speed", "speed_mbps"]].reset_index(drop=True)
+    np.savez(ctx.paths.models / "cnn_scaler.npz", mean=ctx.store["cnn_scaler"].mean, std=ctx.store["cnn_scaler"].std)
+    ctx.parquet(ctx.store["cnn_obs_full"], "cnn_observed_cells_tr")
     pz = preds
     res["blindspot_summary"] = {
         "zero_test_population": float(pz["population"].sum()),
@@ -493,6 +508,12 @@ def step_panel(ctx: Ctx) -> None:
     quarters = resolve_quarters(ctx.cfg, "panel")
     ing = OoklaS3Ingestor.from_config(ctx.cfg, ctx.paths.raw)
     countries = ctx.store["countries"][ctx.store["countries"]["country_code"].isin(pcfg["countries"])]
+    from src.etl.live_s3 import prefetch
+
+    t0 = time.time()
+    got = prefetch([(nt, q) for q in quarters for nt in pcfg["net_types"]], ctx.bbox, ing.cache_dir, ctx.manifest,
+                   workers=int(pcfg.get("workers", 4)))
+    log.info("Panel prefetch: %d objects, %d rows in %.1f min", len(got), sum(got.values()), (time.time() - t0) / 60)
     rows, prov_rows = [], []
     for q in quarters:
         for nt in pcfg["net_types"]:
@@ -583,9 +604,18 @@ def step_xai(ctx: Ctx) -> None:
                                   hp["urban"].to_numpy(int), hp["tests"].to_numpy(int))
             ctx.table(es, f"model_card_error_slices_{name}")
             out["error_slices_mllib"][name] = es.to_dict("records")
+    if "cnn_model" not in ctx.store and (ctx.paths.models / "cnn_blindspot.pt").exists():
+        import torch
+
+        m_ = cnn_blindspot.BlindSpotCNN()
+        m_.load_state_dict(torch.load(ctx.paths.models / "cnn_blindspot.pt"))
+        z = np.load(ctx.paths.models / "cnn_scaler.npz")
+        ctx.store["cnn_model"], ctx.store["cnn_scaler"] = m_, cnn_blindspot.PatchScaler(z["mean"], z["std"])
+        ctx.store["cnn_obs_full"] = ctx.load("cnn_observed_cells_tr")
+        log.info("XAI: CNN loaded from outputs/models (standalone --steps xai)")
     if "cnn_model" in ctx.store:
         model, scaler, obs = ctx.store["cnn_model"], ctx.store["cnn_scaler"], ctx.store["cnn_obs_full"]
-        sub = obs.groupby("urban", group_keys=False).apply(lambda g: g.sample(min(len(g), 2000), random_state=1))
+        sub = pd.concat([g.sample(min(len(g), 2000), random_state=1) for _, g in obs.groupby("urban")])
         X = ctx.store["stack"].patches(sub["lon"].to_numpy(), sub["lat"].to_numpy(), ctx.cfg["models"]["cnn"]["patch"])
         sal = xai.saliency_channels(model, scaler, X)
         summ = xai.cnn_attribution_summary(sal, sub["urban"].to_numpy())
@@ -594,12 +624,14 @@ def step_xai(ctx: Ctx) -> None:
         ctx.table(summ.reset_index(names="kanal"), "xai_cnn_channel_attribution")
         pred = cnn_blindspot.predict_cnn(model, scaler, X)
         pick = []
+        ok_cam = xai.informative(cams)
         for urb in (0, 1):
-            idx = np.flatnonzero(u == urb)
+            idx = np.flatnonzero((u == urb) & ok_cam)
             order = idx[np.argsort(pred[idx])]
             pick += [order[int(len(order) * f)] for f in (0.1, 0.5, 0.9)]
         ctx.store["cnn_xai_examples"] = {"X": X[pick], "cams": cams[pick], "pred": pred[pick],
                                          "obs": sub["speed_mbps"].to_numpy()[pick], "urban": u[pick]}
+        np.savez_compressed(ctx.paths.processed / "xai_cnn_examples.npz", **ctx.store["cnn_xai_examples"])
         oof = ctx.load("cnn_oof_tr").merge(obs[["h3", "urban", "tests"]], on="h3", how="left")
         es = xai.error_slices(oof["y"].to_numpy(float), oof["oof_spatial"].to_numpy(float), oof["urban"].to_numpy(int),
                               oof["tests"].to_numpy(int))
@@ -608,6 +640,8 @@ def step_xai(ctx: Ctx) -> None:
         out["cnn"] = {"n_explained": int(len(X)), "channel_attribution": summ.round(4).to_dict(),
                       "gradcam_centre_focus_rural": xai.centre_focus(cams[u == 0]),
                       "gradcam_centre_focus_urban": xai.centre_focus(cams[u == 1]),
+                      "gradcam_zero_map_share_rural": float(1 - ok_cam[u == 0].mean()),
+                      "gradcam_zero_map_share_urban": float(1 - ok_cam[u == 1].mean()),
                       "error_slices_spatial_cv": es.to_dict("records")}
     ctx.metrics["xai"] = out
 
@@ -643,6 +677,14 @@ def _restore_from_disk(ctx: Ctx) -> None:
         agg8 = ctx.load("h3_r8_speed_tr")
         obs = agg8[(agg8["year_quarter"] == ctx.latest) & (agg8["net_type"] == "fixed")][["h3", "speed_mbps"]]
         ctx.store["cnn_pred"], ctx.store["cnn_obs"] = pred, obs.rename(columns={"speed_mbps": "fixed_mbps"})
+    if "shap_gbt" not in ctx.store and (ctx.paths.processed / "xai_shap_values_GBT.parquet").exists():
+        v = pd.read_parquet(ctx.paths.processed / "xai_shap_values_GBT.parquet").drop(columns=["urban"])
+        sl = pd.read_csv(T / "xai_shap_slices_GBT.csv").set_index("feature")
+        ctx.store["shap_gbt"] = ({"mean_abs": v.abs().mean().sort_values(ascending=False)}, sl)
+    if "cnn_xai_examples" not in ctx.store and (ctx.paths.processed / "xai_cnn_examples.npz").exists():
+        z = np.load(ctx.paths.processed / "xai_cnn_examples.npz")
+        ctx.store["cnn_xai_examples"] = {k: z[k] for k in z.files}
+        ctx.store["cnn_attr"] = pd.read_csv(T / "xai_cnn_channel_attribution.csv").set_index("kanal")
     gj = ctx.paths.maps / "turkey_provinces_tr_ddi.geojson"
     if "tr_gdf" not in ctx.store and gj.exists():
         ctx.store["tr_gdf"] = gpd.read_file(gj)
@@ -830,8 +872,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--mode", choices=["sample", "full"], default="sample")
     ap.add_argument("--steps", nargs="*", default=list(STEPS), choices=list(STEPS))
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--quick", action="store_true",
+                    help="smoke run: tiny model grids / epochs / bootstraps, 2 panel quarters (minutes, not hours)")
     args = ap.parse_args(argv)
     cfg = load_yaml("pipeline_config.yaml")
+    if args.quick:
+        cfg["models"]["ml"] = {"cv_folds": 2, "gbt": {"maxDepth": [3], "maxIter": [10]}, "rf": {"numTrees": [10], "maxDepth": [5]}}
+        cfg["models"]["cnn"].update({"epochs": 2, "folds": 2, "max_train": 3000})
+        cfg["models"]["selection"]["bootstrap"] = 6
+        cfg["uncertainty"]["bootstrap"] = 100
+        cfg["panel"]["quarters"] = ["2019Q1", "latest"]
     paths = get_paths(cfg).ensure()
     get_logger("pipeline", log_file=paths.outputs / f"pipeline_{args.mode}.log")
     if args.mode == "full":

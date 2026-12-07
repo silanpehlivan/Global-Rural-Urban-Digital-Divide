@@ -152,6 +152,10 @@ def sensitivity_chart(delta_tab: pd.DataFrame, rho_tab: pd.DataFrame, tip: float
         ax.annotate(f"uçurum kapanır: ×{np.exp(tip):.1f}", (np.exp(tip), 1.0), xytext=(-8, 8),
                     textcoords="offset points", ha="right", fontsize=8, color=INK_2)
     ax.set_xscale("log")
+    from matplotlib.ticker import FixedLocator, NullFormatter, ScalarFormatter
+    ax.xaxis.set_major_locator(FixedLocator([0.5, 1, 2, 5, 10, 20]))
+    ax.xaxis.set_major_formatter(ScalarFormatter())
+    ax.xaxis.set_minor_formatter(NullFormatter())
     ax.set_xlabel("Testsiz kırsal hücreler, benzer testli hücrelerin kaç katı hızlı? (e^δ)")
     ax.set_ylabel("Kırsal / kentsel oran (tüm nüfus)")
     ax.set_title("δ-duyarlılığı (MNAR devrilme noktası)")
@@ -195,8 +199,8 @@ def cnn_xai_chart(attr: pd.DataFrame, examples: dict, out: Path) -> list[Path]:
     """Channel attribution (gradient x input) and Grad-CAM maps for six example cells."""
     from src.visualization.style import SEQ_BLUE, SEQ_ORANGE
 
-    fig = plt.figure(figsize=(12, 6.4))
-    gs = fig.add_gridspec(2, 7, width_ratios=[2.2, 1, 1, 1, 1, 1, 1], hspace=0.35, wspace=0.25)
+    fig = plt.figure(figsize=(14, 6.6))
+    gs = fig.add_gridspec(2, 7, width_ratios=[2.4, 1, 1, 1, 1, 1, 1], hspace=0.45, wspace=0.45)
     ax = fig.add_subplot(gs[:, 0])
     names = {"pop": "Nüfus", "ntl": "Işık/yapılaşma", "road": "Yol", "elev": "Yükseklik", "slope": "Eğim"}
     a = attr.rename(index=names)
@@ -215,11 +219,12 @@ def cnn_xai_chart(attr: pd.DataFrame, examples: dict, out: Path) -> list[Path]:
         a1.imshow(np.log1p(X[k, 0]), cmap=SEQ_BLUE)
         a1.set_axis_off()
         lab = "Kırsal" if examples["urban"][k] == 0 else "Kentsel"
-        a1.set_title(f"{lab}: nüfus", fontsize=7.5, fontweight="normal", color=INK_2)
+        a1.set_title(f"{lab} · nüfus", fontsize=7.5, fontweight="normal", color=INK_2)
         a2 = fig.add_subplot(gs[r, 2 + 2 * c])
         a2.imshow(cams[k], cmap=SEQ_ORANGE, vmin=0, vmax=1)
         a2.set_axis_off()
-        a2.set_title(f"Grad-CAM · tahmin {np.exp(examples['pred'][k]):.0f} Mbps", fontsize=7.5, fontweight="normal",
+        a2.set_title(f"Grad-CAM
+{np.exp(examples['pred'][k]):.0f} Mbps", fontsize=7.5, fontweight="normal",
                      color=INK_2)
     fig.suptitle("CNN kör nokta modeli neye bakıyor? (Saliency + Grad-CAM, 9×9 km pencere)", x=0.01, ha="left",
                  fontsize=11, fontweight="bold")

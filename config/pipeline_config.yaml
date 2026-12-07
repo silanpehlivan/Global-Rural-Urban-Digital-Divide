@@ -93,6 +93,7 @@ models:
     batch_size: 256
     lr: 0.001
     folds: 5
+    max_train: 60000
   selection:
     bootstrap: 200
 
