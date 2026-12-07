@@ -203,6 +203,7 @@ def build_docx(md_path: Path, out: Path) -> Path:
 
 TEMPLATES = [  # (template, rendered output) - every number comes from results/metrics_summary.json
     (ROOT / "docs" / "templates" / "README.tmpl.md", ROOT / "README.md"),
+    (ROOT / "docs" / "templates" / "PROJECT_GUIDE.tmpl.md", ROOT / "PROJECT_GUIDE.md"),
     (ROOT / "docs" / "templates" / "DATASHEET.tmpl.md", ROOT / "docs" / "DATASHEET.md"),
     (ROOT / "docs" / "templates" / "MODEL_CARD.tmpl.md", ROOT / "docs" / "MODEL_CARD.md"),
     (ROOT / "deliverables" / "templates" / "Akademik_Proje_Raporu.tmpl.md", REPORT_MD),
