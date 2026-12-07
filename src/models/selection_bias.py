@@ -7,11 +7,18 @@ has at least one Ookla test in the quarter; its speed y = log(Mbps) is observed 
 2. **Pop-weighted** - population-weighted mean over observed cells (eq. 1, still S=1 only).
 3. **IPW**         - observed cells re-weighted by w_i = P_i / \hat e(X_i), \hat e = Pr(S=1|X) (logit);
                      corrects selection on *observables*.
-4. **Heckman**     - probit selection equation + inverse Mills ratio
+4. **AIPW**        - doubly robust (Robins, Rotnitzky & Zhao 1994): cross-fitted outcome model m(X)
+                     (gradient boosting) + propensity e(X); consistent if *either* model is right:
+                     psi_i = m(X_i) + S_i / e(X_i) * (y_i - m(X_i)).
+5. **Heckman**     - probit selection equation + inverse Mills ratio
                      \lambda_i = \phi(Z_i\gamma)/\Phi(Z_i\gamma) in the speed equation; the IMR
                      coefficient estimates \rho\sigma_\epsilon (selection on *unobservables*).
                      Exclusion restriction: log population (test *exposure*) enters selection only.
                      E[y*|X] = X\beta is then predicted for *all* populated cells.
+
+``sensitivity_analysis`` asks how strong *unobserved* confounding would have to be to overturn the result:
+(a) delta-adjustment (pattern-mixture / MNAR tipping point): untested cells differ from their MAR prediction by
+    delta on the log scale; (b) a rho-grid for the Heckman selection correlation.
 
 ``frustration_test`` checks the mechanism directly: do cells whose speed is lower than their
 covariates predict generate more tests per device ("people test when the line is bad")?
@@ -41,6 +48,8 @@ class SelectionAnalysis:
     propensity_auc: float
     frustration: dict
     cell_predictions: pd.DataFrame = field(repr=False, default_factory=pd.DataFrame)
+    sensitivity: dict = field(default_factory=dict)
+    aipw: dict = field(default_factory=dict)
 
 
 # --------------------------------------------------------------------------- building blocks
@@ -117,6 +126,92 @@ def frustration_test(df: pd.DataFrame, out_features: Sequence[str] = OUT_FEATURE
                                else "Yavaşlığa bağlı aşırı test kanıtı yok")}
 
 
+def aipw_psi(df: pd.DataFrame, features: Sequence[str], block_col: str = "block", n_folds: int = 3,
+             trim: float = 0.02, seed: int = 0) -> dict:
+    """Cross-fitted AIPW pseudo-outcomes. Folds are spatial blocks, so nuisance models never see the cell's block.
+
+    Returns psi (log scale, one per populated cell), out-of-fold m(X) and e(X), and overlap diagnostics.
+    """
+    from sklearn.ensemble import HistGradientBoostingRegressor
+    from sklearn.linear_model import LogisticRegression
+
+    d = df.reset_index(drop=True)
+    X = _std(d, features).to_numpy()
+    s = d["observed"].to_numpy(int)
+    y = d["log_speed"].fillna(0).to_numpy(float)
+    blocks = pd.factorize(d[block_col])[0]
+    rng = np.random.default_rng(seed)
+    fold_of_block = rng.permutation(np.arange(blocks.max() + 1) % n_folds)
+    fold = fold_of_block[blocks]
+    m = np.zeros(len(d))
+    e = np.zeros(len(d))
+    for k in range(n_folds):
+        tr, te = fold != k, fold == k
+        prop = LogisticRegression(C=10.0, max_iter=2000).fit(X[tr], s[tr])
+        e[te] = prop.predict_proba(X[te])[:, 1]
+        obs_tr = tr & (s == 1)
+        reg = HistGradientBoostingRegressor(max_iter=300, learning_rate=0.06, l2_regularization=1.0,
+                                            random_state=seed).fit(X[obs_tr], y[obs_tr])
+        m[te] = reg.predict(X[te])
+    e_c = np.clip(e, trim, 1 - trim)
+    psi = m + s / e_c * (y - m)
+    return {"psi": psi, "m": m, "e": e, "trimmed_share": float(((e < trim) | (e > 1 - trim)).mean()),
+            "outcome_r2_oof": float(1 - np.mean((y[s == 1] - m[s == 1]) ** 2) / np.var(y[s == 1]))}
+
+
+def _ratio_from_psi(psi: np.ndarray, pop: np.ndarray, urban: np.ndarray) -> dict:
+    return class_geo_means(psi, pop, urban)
+
+
+def sensitivity_analysis(df: pd.DataFrame, m_oof: np.ndarray, heck: dict, sel_features: Sequence[str] = SEL_FEATURES,
+                         out_features: Sequence[str] = OUT_FEATURES,
+                         deltas: Sequence[float] | None = None, rhos: Sequence[float] | None = None) -> dict:
+    """(a) delta tipping point for untested rural cells and (b) Heckman rho-grid; both on the population-weighted
+    rural/urban ratio over *all* populated cells."""
+    d = df.reset_index(drop=True)
+    obs = d["observed"].to_numpy() == 1
+    urban = d["urban"].to_numpy(int)
+    pop = d["population"].to_numpy(float)
+    y = d["log_speed"].to_numpy(float)
+    deltas = np.round(np.arange(-1.0, 3.01, 0.1), 2) if deltas is None else np.asarray(deltas)
+    rows_d = []
+    for dl in deltas:
+        full = np.where(obs, y, m_oof + np.where(urban == 0, dl, 0.0))
+        r = class_geo_means(full, pop, urban)
+        rows_d.append({"delta_log": float(dl), "carpan_exp_delta": float(np.exp(dl)), **r})
+    dtab = pd.DataFrame(rows_d)
+    # tipping point: smallest delta with ratio >= 1 (gap closed); linear interpolation on the grid
+    tip = None
+    above = dtab[dtab["ratio"] >= 1.0]
+    if len(above):
+        j = above.index[0]
+        if j > 0:
+            a, b = dtab.loc[j - 1], dtab.loc[j]
+            tip = float(a["delta_log"] + (1 - a["ratio"]) * (b["delta_log"] - a["delta_log"]) / (b["ratio"] - a["ratio"]))
+        else:
+            tip = float(dtab.loc[j, "delta_log"])
+    # rho grid
+    Z = sm.add_constant(d[list(sel_features)].astype(float), has_constant="add").to_numpy()
+    gamma = np.array(list(heck["gamma"].values()))
+    zg = Z @ gamma
+    lam1 = stats.norm.pdf(zg) / np.clip(stats.norm.cdf(zg), 1e-10, None)
+    lam0 = stats.norm.pdf(zg) / np.clip(1 - stats.norm.cdf(zg), 1e-10, None)
+    Xall = sm.add_constant(d[list(out_features)].astype(float), has_constant="add").to_numpy()
+    sigma = heck["sigma"]
+    rhos = np.round(np.arange(-0.8, 0.81, 0.1), 2) if rhos is None else np.asarray(rhos)
+    rows_r = []
+    for rho in rhos:
+        beta = np.linalg.lstsq(Xall[obs], y[obs] - rho * sigma * lam1[obs], rcond=None)[0]
+        full = np.where(obs, y, Xall @ beta - rho * sigma * lam0)
+        rows_r.append({"rho": float(rho), **class_geo_means(full, pop, urban)})
+    rtab = pd.DataFrame(rows_r)
+    return {"delta_table": dtab, "rho_table": rtab, "tipping_delta_log": tip,
+            "tipping_multiplier": float(np.exp(tip)) if tip is not None else None,
+            "ratio_at_delta0": float(dtab.loc[(dtab["delta_log"]).abs().idxmin(), "ratio"]),
+            "ratio_range_rho": [float(rtab["ratio"].min()), float(rtab["ratio"].max())],
+            "gap_closes_within_rho_grid": bool((rtab["ratio"] >= 1).any())}
+
+
 # --------------------------------------------------------------------------- orchestration
 def _estimates(df: pd.DataFrame, e_hat: np.ndarray, heck: dict) -> dict[str, dict]:
     obs = df["observed"].to_numpy() == 1
@@ -142,6 +237,9 @@ def analyse_selection(cells: pd.DataFrame, n_boot: int = 200, block_col: str = "
     e_hat, auc = fit_propensity(df, sel_features)
     heck = heckman_two_step(df, sel_features, out_features)
     point = _estimates(df, e_hat, heck)
+    aipw = aipw_psi(df, list(dict.fromkeys([*sel_features, *out_features])), block_col, seed=seed)
+    aipw_key = "AIPW (çift sağlam, uzamsal çapraz uydurma)"
+    point[aipw_key] = _ratio_from_psi(aipw["psi"], df["population"].to_numpy(float), df["urban"].to_numpy(int))
 
     rng = np.random.default_rng(seed)
     blocks = df[block_col].to_numpy()
@@ -162,6 +260,8 @@ def analyse_selection(cells: pd.DataFrame, n_boot: int = 200, block_col: str = "
             continue
         for k, v in _estimates(bd, be, bh).items():
             boot_ratio[k].append(v["ratio"])
+        boot_ratio[aipw_key].append(_ratio_from_psi(aipw["psi"][idx], bd["population"].to_numpy(float),
+                                                    bd["urban"].to_numpy(int))["ratio"])
         boot_lambda.append(bh["lambda_coef"])
 
     rows = []
@@ -178,11 +278,15 @@ def analyse_selection(cells: pd.DataFrame, n_boot: int = 200, block_col: str = "
     heck_out = {k: v for k, v in heck.items() if k not in ("pred_all", "imr")}
     heck_out.update({"lambda_se_bootstrap": se_l, "lambda_p_bootstrap": float(2 * stats.norm.sf(abs(z))) if np.isfinite(z) else np.nan,
                      "n_boot_ok": len(boot_lambda)})
-    preds = df[["h3", "population", "urban", "observed"]].assign(e_hat=e_hat, heckman_log_speed=heck["pred_all"],
-                                                                 heckman_mbps=np.exp(heck["pred_all"]))
+    preds = df[["h3", "population", "urban", "observed"]].assign(
+        e_hat=e_hat, heckman_log_speed=heck["pred_all"], heckman_mbps=np.exp(heck["pred_all"]),
+        log_speed=df["log_speed"].to_numpy(), aipw_m=aipw["m"], aipw_e=aipw["e"], aipw_psi=aipw["psi"])
+    sens = sensitivity_analysis(df, aipw["m"], heck, sel_features, out_features)
+    aipw_meta = {k: v for k, v in aipw.items() if k not in ("psi", "m", "e")}
     log.info("Selection analysis: AUC=%.3f, rho=%.3f, lambda=%.3f (boot p=%.3g)", auc, heck["rho"],
              heck["lambda_coef"], heck_out["lambda_p_bootstrap"])
-    return SelectionAnalysis(pd.DataFrame(rows), heck_out, auc, frustration_test(df, out_features), preds)
+    return SelectionAnalysis(pd.DataFrame(rows), heck_out, auc, frustration_test(df, out_features), preds,
+                             sensitivity=sens, aipw=aipw_meta)
 
 
 def simulate_selection(n: int = 20000, rho: float = -0.6, seed: int = 0) -> tuple[pd.DataFrame, dict]:

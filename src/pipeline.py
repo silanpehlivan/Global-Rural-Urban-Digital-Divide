@@ -25,7 +25,8 @@ from src.etl import mlab_bq_extractor as mlab
 from src.etl import partition_writer as pw
 from src.etl import worldpop_weighter as wp
 from src.etl.ookla_s3_ingestor import OoklaS3Ingestor
-from src.models import cnn_blindspot, mllib_regressor, selection_bias
+from src.models import cnn_blindspot, mllib_regressor, selection_bias, xai
+from src.spatial import convergence
 from src.spatial import inequality_metrics as ineq
 from src.spatial import method_divergence as md
 from src.spatial import spatio_temporal_join as sj
@@ -54,6 +55,7 @@ class Ctx:
     countries: list[str]
     store: dict[str, Any] = field(default_factory=dict)
     metrics: dict[str, Any] = field(default_factory=dict)
+    manifest: Any = None                      # src.etl.provenance.DataManifest
 
     @property
     def latest(self) -> str:
@@ -89,6 +91,12 @@ def step_boundaries(ctx: Ctx) -> None:
     gadm = cached_download(ctx.cfg["boundaries"]["gadm_turkey_l1"], ctx.paths.raw / "turkey" / "gadm41_TUR_1.json",
                            min_bytes=100_000)
     ctx.store["provinces"] = pv.load_province_polygons(gadm)
+    if ctx.manifest is not None:
+        ctx.manifest.add_file("boundaries/natural_earth_admin0", "Natural Earth 1:50m admin-0", ne_path,
+                              ctx.cfg["boundaries"]["natural_earth_countries"], "natural_earth")
+        ctx.manifest.add_file("boundaries/gadm41_tur_l1", "GADM 4.1 Türkiye level 1", gadm,
+                              ctx.cfg["boundaries"]["gadm_turkey_l1"], "gadm",
+                              rows_raw=81, rows_clean=81, notes="81 provinces matched to plate codes")
     ctx.metrics["country_names"] = dict(zip(ctx.store["countries"]["country_code"], ctx.store["countries"]["country_name"]))
     log.info("Boundaries: %d countries, %d provinces", len(ctx.store["countries"]), len(ctx.store["provinces"]))
 
@@ -96,6 +104,12 @@ def step_boundaries(ctx: Ctx) -> None:
 def step_population(ctx: Ctx) -> None:
     iso3 = [wp.ISO2_TO_ISO3[c] for c in ctx.countries]
     surface = wp.PopulationSurface.from_worldpop(iso3, ctx.bbox, ctx.cfg, ctx.paths.raw)
+    if ctx.manifest is not None:
+        for c in iso3:
+            f = ctx.paths.raw / "worldpop" / f"{c.lower()}_{ctx.cfg['worldpop']['year']}_1km.tif"
+            if f.exists():
+                ctx.manifest.add_file(f"worldpop/{c}", f"WorldPop {ctx.cfg['worldpop']['year']} 1 km UN-adjusted", f,
+                                      wp.worldpop_url(c, ctx.cfg["worldpop"]["year"], ctx.cfg["worldpop"]["base"]), "worldpop")
     ctx.store["surface"] = surface
     cached = [ctx.paths.processed / f"{n}.parquet" for n in ("population_h3_r7", "population_h3_r8_tr", "population_pixels_tr")]
     if all(p.exists() for p in cached):
@@ -137,6 +151,25 @@ def step_covariates(ctx: Ctx) -> None:
     ctx.store["stack"] = cov.build_stack(ctx.store["surface"], ctx.bbox, ctx.cfg, ctx.paths.raw,
                                          cache=ctx.paths.processed / f"covariates_{ctx.mode}.npz")
     ctx.metrics["covariate_sources"] = ctx.store["stack"].layer_sources
+    if ctx.manifest is not None:
+        from src.etl.provenance import LICENSES, ManifestEntry, files_sha256, utc_from_timestamp
+
+        raw = ctx.paths.raw
+        for did, src_, f, url, lic in (
+                ("covariates/ghsl_built_s_2020", "JRC GHSL built-up surface 2020 (30 arc-sec)",
+                 raw / "ghsl" / "GHS_BUILT_S_E2020_4326_30ss.zip", cov.GHSL_URL, "ghsl"),
+                ("covariates/ne_roads_10m", "Natural Earth 10m roads", raw / "roads" / "ne_10m_roads.zip",
+                 ctx.cfg["roads"]["natural_earth_roads"], "natural_earth")):
+            if f.exists():
+                ctx.manifest.add_file(did, src_, f, url, lic)
+        tiles = sorted((raw / "terrain").glob("*.png"))
+        if tiles:
+            fp, n = files_sha256(tiles)
+            ctx.manifest.add(ManifestEntry(
+                dataset_id="covariates/aws_terrain_tiles", source="AWS Terrain Tiles (terrarium, zoom 7)",
+                uri=ctx.cfg["terrain"]["terrarium_tiles"], access="HTTPS, no key",
+                fetched_at_utc=utc_from_timestamp(max(t.stat().st_mtime for t in tiles)), fingerprint=fp,
+                fingerprint_type="sha256_combined", license=LICENSES["terrain"], notes=f"{n} tiles"))
 
 
 def step_ookla(ctx: Ctx) -> None:
@@ -145,7 +178,7 @@ def step_ookla(ctx: Ctx) -> None:
     frames = []
     for q in ctx.quarters:
         for nt in ctx.cfg["ookla"]["net_types"]:
-            t = ing.read_bbox(nt, q, ctx.bbox)
+            t = ing.read_bbox(nt, q, ctx.bbox, manifest=ctx.manifest)
             t = wp.attach_population(t, surface)
             cc = assign_polygons(t["lon"].to_numpy(), t["lat"].to_numpy(), ctx.store["countries"], ["country_code"])
             t["country_code"] = cc["country_code"].to_numpy()
@@ -246,7 +279,8 @@ def step_methods(ctx: Ctx) -> None:
     q = ctx.join_q
     client = mlab.MLabStatsClient(ctx.cfg["mlab"]["stats_base"], ctx.paths.raw / "mlab")
     provinces = [pv.iso_code(p) for p in pv.PROVINCES]
-    ndt = mlab.fetch_sample_mlab(ctx.countries, provinces, [q], client)
+    ndt, ndt_mode = mlab.fetch_ndt_live(ctx.countries, provinces, [q], client, manifest=ctx.manifest)
+    ctx.metrics["mlab_access"] = ndt_mode
     ctx.parquet(ndt, "mlab_ndt_quarter")
     t = tiles[(tiles["year_quarter"] == q)]
     out: dict[str, Any] = {"quarter": q}
@@ -333,8 +367,12 @@ def step_selection(ctx: Ctx) -> None:
             res_all[key] = {"table": r.table.to_dict("records"), "heckman": r.heckman, "propensity_auc": r.propensity_auc,
                             "frustration": r.frustration, "n_cells": len(d), "observed_share": float(d["observed"].mean()),
                             "observed_share_rural": float(d.loc[d["urban"] == 0, "observed"].mean()),
-                            "observed_share_urban": float(d.loc[d["urban"] == 1, "observed"].mean())}
+                            "observed_share_urban": float(d.loc[d["urban"] == 1, "observed"].mean()),
+                            "aipw": r.aipw,
+                            "sensitivity": {k: v for k, v in r.sensitivity.items() if not k.endswith("_table")}}
             ctx.table(r.table, f"selection_bias_{scope.split()[0]}_{q}")
+            ctx.table(r.sensitivity["delta_table"], f"sensitivity_delta_{scope.split()[0]}_{q}")
+            ctx.table(r.sensitivity["rho_table"], f"sensitivity_rho_{scope.split()[0]}_{q}")
             if scope == "TR" and q == ctx.latest:
                 ctx.store["selection_tr"] = r
                 ctx.parquet(r.cell_predictions, "selection_cell_predictions_tr")
@@ -349,6 +387,9 @@ def step_ml(ctx: Ctx) -> None:
     spark = get_spark("local" if ctx.mode == "sample" else "cluster")
     res = mllib_regressor.train_mllib(spark, d, ctx.cfg)
     ctx.parquet(res.pop("predictions"), "mllib_holdout_predictions")
+    ctx.store["ml_models"] = res.pop("_models")
+    ctx.store["ml_test_features"] = res.pop("_test_features")
+    res.pop("_train_features")
     ctx.store["ml"] = res
     ctx.metrics["mllib"] = res
 
@@ -365,8 +406,10 @@ def step_cnn(ctx: Ctx) -> None:
     ctx.parquet(res.pop("oof"), "cnn_oof_tr")
     ctx.paths.models.mkdir(parents=True, exist_ok=True)
     import torch
-    torch.save(res.pop("model").state_dict(), ctx.paths.models / "cnn_blindspot.pt")
-    res.pop("scaler")
+    ctx.store["cnn_model"] = res.pop("model")
+    ctx.store["cnn_scaler"] = res.pop("scaler")
+    torch.save(ctx.store["cnn_model"].state_dict(), ctx.paths.models / "cnn_blindspot.pt")
+    ctx.store["cnn_obs_full"] = obs[["h3", "lat", "lon", "urban", "tests", "log_speed", "speed_mbps"]].reset_index(drop=True)
     pz = preds
     res["blindspot_summary"] = {
         "zero_test_population": float(pz["population"].sum()),
@@ -393,6 +436,11 @@ def step_turkey(ctx: Ctx) -> None:
     tr_cfg = load_yaml("turkey_sources.yaml")
     gdf = ctx.store["provinces"]
     btk = ti.load_btk(tr_cfg, ctx.paths.raw, tr_cfg["btk"]["bulletin_year"], gdf.set_index("il_kodu")["area_km2"])
+    if ctx.manifest is not None:
+        ctx.manifest.add_file("turkey/btk_il_bulteni", tr_cfg["btk"]["title_bulletin"],
+                              ctx.paths.raw / "turkey" / "btk_il_bulteni.xlsx", tr_cfg["btk"]["xlsx_url"], "btk",
+                              rows_raw=81, rows_clean=int(btk["sabit_genisbant"].notna().sum()),
+                              notes=f"sheet 'İl Bazlı Veri', year {int(btk['btk_yil'].iloc[0])}")
     pixels_tr = ctx.store.get("pixels_tr")
     if pixels_tr is None:
         step_population(ctx)
@@ -434,6 +482,134 @@ def step_turkey(ctx: Ctx) -> None:
         "top10_ddi": g.nlargest(10, "tr_ddi")[["il_adi", "tr_ddi"]].to_dict("records"),
         "bottom5_ddi": g.nsmallest(5, "tr_ddi")[["il_adi", "tr_ddi"]].to_dict("records"),
         "rural_share_source": str(master["rural_share_source"].iloc[0]), "btk_source": str(master["btk_source"].iloc[0])}
+
+
+def step_panel(ctx: Ctx) -> None:
+    """Longitudinal layer 2019Q1..latest: live bbox fetch per quarter, EB, rural/urban ratio with CI, Gini/Theil,
+    province panel for Türkiye, then trend / sigma / beta convergence tests."""
+    from src.spatial.inequality_metrics import gini, theil_decomposition
+
+    pcfg = ctx.cfg["panel"]
+    quarters = resolve_quarters(ctx.cfg, "panel")
+    ing = OoklaS3Ingestor.from_config(ctx.cfg, ctx.paths.raw)
+    countries = ctx.store["countries"][ctx.store["countries"]["country_code"].isin(pcfg["countries"])]
+    rows, prov_rows = [], []
+    for q in quarters:
+        for nt in pcfg["net_types"]:
+            t = ing.read_bbox(nt, q, ctx.bbox, manifest=ctx.manifest)
+            t = wp.attach_population(t, ctx.store["surface"])
+            t["country_code"] = assign_polygons(t["lon"].to_numpy(), t["lat"].to_numpy(), countries,
+                                                ["country_code"])["country_code"].to_numpy()
+            t = t.dropna(subset=["country_code"])
+            t["block"] = h3_parent(t["h3_r7"], ctx.cfg["h3"]["block_res"])
+            t = unc.empirical_bayes_shrink(t, group_cols=("country_code", "urban_rural"))
+            t = t[t["tile_pop"] > 0]
+            for cc, d in t.groupby("country_code"):
+                nb = d.groupby("urban_rural")["block"].nunique()
+                if (d["urban_rural"] == "Kırsal").sum() < 50 or (d["urban_rural"] == "Kentsel").sum() < 50 or nb.min() < 5:
+                    continue
+                g = unc.bootstrap_gap(d, "eb_mbps", "tile_pop", n_boot=300, cluster_col="block", seed=1)
+                dec = theil_decomposition(d["eb_mbps"], d["tile_pop"], d["urban_rural"])
+                r, u = d[d["urban_rural"] == "Kırsal"], d[d["urban_rural"] == "Kentsel"]
+                rows.append({"country_code": cc, "net_type": nt, "year_quarter": q, "n_tiles": len(d),
+                             "tests": int(d["tests"].sum()),
+                             "kirsal_mbps": float(np.average(r["eb_mbps"], weights=r["tile_pop"])),
+                             "kentsel_mbps": float(np.average(u["eb_mbps"], weights=u["tile_pop"])),
+                             "oran": g["ratio"], "oran_ci_low": g["ci_low"], "oran_ci_high": g["ci_high"],
+                             "gini": gini(d["eb_mbps"], d["tile_pop"]), "theil": dec["theil_total"],
+                             "theil_between_share": dec["between_share"]})
+            tr = t[t["country_code"] == "TR"]
+            if len(tr):
+                il = assign_polygons(tr["lon"].to_numpy(), tr["lat"].to_numpy(), ctx.store["provinces"], ["il_kodu"])
+                tr = tr.assign(il_kodu=il["il_kodu"].to_numpy()).dropna(subset=["il_kodu"])
+                for k, d in tr.groupby("il_kodu"):
+                    rec = {"il_kodu": int(k), "net_type": nt, "year_quarter": q,
+                           "genel_mbps": float(np.average(d["eb_mbps"], weights=d["tile_pop"]))}
+                    for cls, lab in (("Kırsal", "kirsal_mbps"), ("Kentsel", "kentsel_mbps")):
+                        s_ = d[d["urban_rural"] == cls]
+                        rec[lab] = float(np.average(s_["eb_mbps"], weights=s_["tile_pop"])) if len(s_) >= 5 else np.nan
+                    prov_rows.append(rec)
+        log.info("Panel %s done (%d country rows so far)", q, len(rows))
+    panel = convergence.panel_long([pd.DataFrame(rows)])
+    prov = pd.DataFrame(prov_rows)
+    conv = convergence.country_convergence(panel)
+    pf = prov[prov["net_type"] == "fixed"]
+    sig_r, sig_r_tr = convergence.sigma_convergence(pf, "kirsal_mbps")
+    sig_g, sig_g_tr = convergence.sigma_convergence(pf, "genel_mbps")
+    beta_r = convergence.beta_convergence(pf, "kirsal_mbps", quarters[0], quarters[-1])
+    beta_g = convergence.beta_convergence(pf, "genel_mbps", quarters[0], quarters[-1])
+    ctx.table(panel, "panel_country_rural_urban_ratio")
+    ctx.table(prov, "panel_turkey_provinces")
+    ctx.table(conv, "panel_convergence_tests")
+    ctx.table(sig_r.merge(sig_g, on="year_quarter", suffixes=("_kirsal", "_genel")), "panel_sigma_convergence_tr")
+    ctx.store["panel"], ctx.store["panel_prov"] = panel, prov
+    ctx.store["panel_sigma"] = (sig_r, sig_g)
+    ctx.metrics["panel"] = {"quarters": [quarters[0], quarters[-1]], "n_quarters": len(quarters),
+                            "countries": pcfg["countries"], "convergence": conv.to_dict("records"),
+                            "sigma_convergence_tr_fixed": {"kirsal": sig_r_tr, "genel": sig_g_tr},
+                            "beta_convergence_tr_fixed": {"kirsal": beta_r, "genel": beta_g}}
+    log.info("Panel: %d country-quarter rows, %d province rows", len(panel), len(prov))
+
+
+def step_xai(ctx: Ctx) -> None:
+    """SHAP for MLlib GBT/RF, saliency + Grad-CAM for the CNN, and rural/urban error slices (model card)."""
+    from pyspark.ml.linalg import Vectors
+
+    out: dict[str, Any] = {}
+    if "ml_models" in ctx.store:
+        feats = ctx.metrics["mllib"]["features"]
+        Xte = ctx.store["ml_test_features"]
+        for name, stage in ctx.store["ml_models"].items():
+            res = xai.shap_mllib(stage, Xte, feats, max_rows=3000, seed=ctx.cfg["models"]["seed"])
+            chk = res["X"].iloc[:200]
+            direct = np.array([stage.predict(Vectors.dense(row)) for row in chk.to_numpy(float)])
+            add_err = float(np.max(np.abs(res["reconstruction"][:200] - direct)))
+            sl = xai.shap_slices(res, Xte["urban"])
+            key = "GBT" if name.startswith("GBT") else "RF"
+            ctx.table(sl.reset_index(names="feature"), f"xai_shap_slices_{key}")
+            ctx.parquet(res["values"].assign(urban=Xte["urban"].reindex(res["values"].index).to_numpy()),
+                        f"xai_shap_values_{key}")
+            out[f"shap_{key}"] = {"n_explained": len(res["X"]), "base_value_log": res["base_value"],
+                                  "base_value_mbps": float(np.exp(res["base_value"])), "additivity_max_abs_err": add_err,
+                                  "mean_abs": res["mean_abs"].round(5).to_dict(),
+                                  "signed_mean_rural": sl["Kırsal"].round(5).to_dict(),
+                                  "signed_mean_urban": sl["Kentsel"].round(5).to_dict()}
+            if key == "GBT":
+                ctx.store["shap_gbt"] = (res, sl)
+        hp = ctx.load("mllib_holdout_predictions")
+        out["error_slices_mllib"] = {}
+        for name in ("GBTRegressor", "RandomForestRegressor"):
+            es = xai.error_slices(hp["log_speed"].to_numpy(float), hp[f"pred_{name}"].to_numpy(float),
+                                  hp["urban"].to_numpy(int), hp["tests"].to_numpy(int))
+            ctx.table(es, f"model_card_error_slices_{name}")
+            out["error_slices_mllib"][name] = es.to_dict("records")
+    if "cnn_model" in ctx.store:
+        model, scaler, obs = ctx.store["cnn_model"], ctx.store["cnn_scaler"], ctx.store["cnn_obs_full"]
+        sub = obs.groupby("urban", group_keys=False).apply(lambda g: g.sample(min(len(g), 2000), random_state=1))
+        X = ctx.store["stack"].patches(sub["lon"].to_numpy(), sub["lat"].to_numpy(), ctx.cfg["models"]["cnn"]["patch"])
+        sal = xai.saliency_channels(model, scaler, X)
+        summ = xai.cnn_attribution_summary(sal, sub["urban"].to_numpy())
+        cams = np.concatenate([xai.grad_cam(model, scaler, X[i:i + 512]) for i in range(0, len(X), 512)])
+        u = sub["urban"].to_numpy()
+        ctx.table(summ.reset_index(names="kanal"), "xai_cnn_channel_attribution")
+        pred = cnn_blindspot.predict_cnn(model, scaler, X)
+        pick = []
+        for urb in (0, 1):
+            idx = np.flatnonzero(u == urb)
+            order = idx[np.argsort(pred[idx])]
+            pick += [order[int(len(order) * f)] for f in (0.1, 0.5, 0.9)]
+        ctx.store["cnn_xai_examples"] = {"X": X[pick], "cams": cams[pick], "pred": pred[pick],
+                                         "obs": sub["speed_mbps"].to_numpy()[pick], "urban": u[pick]}
+        oof = ctx.load("cnn_oof_tr").merge(obs[["h3", "urban", "tests"]], on="h3", how="left")
+        es = xai.error_slices(oof["y"].to_numpy(float), oof["oof_spatial"].to_numpy(float), oof["urban"].to_numpy(int),
+                              oof["tests"].to_numpy(int))
+        ctx.table(es, "model_card_error_slices_CNN")
+        ctx.store["cnn_attr"] = summ
+        out["cnn"] = {"n_explained": int(len(X)), "channel_attribution": summ.round(4).to_dict(),
+                      "gradcam_centre_focus_rural": xai.centre_focus(cams[u == 0]),
+                      "gradcam_centre_focus_urban": xai.centre_focus(cams[u == 1]),
+                      "error_slices_spatial_cv": es.to_dict("records")}
+    ctx.metrics["xai"] = out
 
 
 def _restore_from_disk(ctx: Ctx) -> None:
@@ -551,6 +727,36 @@ def step_figures(ctx: Ctx) -> None:
         del cr
     if "cnn_pred" in ctx.store:
         td.blindspot_map(ctx.store["cnn_pred"], ctx.store["cnn_obs"], ctx.store["provinces"], F / "16_kor_nokta_cnn")
+    # ---- new academic layers
+    T = ctx.paths.tables
+    dpath, rpath = T / f"sensitivity_delta_TR_{ctx.latest}.csv", T / f"sensitivity_rho_TR_{ctx.latest}.csv"
+    if dpath.exists() and rpath.exists():
+        sens = ctx.metrics.get("selection_bias", {}).get(f"TR {ctx.latest}", {}).get("sensitivity", {})
+        naive = next((r["oran_kirsal_kentsel"] for r in ctx.metrics.get("selection_bias", {}).get(f"TR {ctx.latest}", {})
+                      .get("table", []) if r["yontem"].startswith("Naif")), None)
+        bp.sensitivity_chart(pd.read_csv(dpath), pd.read_csv(rpath), sens.get("tipping_delta_log"),
+                             F / "17_duyarlilik_analizi", naive)
+    if "shap_gbt" in ctx.store:
+        res, sl = ctx.store["shap_gbt"]
+        bp.shap_chart(res["mean_abs"], sl, F / "18_shap_mllib")
+    if "cnn_xai_examples" in ctx.store:
+        bp.cnn_xai_chart(ctx.store["cnn_attr"], ctx.store["cnn_xai_examples"], F / "19_cnn_saliency_gradcam")
+    pan = ctx.store.get("panel")
+    if pan is None and (T / "panel_country_rural_urban_ratio.csv").exists():
+        pan = pd.read_csv(T / "panel_country_rural_urban_ratio.csv")
+        ctx.store["panel_prov"] = pd.read_csv(T / "panel_turkey_provinces.csv")
+        sg = pd.read_csv(T / "panel_sigma_convergence_tr.csv")
+        ctx.store["panel_sigma"] = (sg[["year_quarter", "sd_log_kirsal"]].rename(columns={"sd_log_kirsal": "sd_log"}),
+                                    sg[["year_quarter", "sd_log_genel"]].rename(columns={"sd_log_genel": "sd_log"}))
+    if pan is not None and len(pan):
+        gm.panel_ratio_chart(pan, F / "20_panel_kir_kent_orani", names)
+        gm.panel_speed_chart(pan, F / "21_panel_turkiye_hiz")
+        pm = ctx.metrics.get("panel", {})
+        q0, q1 = pm.get("quarters", [None, None])
+        beta = pm.get("beta_convergence_tr_fixed", {}).get("kirsal")
+        if beta and q0:
+            gm.convergence_chart(*ctx.store["panel_sigma"], ctx.store["panel_prov"], q0, q1, beta,
+                                 F / "22_yakinsama_sigma_beta")
 
 
 def step_finalize(ctx: Ctx) -> None:
@@ -563,13 +769,21 @@ def step_finalize(ctx: Ctx) -> None:
     rep = lg.audit([ctx.paths.outputs, canva])
     ctx.metrics["license_audit"] = {"files": len(rep), "unstamped": int((~rep["stamped"]).sum()), "newly_stamped": n}
     lg.write_json(ctx.metrics, ctx.paths.outputs / f"metrics_{ctx.mode}.json")
-    log.info("License audit: %d files, %d unstamped", len(rep), int((~rep["stamped"]).sum()))
+    if ctx.manifest is not None:
+        ctx.manifest.save()
+    from src.utils.metrics_summary import build_summary
+
+    summary = build_summary(ctx.metrics, ctx.paths.results / "data_manifest.json", ctx.mode, ctx.quarters, ctx.join_q)
+    lg.write_json(summary, ctx.paths.results / "metrics_summary.json")
+    log.info("License audit: %d files, %d unstamped; results/metrics_summary.json written", len(rep),
+             int((~rep["stamped"]).sum()))
 
 
 STEPS: dict[str, Callable[[Ctx], None]] = {
     "boundaries": step_boundaries, "population": step_population, "covariates": step_covariates, "ookla": step_ookla,
     "aggregate": step_aggregate, "rq1": step_rq1, "methods": step_methods, "selection": step_selection, "ml": step_ml,
-    "cnn": step_cnn, "turkey": step_turkey, "figures": step_figures, "finalize": step_finalize}
+    "cnn": step_cnn, "xai": step_xai, "turkey": step_turkey, "panel": step_panel, "figures": step_figures,
+    "finalize": step_finalize}
 
 
 # =============================================================================== full mode
@@ -604,7 +818,7 @@ def run_full(cfg: dict[str, Any], paths) -> None:
     tiles = tiles.join(F.broadcast(lookup), on="h3_r7", how="left").withColumn("tile_pop", F.col("population") / F.lit(1.0))
     agg = wp.aggregate_tiles_to_h3_spark(tiles, "h3_r7", ("year_quarter", "net_type", "country_code"))
     pw.write_partitioned_spark(agg, paths.processed / "h3_r7_speed")
-    ndt = mlab.extract_bigquery(plan["quarters"])
+    ndt, _costs = mlab.extract_bigquery(plan["quarters"])
     ndt_agg = sj.aggregate_mlab_tests(ndt, ["h3_r7", "year_quarter"])
     lg.write_parquet(ndt_agg, paths.processed / "mlab_ndt_h3_r7.parquet")
     log.info("Full-mode ingestion finished; run the analysis steps on the aggregated layers.")
@@ -628,10 +842,21 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         run_full(cfg, paths)
         return 0
-    ctx = Ctx("sample", cfg, paths, resolve_quarters(cfg, "sample"), cfg["sample"]["bbox"], cfg["sample"]["countries"])
+    import os
+
+    os.environ.setdefault("LOKY_MAX_CPU_COUNT", str(os.cpu_count() or 4))
+    from src.etl.provenance import DataManifest, utc_now
+
+    quarters = resolve_quarters(cfg, "sample")
+    ctx = Ctx("sample", cfg, paths, quarters, cfg["sample"]["bbox"], cfg["sample"]["countries"])
+    ctx.manifest = DataManifest.open(paths.results / "data_manifest.json")
+    ctx.manifest.run = {"mode": "sample", "started_at_utc": utc_now(), "quarters": quarters, "bbox": ctx.bbox,
+                        "steps": list(args.steps), "latest_quarter_discovered_live": quarters[-1]}
+    log.info("Quarters resolved live against s3://ookla-open-data: %s", quarters)
     needed = list(args.steps)
     # lightweight prerequisites that later steps read from memory
-    pre = ["boundaries"] + (["population", "covariates"] if set(needed) & {"ookla", "selection", "ml", "cnn", "figures", "turkey"} else [])
+    pre = ["boundaries"] + (["population", "covariates"] if set(needed) & {"ookla", "selection", "ml", "cnn", "figures",
+                                                                           "turkey", "panel", "xai"} else [])
     order = [s for s in STEPS if s in set(needed) | set(pre)]
     t0 = time.time()
     for name in order:
@@ -641,6 +866,7 @@ def main(argv: list[str] | None = None) -> int:
         ctx.metrics.setdefault("timings_s", {})[name] = round(time.time() - ts, 1)
     if "finalize" not in order:
         lg.write_json(ctx.metrics, paths.outputs / "metrics_sample_partial.json")
+        ctx.manifest.save()
     log.info("Pipeline finished in %.1f min", (time.time() - t0) / 60)
     return 0
 

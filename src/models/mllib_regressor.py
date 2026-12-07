@@ -92,7 +92,9 @@ def train_mllib(spark, cells: pd.DataFrame, cfg: dict[str, Any], cell_col: str =
     }
     results: dict[str, Any] = {"features": feats, "n_train": int((~is_test).sum()), "n_test": int(is_test.sum()),
                                "validation": f"spatial hold-out ({n_test_folds} block groups) + {mcfg['cv_folds']}-fold block CV"}
-    preds = feat_df.loc[is_test, [cell_col, y_col]].copy()
+    keep = [c for c in (cell_col, y_col, "urban", "tests") if c in feat_df.columns]
+    preds = feat_df.loc[is_test, keep].copy()
+    models: dict[str, Any] = {}
     baseline = float(np.average(feat_df.loc[~is_test, y_col]))
     results["baseline_mean"] = _metrics(preds[y_col].to_numpy(), np.full(len(preds), baseline))
     for name, (est, grid) in grids.items():
@@ -109,9 +111,14 @@ def train_mllib(spark, cells: pd.DataFrame, cfg: dict[str, Any], cell_col: str =
         results[name] = {"metrics": m, "best_params": params, "cv_rmse": [float(x) for x in model.avgMetrics],
                          "feature_importance": dict(sorted(imp.items(), key=lambda kv: -kv[1]))}
         preds[f"pred_{name}"] = p
+        models[name] = stage
         log.info("%s spatial hold-out: R2(log)=%.3f RMSE(log)=%.3f MAE=%.1f Mbps", name, m["r2_log"],
                  m["rmse_log"], m["mae_mbps"])
     train_sdf.unpersist()
     test_sdf.unpersist()
     results["predictions"] = preds
+    # not JSON-serialisable: popped by the pipeline before metrics are written
+    results["_models"] = models
+    results["_test_features"] = feat_df.loc[is_test, [cell_col, *feats]].reset_index(drop=True)
+    results["_train_features"] = feat_df.loc[~is_test, [cell_col, *feats]].reset_index(drop=True)
     return results

@@ -134,3 +134,95 @@ def cv_comparison_chart(rows: pd.DataFrame, out: Path, title: str) -> list[Path]
     paths = save_figure(fig, out)
     plt.close(fig)
     return paths
+
+
+def sensitivity_chart(delta_tab: pd.DataFrame, rho_tab: pd.DataFrame, tip: float | None, out: Path,
+                      naive_ratio: float | None = None) -> list[Path]:
+    """How strong would unobserved confounding have to be to close the rural-urban gap?"""
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.8), sharey=True)
+    ax = axes[0]
+    ax.plot(delta_tab["carpan_exp_delta"], delta_tab["ratio"], color=ORANGE)
+    ax.axhline(1.0, color=MUTED, linewidth=1, linestyle="--")
+    ax.axvline(1.0, color=AXIS, linewidth=1)
+    if naive_ratio is not None:
+        ax.axhline(naive_ratio, color=INK_2, linewidth=1, linestyle=":")
+        ax.text(delta_tab["carpan_exp_delta"].min(), naive_ratio, " naif oran", va="bottom", fontsize=7.5, color=INK_2)
+    if tip is not None:
+        ax.scatter([np.exp(tip)], [1.0], s=60, color=ORANGE, edgecolors="white", linewidths=1.5, zorder=3)
+        ax.annotate(f"uçurum kapanır: ×{np.exp(tip):.1f}", (np.exp(tip), 1.0), xytext=(-8, 8),
+                    textcoords="offset points", ha="right", fontsize=8, color=INK_2)
+    ax.set_xscale("log")
+    ax.set_xlabel("Testsiz kırsal hücreler, benzer testli hücrelerin kaç katı hızlı? (e^δ)")
+    ax.set_ylabel("Kırsal / kentsel oran (tüm nüfus)")
+    ax.set_title("δ-duyarlılığı (MNAR devrilme noktası)")
+    ax = axes[1]
+    ax.plot(rho_tab["rho"], rho_tab["ratio"], color=BLUE)
+    ax.axhline(1.0, color=MUTED, linewidth=1, linestyle="--")
+    ax.axvline(0.0, color=AXIS, linewidth=1)
+    ax.set_xlabel("Varsayılan seçim korelasyonu ρ (Heckman)")
+    ax.set_title("ρ-duyarlılığı")
+    paths = save_figure(fig, out)
+    plt.close(fig)
+    return paths
+
+
+def shap_chart(mean_abs: pd.Series, slices: pd.DataFrame, out: Path, top: int = 10) -> list[Path]:
+    """Global mean |SHAP| and signed mean SHAP for rural vs urban cells (log-speed units)."""
+    s = mean_abs.head(top)[::-1]
+    sl = slices.loc[s.index]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 0.34 * len(s) + 1.6), sharey=True)
+    y = np.arange(len(s))
+    axes[0].barh(y, s.values, color=BLUE, height=0.6)
+    axes[0].set_yticks(y, s.index)
+    axes[0].set_xlabel("Ortalama |SHAP| (log hız)")
+    axes[0].set_title("Küresel etki")
+    axes[1].barh(y - 0.18, sl["Kırsal"], height=0.34, color=ORANGE, label="Kırsal")
+    axes[1].barh(y + 0.18, sl["Kentsel"], height=0.34, color=BLUE, label="Kentsel")
+    axes[1].axvline(0, color=AXIS, linewidth=1)
+    axes[1].set_xlabel("Ortalama SHAP (işaretli; <0 tahmini düşürür)")
+    axes[1].set_title("Kır ve kentte yön")
+    axes[1].legend(loc="lower right")
+    for ax in axes:
+        ax.grid(axis="y", visible=False)
+    fig.suptitle("MLlib GBT: SHAP öznitelik etkileri (uzamsal ayrık test hücreleri)", x=0.01, ha="left",
+                 fontsize=11, fontweight="bold")
+    paths = save_figure(fig, out)
+    plt.close(fig)
+    return paths
+
+
+def cnn_xai_chart(attr: pd.DataFrame, examples: dict, out: Path) -> list[Path]:
+    """Channel attribution (gradient x input) and Grad-CAM maps for six example cells."""
+    from src.visualization.style import SEQ_BLUE, SEQ_ORANGE
+
+    fig = plt.figure(figsize=(12, 6.4))
+    gs = fig.add_gridspec(2, 7, width_ratios=[2.2, 1, 1, 1, 1, 1, 1], hspace=0.35, wspace=0.25)
+    ax = fig.add_subplot(gs[:, 0])
+    names = {"pop": "Nüfus", "ntl": "Işık/yapılaşma", "road": "Yol", "elev": "Yükseklik", "slope": "Eğim"}
+    a = attr.rename(index=names)
+    y = np.arange(len(a))[::-1]
+    ax.barh(y - 0.18, a["Kırsal"] * 100, height=0.34, color=ORANGE, label="Kırsal")
+    ax.barh(y + 0.18, a["Kentsel"] * 100, height=0.34, color=BLUE, label="Kentsel")
+    ax.set_yticks(y, a.index)
+    ax.set_xlabel("Atıf payı (%, |gradyan × girdi|)")
+    ax.set_title("Kanal katkısı")
+    ax.legend(loc="lower right")
+    ax.grid(axis="y", visible=False)
+    X, cams = examples["X"], examples["cams"]
+    for k in range(min(6, len(X))):
+        r, c = divmod(k, 3)
+        a1 = fig.add_subplot(gs[r, 1 + 2 * c])
+        a1.imshow(np.log1p(X[k, 0]), cmap=SEQ_BLUE)
+        a1.set_axis_off()
+        lab = "Kırsal" if examples["urban"][k] == 0 else "Kentsel"
+        a1.set_title(f"{lab}: nüfus", fontsize=7.5, fontweight="normal", color=INK_2)
+        a2 = fig.add_subplot(gs[r, 2 + 2 * c])
+        a2.imshow(cams[k], cmap=SEQ_ORANGE, vmin=0, vmax=1)
+        a2.set_axis_off()
+        a2.set_title(f"Grad-CAM · tahmin {np.exp(examples['pred'][k]):.0f} Mbps", fontsize=7.5, fontweight="normal",
+                     color=INK_2)
+    fig.suptitle("CNN kör nokta modeli neye bakıyor? (Saliency + Grad-CAM, 9×9 km pencere)", x=0.01, ha="left",
+                 fontsize=11, fontweight="bold")
+    paths = save_figure(fig, out)
+    plt.close(fig)
+    return paths

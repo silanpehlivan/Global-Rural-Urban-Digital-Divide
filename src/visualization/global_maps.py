@@ -157,3 +157,93 @@ def write_geojson(cells: pd.DataFrame, cols: Sequence[str], out: Path) -> Path:
              for _, r in cells.iterrows()]
     out.write_text(json.dumps({"type": "FeatureCollection", "features": feats}), encoding="utf-8")
     return out
+
+
+def panel_ratio_chart(panel: pd.DataFrame, out: Path, names: dict[str, str]) -> list[Path]:
+    """Rural/urban ratio per quarter 2019Q1..latest, fixed and mobile, Türkiye with 95% CI band."""
+    from src.spatial.convergence import quarter_time
+    from src.visualization.style import CATEGORICAL, INK_2
+
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.2), sharey=True)
+    order = ["TR"] + [c for c in sorted(panel["country_code"].unique()) if c != "TR"]
+    for ax, nt in zip(axes, ("fixed", "mobile")):
+        d = panel[panel["net_type"] == nt]
+        for i, cc in enumerate(order):
+            g = d[d["country_code"] == cc].sort_values("year_quarter", key=lambda s: s.map(quarter_time))
+            if g.empty:
+                continue
+            t = g["year_quarter"].map(quarter_time)
+            col = CATEGORICAL[i % len(CATEGORICAL)]
+            lw = 2.4 if cc == "TR" else 1.4
+            if cc == "TR":
+                ax.fill_between(t, g["oran_ci_low"], g["oran_ci_high"], color=col, alpha=0.15, linewidth=0)
+            ax.plot(t, g["oran"], color=col, linewidth=lw, label=names.get(cc, cc))
+            ax.annotate(names.get(cc, cc), (t.iloc[-1], g["oran"].iloc[-1]), xytext=(4, 0), textcoords="offset points",
+                        fontsize=7.5, color=INK_2, va="center")
+        ax.axhline(1.0, color=MUTED, linewidth=1, linestyle="--")
+        ax.set_title("Sabit genişbant" if nt == "fixed" else "Mobil")
+        ax.set_xlabel("Yıl")
+    axes[0].set_ylabel("Kırsal / kentsel hız oranı (1 = uçurum yok)")
+    axes[1].legend(loc="upper left", fontsize=7.5, ncols=2)
+    fig.suptitle("Kır-kent uçurumu zaman içinde (nüfus ağırlıklı, EB; Türkiye için %95 GA bandı)", x=0.01, ha="left",
+                 fontsize=11, fontweight="bold")
+    paths = save_figure(fig, out)
+    plt.close(fig)
+    return paths
+
+
+def panel_speed_chart(panel: pd.DataFrame, out: Path, country: str = "TR") -> list[Path]:
+    from src.spatial.convergence import quarter_time
+
+    fig, axes = plt.subplots(1, 2, figsize=(12, 3.8), sharey=True)
+    for ax, nt in zip(axes, ("fixed", "mobile")):
+        g = panel[(panel["net_type"] == nt) & (panel["country_code"] == country)] \
+            .sort_values("year_quarter", key=lambda s: s.map(quarter_time))
+        t = g["year_quarter"].map(quarter_time)
+        ax.plot(t, g["kentsel_mbps"], color=BLUE, label="Kentsel")
+        ax.plot(t, g["kirsal_mbps"], color=ORANGE, label="Kırsal")
+        ax.set_yscale("log")
+        ax.set_title("Sabit" if nt == "fixed" else "Mobil")
+        ax.set_xlabel("Yıl")
+    from matplotlib.ticker import FixedLocator, NullFormatter, ScalarFormatter
+    axes[0].yaxis.set_major_locator(FixedLocator([5, 10, 20, 50, 100, 200, 400]))
+    axes[0].yaxis.set_major_formatter(ScalarFormatter())
+    axes[0].yaxis.set_minor_formatter(NullFormatter())
+    axes[0].set_ylabel("Nüfus ağırlıklı indirme, Mbps (log)")
+    axes[0].legend(loc="upper left")
+    fig.suptitle("Türkiye: kırsal ve kentsel hız 2019–bugün", x=0.01, ha="left", fontsize=11, fontweight="bold")
+    paths = save_figure(fig, out)
+    plt.close(fig)
+    return paths
+
+
+def convergence_chart(sig_r: pd.DataFrame, sig_g: pd.DataFrame, prov: pd.DataFrame, start: str, end: str,
+                      beta: dict, out: Path) -> list[Path]:
+    from src.spatial.convergence import quarter_time
+
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4))
+    ax = axes[0]
+    for d, col, lab in ((sig_r, ORANGE, "Kırsal hız"), (sig_g, BLUE, "Genel hız")):
+        ax.plot(d["year_quarter"].map(quarter_time), d["sd_log"], color=col, label=lab)
+    ax.set_ylabel("İller arası SS(log hız)")
+    ax.set_xlabel("Yıl")
+    ax.set_title("σ-yakınsama (81 il, sabit)")
+    ax.legend()
+    ax = axes[1]
+    pf = prov[prov["net_type"] == "fixed"]
+    a = pf[pf["year_quarter"] == start].set_index("il_kodu")["kirsal_mbps"]
+    b = pf[pf["year_quarter"] == end].set_index("il_kodu")["kirsal_mbps"]
+    d = pd.concat([a.rename("v0"), b.rename("v1")], axis=1).dropna()
+    T = quarter_time(end) - quarter_time(start)
+    g = (np.log(d["v1"]) - np.log(d["v0"])) / T * 100
+    ax.scatter(d["v0"], g, s=30, color=ORANGE, edgecolors="white", linewidths=1)
+    xs = np.linspace(d["v0"].min(), d["v0"].max(), 50)
+    coef = np.polyfit(np.log(d["v0"]), g, 1)
+    ax.plot(xs, np.polyval(coef, np.log(xs)), color=MUTED, linestyle="--", linewidth=1.2)
+    ax.set_xscale("log")
+    ax.set_xlabel(f"{start} kırsal hız (Mbps, log)")
+    ax.set_ylabel("Yıllık log büyüme (%)")
+    ax.set_title(f"β-yakınsama: β = {beta['beta']:.3f} (p = {beta['p_value']:.3f})")
+    paths = save_figure(fig, out)
+    plt.close(fig)
+    return paths
