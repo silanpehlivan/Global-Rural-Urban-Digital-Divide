@@ -201,19 +201,42 @@ def build_docx(md_path: Path, out: Path) -> Path:
     return out
 
 
+TEMPLATES = [  # (template, rendered output) - every number comes from results/metrics_summary.json
+    (ROOT / "docs" / "templates" / "README.tmpl.md", ROOT / "README.md"),
+    (ROOT / "docs" / "templates" / "DATASHEET.tmpl.md", ROOT / "docs" / "DATASHEET.md"),
+    (ROOT / "docs" / "templates" / "MODEL_CARD.tmpl.md", ROOT / "docs" / "MODEL_CARD.md"),
+    (ROOT / "deliverables" / "templates" / "Akademik_Proje_Raporu.tmpl.md", REPORT_MD),
+    (ROOT / "deliverables" / "templates" / "Canva_Sunum_Plani.tmpl.md", DELIV / "Canva_Sunum_Plani.md"),
+]
+
+
+def render_templates() -> dict[str, int]:
+    from src.utils.report_fill import render_document
+
+    used: dict[str, int] = {}
+    for tmpl, out in TEMPLATES:
+        if tmpl.exists():
+            n = render_document(tmpl, out)
+            used[str(out.relative_to(ROOT))] = len(n)
+            print(f"rendered {out.relative_to(ROOT)} ({len(n)} values from results/metrics_summary.json)")
+    return used
+
+
 def main() -> int:
     canva = DELIV / "canva_assets"
     canva.mkdir(parents=True, exist_ok=True)
     for p in sorted((ROOT / "outputs" / "figures").glob("*.png")):
         shutil.copy2(p, canva / p.name)
+    render_templates()
     if REPORT_MD.exists():
         build_docx(REPORT_MD, REPORT_DOCX)
         print("wrote", REPORT_DOCX.relative_to(ROOT))
-    for md in (REPORT_MD, DELIV / "Canva_Sunum_Plani.md"):
+    for md in (REPORT_MD, DELIV / "Canva_Sunum_Plani.md", ROOT / "docs" / "DATASHEET.md", ROOT / "docs" / "MODEL_CARD.md"):
         if md.exists():
             lg.stamp_file(md)
-    n = lg.stamp_tree([canva, DELIV])
-    rep = lg.audit([canva, DELIV, ROOT / "outputs"])
+    n = lg.stamp_tree([canva, DELIV, ROOT / "results"])
+    rep = lg.audit([canva, DELIV, ROOT / "outputs", ROOT / "results", ROOT / "docs" / "DATASHEET.md",
+                    ROOT / "docs" / "MODEL_CARD.md"])
     print(f"license audit: {len(rep)} files, {int((~rep['stamped']).sum())} unstamped (stamped now: {n})")
     return 0 if rep["stamped"].all() else 1
 

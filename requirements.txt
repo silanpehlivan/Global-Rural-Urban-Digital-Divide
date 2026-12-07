@@ -29,10 +29,16 @@ nbformat>=5.9
 nbconvert>=7.16
 ipykernel>=6.29
 
+# Explainability & interactive review panel
+shap>=0.46
+streamlit>=1.40
+
+# Live M-Lab NDT via BigQuery (used automatically when GCP credentials exist; otherwise public API fallback)
+google-cloud-bigquery>=3.20
+db-dtypes>=1.2
+
 # Testing
 pytest>=8.0
 
 # Full (cloud) mode only - optional:
-# google-cloud-bigquery>=3.20   # M-Lab NDT via BigQuery
-# db-dtypes>=1.2
 # pyrosm>=0.6                   # OSM PBF road network
