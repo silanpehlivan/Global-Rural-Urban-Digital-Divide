@@ -663,11 +663,15 @@ def _restore_from_disk(ctx: Ctx) -> None:
 
     from src.models.selection_bias import SelectionAnalysis
 
-    mpath = ctx.paths.outputs / f"metrics_{ctx.mode}.json"
-    if mpath.exists():
-        saved = json.loads(mpath.read_text(encoding="utf-8"))
-        for k, v in saved.items():
-            ctx.metrics.setdefault(k, v)
+    for mpath in (ctx.paths.outputs / f"metrics_{ctx.mode}_partial.json", ctx.paths.outputs / f"metrics_{ctx.mode}.json"):
+        if mpath.exists():   # partial = checkpoint of the latest (possibly interrupted) full run, preferred
+            saved = json.loads(mpath.read_text(encoding="utf-8"))
+            for k, v in saved.items():
+                if k == "timings_s" and isinstance(v, dict):
+                    for step, sec in v.items():
+                        ctx.metrics.setdefault("timings_s", {}).setdefault(step, sec)
+                elif k != "_license":
+                    ctx.metrics.setdefault(k, v)
     T = ctx.paths.tables
     if "methods" not in ctx.store and (T / "rq2_ookla_vs_ndt_provinces_fixed.csv").exists() and "rq2" in ctx.metrics:
         jp = pd.read_csv(T / "rq2_ookla_vs_ndt_provinces_fixed.csv")
@@ -909,9 +913,23 @@ def main(argv: list[str] | None = None) -> int:
     quarters = resolve_quarters(cfg, "sample")
     ctx = Ctx("sample", cfg, paths, quarters, cfg["sample"]["bbox"], cfg["sample"]["countries"])
     ctx.manifest = DataManifest.open(paths.results / "data_manifest.json")
-    ctx.manifest.run = {"mode": "sample", "started_at_utc": utc_now(), "quarters": quarters, "bbox": ctx.bbox,
-                        "steps": list(args.steps), "latest_quarter_discovered_live": quarters[-1]}
+    if "ookla" in args.steps or not ctx.manifest.run:
+        ctx.manifest.run = {"mode": "sample", "started_at_utc": utc_now(), "quarters": quarters, "bbox": ctx.bbox,
+                            "steps": list(args.steps), "latest_quarter_discovered_live": quarters[-1]}
+    else:
+        ctx.manifest.run.setdefault("rerendered_steps", []).append({"at_utc": utc_now(), "steps": list(args.steps)})
     log.info("Quarters resolved live against s3://ookla-open-data: %s", quarters)
+    if "ookla" not in args.steps:
+        # re-render run: load the last full run's metrics BEFORE any checkpoint can overwrite them
+        import json as _json
+
+        for mp in (paths.outputs / "metrics_sample_partial.json", paths.outputs / "metrics_sample.json"):
+            if mp.exists():
+                prev = _json.loads(mp.read_text(encoding="utf-8"))
+                if prev.get("timings_s", {}).get("ookla") is not None:
+                    ctx.metrics.update({k: v for k, v in prev.items() if k != "_license"})
+                    log.info("Re-render: metrics restored from %s", mp.name)
+                    break
     needed = list(args.steps)
     # lightweight prerequisites that later steps read from memory
     pre = ["boundaries"] + (["population", "covariates"] if set(needed) & {"ookla", "selection", "ml", "cnn", "figures",
@@ -923,7 +941,8 @@ def main(argv: list[str] | None = None) -> int:
         log.info("=== step: %s", name)
         STEPS[name](ctx)
         ctx.metrics.setdefault("timings_s", {})[name] = round(time.time() - ts, 1)
-        lg.write_json(ctx.metrics, paths.outputs / "metrics_sample_partial.json")   # checkpoint after every step
+        if "ookla" in args.steps:   # only full runs checkpoint; re-render runs must not clobber the full run's state
+            lg.write_json(ctx.metrics, paths.outputs / "metrics_sample_partial.json")
         ctx.manifest.save()
     if "finalize" not in order:
         lg.write_json(ctx.metrics, paths.outputs / "metrics_sample_partial.json")

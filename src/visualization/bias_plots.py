@@ -223,8 +223,7 @@ def cnn_xai_chart(attr: pd.DataFrame, examples: dict, out: Path) -> list[Path]:
         a2 = fig.add_subplot(gs[r, 2 + 2 * c])
         a2.imshow(cams[k], cmap=SEQ_ORANGE, vmin=0, vmax=1)
         a2.set_axis_off()
-        a2.set_title(f"Grad-CAM
-{np.exp(examples['pred'][k]):.0f} Mbps", fontsize=7.5, fontweight="normal",
+        a2.set_title(f"Grad-CAM\n{np.exp(examples['pred'][k]):.0f} Mbps", fontsize=7.5, fontweight="normal",
                      color=INK_2)
     fig.suptitle("CNN kör nokta modeli neye bakıyor? (Saliency + Grad-CAM, 9×9 km pencere)", x=0.01, ha="left",
                  fontsize=11, fontweight="bold")

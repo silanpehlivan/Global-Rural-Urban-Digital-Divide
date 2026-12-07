@@ -87,6 +87,7 @@ class DataManifest:
         m = cls(path)
         if path.exists():
             raw = json.loads(path.read_text(encoding="utf-8"))
+            m.run = {k: v for k, v in raw.get("run", {}).items() if k not in ("python", "platform")}
             for e in raw.get("datasets", []):
                 m.entries[e["dataset_id"]] = ManifestEntry(**e)
         return m
