@@ -7,30 +7,32 @@
 <br />
 
 <img alt="Python" src="https://img.shields.io/badge/Python%203.13-0ea5e9?style=for-the-badge" />
-<img alt="PySpark MLlib" src="https://img.shields.io/badge/PySpark%20MLlib-0891b2?style=for-the-badge" />
-<img alt="PyTorch CNN" src="https://img.shields.io/badge/PyTorch%20CNN-2563eb?style=for-the-badge" />
-<img alt="Uber H3" src="https://img.shields.io/badge/Uber%20H3-334155?style=for-the-badge" />
+<img alt="Live S3" src="https://img.shields.io/badge/Canl%C4%B1%20S3%20(anonim)-0891b2?style=for-the-badge" />
+<img alt="PySpark MLlib" src="https://img.shields.io/badge/PySpark%20MLlib%20%2B%20SHAP-2563eb?style=for-the-badge" />
+<img alt="PyTorch CNN" src="https://img.shields.io/badge/PyTorch%20CNN%20%2B%20Grad--CAM-334155?style=for-the-badge" />
+<img alt="Streamlit" src="https://img.shields.io/badge/Streamlit%20panel-1baf7a?style=for-the-badge" />
 <img alt="License" src="https://img.shields.io/badge/CC%20BY--NC--SA%204.0-f59e0b?style=for-the-badge" />
 
 <br /><br />
 
-**İnternet hızında kırsal-kentsel uçurumu (Dünya & Türkiye) Ookla Open Data ve M-Lab NDT ile ölçen; seçim yanlılığını nedensel yöntemlerle sınayan büyük veri projesi.**
+**İnternet hızında kırsal-kentsel uçurumu (Dünya & Türkiye) canlı Ookla Open Data ve M-Lab NDT ile ölçen; seçim yanlılığını nedensel yöntemlerle sınayan, denetlenebilir soyağaçlı büyük veri projesi.**
 
-Ookla'nın zoom-16 karolarını H3 altıgenlerine ve WorldPop/DEGURBA kır-kent sınıfına bağlar; nüfus ağırlıklı hızları, az testli karoların belirsizliğini, iki ölçüm yönteminin farkını, testi kimin yaptığından doğan yanlılığı ve Türkiye'de 81 ilin dijital uçurumunu BTK resmî verileriyle birlikte analiz eder.
+`s3://ookla-open-data` kovasına kimlik bilgisi olmadan bağlanır, en güncel çeyreği kendisi bulur, yalnızca sınır kutusundaki karoları predicate push-down ile çeker; her veri setini ETag/SHA-256 parmak iziyle `results/data_manifest.json`'a kaydeder ve tüm sayıları tek doğruluk kaynağı `results/metrics_summary.json`'a yazar.
 
 <br />
 
-**Nüfus ağırlıklı H3 analizi ve belirsizlik haritaları** &nbsp; · &nbsp; **IPW + Heckman ile "kırsalda internet yavaş" çürütme motoru** &nbsp; · &nbsp; **TR-DDI, BTK tutarlılığı ve Moran's I**
+**Canlı veri ve soyağacı** &nbsp; · &nbsp; **IPW · AIPW · Heckman · duyarlılık analizi** &nbsp; · &nbsp; **SHAP · Grad-CAM · 2019–bugün yakınsama** &nbsp; · &nbsp; **Streamlit inceleme paneli**
 
 <br /><br />
 
 [![Projeyi keşfet](https://img.shields.io/badge/PROJEYİ_KEŞFET-0891b2?style=for-the-badge)](https://github.com/silanpehlivan/Global-Rural-Urban-Digital-Divide/tree/main)
 [![Rapor](https://img.shields.io/badge/AKADEMİK_RAPOR-334155?style=for-the-badge)](deliverables/Akademik_Proje_Raporu.md)
-[![Pano](https://img.shields.io/badge/TÜRKİYE_PANOSU-2563eb?style=for-the-badge)](outputs/maps/turkiye_dijital_ucurum_panosu.html)
+[![Datasheet](https://img.shields.io/badge/DATASHEET-2563eb?style=for-the-badge)](docs/DATASHEET.md)
+[![Model card](https://img.shields.io/badge/MODEL_CARD-1baf7a?style=for-the-badge)](docs/MODEL_CARD.md)
 
 <br />
 
-<sub>Büyük Veri ve Açık Veri Analitiği ders projesi · Ookla × M-Lab × WorldPop × BTK · Spark + PyTorch · SKA 9.c & 10.2</sub>
+<sub>Büyük Veri ve Açık Veri Analitiği ders projesi · Ookla × M-Lab × WorldPop × BTK · Spark + PyTorch · SKA 9.c & 10.2 · commit 7c4b4df</sub>
 
 </div>
 
@@ -38,113 +40,132 @@ Ookla'nın zoom-16 karolarını H3 altıgenlerine ve WorldPop/DEGURBA kır-kent 
 
 ## İçindekiler
 
-1. [Özet](#özet)
+1. [Hoca için 3 dakikalık inceleme](#hoca-için-3-dakikalık-inceleme)
 2. [Araştırma soruları ve SKA bağlamı](#araştırma-soruları-ve-ska-bağlamı)
-3. [Temel bulgular (sample modu)](#temel-bulgular-sample-modu)
+3. [Temel bulgular](#temel-bulgular)
 4. [Sistem mimarisi](#sistem-mimarisi)
-5. [Veri kaynakları ve lisanslar](#veri-kaynakları-ve-lisanslar)
-6. [Kurulum ve çalıştırma](#kurulum-ve-çalıştırma)
-7. [Modül detayları](#modül-detayları)
-8. [Çıktılar ve teslimatlar](#çıktılar-ve-teslimatlar)
-9. [Metodolojik sınırlılıklar](#metodolojik-sınırlılıklar)
-10. [Lisans ve akademik atıf](#lisans-ve-akademik-atıf)
+5. [Canlı veri ve denetlenebilir soyağacı](#canlı-veri-ve-denetlenebilir-soyağacı)
+6. [Veri kaynakları ve lisanslar](#veri-kaynakları-ve-lisanslar)
+7. [Kurulum ve çalıştırma](#kurulum-ve-çalıştırma)
+8. [Modül detayları](#modül-detayları)
+9. [Çıktılar ve teslimatlar](#çıktılar-ve-teslimatlar)
+10. [Metodolojik sınırlılıklar](#metodolojik-sınırlılıklar)
+11. [Lisans ve akademik atıf](#lisans-ve-akademik-atıf)
 
-## Özet
+## Hoca için 3 dakikalık inceleme
 
-Bu depo; kullanıcı başlatımlı hız testlerinden (Ookla Speedtest®) ve farklı yöntemli M-Lab NDT ölçümlerinden kırsal-kentsel internet hızı uçurumunu hesaplayan, uçtan uca çalışan ve test edilmiş bir mühendislik projesidir. İki çalışma modu vardır:
+```powershell
+.venv\Scripts\python.exe -m streamlit run app/dashboard.py
+```
 
-| Mod | Ne yapar | Nerede çalışır |
-|---|---|---|
-| `--mode sample` | **Gerçek** Ookla S3 verisi (Türkiye + 8 komşu ülke kutusu, 2024Q1 ve 2026Q3, sabit+mobil, 269 748 karo, 3,6 milyon test), **gerçek** M-Lab NDT istatistikleri (ülke + 81 il), **gerçek** BTK il bülteni (2024), WorldPop, GHSL, Natural Earth, AWS arazi karoları | Dizüstü bilgisayar (16 çekirdek, 32 GB RAM, ~80 dk; Spark `local[*]`) |
-| `--mode full` | 2019Q1–2026Q3 küresel Ookla (62 dosya, `s3a://`), M-Lab test düzeyi BigQuery, Spark kümesi | EMR / Dataproc + GCP kimlik bilgileri |
+| Sekme | Ne gösterir |
+|---|---|
+| 🛰️ **Canlı S3 & Soyağacı** | Kovadaki en güncel çeyreği anlık sorgular, Türkiye kutusunu tek tıkla canlı çeker ve `data_manifest.json`'ı (URI, UTC zaman, ETag, satır, temizlenen pay, lisans) tablo olarak gösterir |
+| 🌍 **Küresel & Yöntem Farkı** | Ülke/çeyrek filtreli nüfus ağırlıklı uçurum, 2019–bugün panel, Ookla vs M-Lab Bland-Altman ve dağılım karşılaştırması |
+| ⚖️ **Seçim Yanlılığı Laboratuvarı** | Naif / nüfus / IPW / AIPW / Heckman oranları ve GA'ları; δ kaydırıcısıyla gözlenmeyen karıştırıcı senaryosunda oranın canlı yeniden hesabı |
+| 🇹🇷 **Türkiye Köprüsü** | 81 il interaktif harita (TR-DDI, hız, kır/kent oranı, BTK, LISA), BTK tutarlılık grafiği, son-km darboğazları |
+| 🧠 **Modeller & XAI** | Uzamsal doğrulama, SHAP, CNN Saliency/Grad-CAM, model kartı hata dilimleri |
+
+Sayıların hiçbiri elle yazılmadı: rapor, sunum planı, README, DATASHEET ve MODEL_CARD şablonlardan `results/metrics_summary.json` ile doldurulur; çözülemeyen bir yer tutucu derlemeyi durdurur.
 
 ## Araştırma soruları ve SKA bağlamı
 
 | # | Soru | Yaklaşım |
 |---|---|---|
-| **AS-1** | Kırsal ve kentsel bölgeler arasındaki internet hız uçurumu ülkelere göre nasıl değişiyor? | DEGURBA kır/kent sınıfı, nüfus ağırlıklı EB-düzeltilmiş hız (denklem 1), uzamsal küme bootstrap GA, Gini ve ayrıştırılabilir Theil |
-| **AS-2** | Kullanıcı başlatımlı Ookla testleri ile M-Lab NDT aynı sonucu veriyor mu? | `(bölge, çeyrek)` birleşimi, Bland-Altman, KS, Wasserstein-1, yönteme göre kır/kent oranı |
-| **Çürütme** | "Kırsalda internet yavaş" sonucu, kimin test yaptığından doğan **seçim yanlılığına** dayanıklı mı? | Propensity + IPW, Heckman iki aşamalı model (λ testi), "hayal kırıklığı testi", sentetik geri kazanım testleri |
+| **AS-1** | Kırsal ve kentsel bölgeler arasındaki internet hız uçurumu ülkelere göre nasıl değişiyor? | DEGURBA kır/kent, nüfus ağırlıklı EB-düzeltilmiş hız, uzamsal küme bootstrap GA, Gini/Theil, 2019–bugün yakınsama |
+| **AS-2** | Ookla ile M-Lab NDT aynı sonucu veriyor mu? | `(bölge, çeyrek)` birleşimi, Bland-Altman, KS, Wasserstein-1, yönteme göre kır/kent oranı |
+| **Çürütme** | "Kırsalda internet yavaş" seçim yanlılığına dayanıklı mı? | Propensity/IPW, çift sağlam AIPW, Heckman (λ testi), δ- ve ρ-duyarlılık analizi, hayal kırıklığı testi |
 
-- **SKA 9.c** — BİT'e evrensel ve uygun fiyatlı erişim: hız uçurumu, kör noktalar (hiç testi olmayan nüfus) ve son-kilometre darboğazları.
-- **SKA 10.2** — herkesin sosyal/ekonomik kapsanması: kırsal nüfusun dijital dışlanması, il düzeyinde eşitsizlik (Gini, Theil, TR-DDI).
+**SKA 9.c** (BİT'e evrensel erişim) ve **SKA 10.2** (herkesin kapsanması) eşlemesi: [docs/DATASHEET.md](docs/DATASHEET.md#8-ska-eşlemesi).
 
-## Temel bulgular (sample modu)
+## Temel bulgular
 
-> Sayılar `outputs/metrics_sample.json` ve `outputs/tables/` dosyalarından gelir; ayrıntı ve yorum için [akademik rapor](deliverables/Akademik_Proje_Raporu.md).
+> Kaynak: `results/metrics_summary.json` (çeyrekler canlı keşfedildi: 2024Q1, 2026Q3; panel 2019Q1–2026Q3).
 
-- **AS-1:** Türkiye sabit genişbantta nüfus ağırlıklı kırsal/kentsel hız oranı **0,31** (%95 GA 0,28–0,36; 2026Q3). Bölgede uçurum en derin Türkiye'de; Ermenistan 0,41, Yunanistan 0,51, Gürcistan 0,72, Irak 0,79.
-- **Eşitsizlik:** Türkiye'de Theil eşitsizliğinin yalnızca **%3–6'sı** kır-kent *arası* farktan kaynaklanıyor; büyük kısmı her iki sınıfın kendi içinde.
-- **AS-2:** Ookla il medyanları M-Lab NDT'nin **×3,28** katı (73 il, Bland-Altman %95 uyum sınırları ×1,94–×5,55); 73 ilin tamamında dağılımlar farklı (KS p < 0,001). Yönteme göre kır/kent oranı da değişiyor: Ookla **0,36** vs NDT **0,79** (GA 0,49–1,35).
-- **Çürütme motoru:** Nüfuslu kırsal hücrelerin yalnızca **%9,7'sinde** test var (kentte %80). Heckman düzeltmesi 2026Q3'te uçurumu değiştirmiyor (ρ = 0,03, p = 0,53); 2024Q1'de anlamlı seçim var (ρ = 0,12, p = 0,014) ve uçurum %71'den %66'ya iniyor. "Yavaş bağlantılar daha çok test eder" varsayımı **desteklenmiyor**: beklenenden hızlı hücreler cihaz başına daha çok test ediyor.
-- **Kör noktalar:** Türkiye nüfusunun **%30,6'sı** (≈25,1 milyon kişi) son çeyrekte hiç sabit test olmayan H3-res8 hücrelerinde yaşıyor. CNN'in bu hücreler için tahmini medyanı kırsalda 25 Mbps, kentte 64 Mbps (uzamsal blok CV R² = 0,27; rastgele CV 0,31).
-- **Türkiye:** TR-DDI ile BTK fiber abone/100 kişi arasında Spearman ρ = **−0,45** (p < 0,001); global Moran's I = 0,14 (p = 0,034). Son-kilometre darboğazı adayları: Kars, Ardahan, Tunceli, Bayburt, Artvin, Çanakkale, Erzincan, Niğde, Yozgat, Kırıkkale.
+- **AS-1:** Türkiye sabit genişbantta nüfus ağırlıklı kırsal/kentsel hız oranı **0,31** (%95 GA 0,28–0,36; kırsal 61,5, kentsel 198,8 Mbps).
+- **Zaman içinde:** Türkiye sabit oranının eğilimi yılda -8,2 % (p < 0,001) — *Iraksama (uçurum açılıyor)*; kırsal hız yıllık 27,9 %, kentsel 37,0 % büyüdü.
+- **AS-2:** Ookla il medyanları M-Lab NDT'nin **×3,28** katı (73 il; uyum sınırları ×1,94–×5,55). Kır/kent oranı yönteme göre: Ookla 0,36, NDT 0,79 (GA 0,49–1,35).
+- **Çürütme motoru:** testli hücre payı kırsalda %9,7, kentte %80,2. Kır/kent oranı: naif 0,25, IPW 0,22, AIPW 0,20, Heckman 0,25 (ρ = 0,03, p = 0,520). Duyarlılık: uçurumun kapanması için testsiz kırsal hücrelerin benzer testli hücrelerden **×11,1** daha hızlı olması gerekir.
+- **Kör noktalar:** 25,1 milyon kişi (%30,6) hiç sabit test olmayan H3-res8 hücrelerinde; CNN uzamsal blok CV R² = 0,27 (rastgele CV 0,31).
+- **Türkiye:** TR-DDI Global Moran's I = 0,14 (p = 0,034); son-km darboğazı adayları: Artvin, Çanakkale, Erzincan, Kars, Niğde, Tunceli, Yozgat, Bayburt, Kırıkkale, Ardahan.
 
 ## Sistem mimarisi
 
 ```mermaid
 flowchart LR
-    subgraph SRC[Açık veri kaynakları]
-        OK[(Ookla Open Data<br/>s3://ookla-open-data<br/>Parquet, zoom-16 quadkey)]
-        ML[(M-Lab NDT<br/>BigQuery / Statistics API)]
-        WP[(WorldPop 1 km<br/>GHSL / VIIRS<br/>NE yollar, AWS DEM)]
-        TR[(BTK il bülteni<br/>TÜİK ADNKS<br/>GADM 81 il)]
+    subgraph SRC[Açık veri - canlı]
+        OK[(s3://ookla-open-data<br/>anonim, predicate push-down<br/>en güncel çeyrek otomatik)]
+        ML[(M-Lab NDT<br/>BigQuery dry-run bütçeli<br/>yoksa Statistics API)]
+        WP[(WorldPop · GHSL/VIIRS<br/>NE yollar · AWS DEM)]
+        TR[(BTK il bülteni<br/>TÜİK · GADM)]
     end
+    PV[(provenance<br/>results/data_manifest.json)]
     subgraph ETL[src/etl]
-        I1[ookla_s3_ingestor<br/>DuckDB httpfs / Spark s3a]
+        I1[live_s3 + ookla_s3_ingestor]
         I2[mlab_bq_extractor]
-        I3[worldpop_weighter<br/>DEGURBA + denklem 1]
-        I4[covariate_rasters]
+        I3[worldpop_weighter<br/>DEGURBA + nüfus ağırlığı]
         PW[partition_writer<br/>year_quarter × country_code]
     end
     subgraph SP[src/spatial]
-        J[spatio_temporal_join<br/>h3/il × çeyrek]
-        D[method_divergence<br/>BA · KS · W1]
-        U[uncertainty<br/>Empirical Bayes · bootstrap]
-        G[inequality_metrics<br/>Gini · Theil]
+        J[spatio_temporal_join]
+        D[method_divergence]
+        U[uncertainty · EB]
+        G[inequality · Gini/Theil]
+        CV[convergence · panel]
     end
     subgraph MOD[src/models]
-        S[selection_bias<br/>IPW · Heckman]
-        R[mllib_regressor<br/>GBT · RF]
-        C[cnn_blindspot<br/>Spatial Block CV]
+        S[selection_bias<br/>IPW · AIPW · Heckman · duyarlılık]
+        R[mllib_regressor]
+        C[cnn_blindspot]
+        X[xai · SHAP · Grad-CAM]
     end
     subgraph TRB[src/turkey_bridge]
-        T1[tr_data_integrator]
-        T2[tr_ddi_index]
-        T3[btk_consistency<br/>Moran's I · LISA]
+        T[TR-DDI · BTK · Moran/LISA]
     end
-    LG{{license_guard<br/>CC BY-NC-SA 4.0}}
-    V[src/visualization<br/>300 DPI PNG/SVG · Folium · Plotly]
-    OK --> I1 --> I3 --> PW --> J
-    ML --> I2 --> J
+    MS[(results/metrics_summary.json<br/>tek doğruluk kaynağı)]
+    APP[app/dashboard.py<br/>Streamlit]
+    DOC[rapor · Canva · README<br/>DATASHEET · MODEL_CARD]
+    OK --> I1 --> I3 --> PW --> U --> G
+    ML --> I2 --> J --> D
     WP --> I3
-    WP --> I4
-    PW --> U --> G
-    J --> D
-    I4 --> R & C & S
-    PW --> S & R & C
-    TR --> T1 --> T2 --> T3
-    U --> T1
-    D & G & S & R & C & T3 --> V --> LG
+    TR --> T
+    I1 & I2 & WP & TR -.-> PV
+    PW --> S & R & C & CV
+    R & C --> X
+    D & G & S & X & CV & T --> MS --> APP & DOC
+    PV --> APP
+```
+
+## Canlı veri ve denetlenebilir soyağacı
+
+- **Keşif:** `src/etl/live_s3.py` kovayı anonim listeler; `config` içindeki `"latest"` her çalıştırmada canlı çözülür (bu çalıştırma: **2026Q3**).
+- **Push-down:** DuckDB `s3://` (row-group istatistikleri) veya `pyarrow.fs.S3FileSystem(anonymous=True)`. 2023+ dosyalarında `tile_x/tile_y` ile kutu filtresi; 2019–2022 dosyaları tek row-group olduğundan paralel akışla çekilir.
+- **Soyağacı:** `results/data_manifest.json` — 78 veri seti, 36 canlı çekim. Her kayıtta S3 URI, UTC zaman, ETag/SHA-256, ham/temiz satır, temizlenen pay, lisans ve doğrulama komutu bulunur.
+- **M-Lab:** BigQuery yolu dry-run ile maliyetini ölçer, bütçeyi aşan sorguyu reddeder (`maximum_bytes_billed`). Bu çalıştırmada erişim modu **statistics_api_fallback** (no GCP credentials: DefaultCredentialsError).
+
+```powershell
+aws s3api head-object --no-sign-request --bucket ookla-open-data --key parquet/performance/type=fixed/year=2026/quarter=3/2026-07-01_performance_fixed_tiles.parquet
 ```
 
 ## Veri kaynakları ve lisanslar
 
 | Kaynak | Kapsam / format | Ölçek ve erişim | Lisans ve koşullar |
 |---|---|---|---|
-| **Ookla Open Data** | Sabit ve mobil hız testi karoları (Parquet, zoom-16 quadkey) | 2019Q1–2026Q3; çeyrek başına küresel milyonlarca satır; anahtarsız S3 (`s3://ookla-open-data`) | **CC BY-NC-SA 4.0** — ticari olmayan, aynı lisansla paylaş |
-| **M-Lab NDT** | ndt7 indirme ölçümleri | Milyarlarca test; BigQuery (`measurement-lab.ndt.unified_downloads`) veya anahtarsız [Statistics API](https://statistics.measurementlab.net) (ülke + ISO 3166-2 il histogramları) | Açık veri (atıf), BigQuery kullanım koşulları |
-| **WorldPop** | 1 km nüfus (2020, UN-adjusted) | Ülke rasterleri, anahtarsız | CC BY 4.0 |
-| **GHSL / VIIRS** | Yapılaşma yüzeyi 2020 (VIIRS VNL yoksa ikame) | JRC, anahtarsız; VIIRS için EOG hesabı | CC BY 4.0 / EOG koşulları |
-| **OSM / Natural Earth** | Yol ağı (tam modda OSM PBF, sample'da NE 10 m ana yollar) | Geofabrik / naciscdn | ODbL / kamu malı |
-| **AWS Terrain Tiles** | Yükseklik (terrarium), eğim türetilir | `s3://elevation-tiles-prod` | Açık (çok kaynaklı atıf) |
-| **GADM 4.1 / Natural Earth** | İl ve ülke sınırları | geodata.ucdavis.edu, GitHub | Akademik kullanım / kamu malı |
-| **BTK** | İl bazında yıllık istatistik bülteni (2020–2025): sabit/fiber/xDSL/kablo/mobil genişbant, fiber km, 4.5G | Excel, [btk.gov.tr](https://www.btk.gov.tr/yillik-il-istatistikleri) | Resmî kamu verisi, atıflı kullanım |
-| **TÜİK ADNKS** | İl nüfusu (BTK bülteninde) ve kır/kent ayrımı (`data/raw/turkey/tuik_adnks_il.csv` eklenirse) | 81 il, yıllık | Resmî kamu verisi, atıflı kullanım |
+| **Ookla Open Data** | Sabit ve mobil hız testi karoları (Parquet, zoom-16 quadkey) | 2019Q1–2026Q3; anonim S3 (`s3://ookla-open-data`) | **CC BY-NC-SA 4.0** |
+| **M-Lab NDT** | ndt7 indirme ölçümleri | BigQuery (`measurement-lab.ndt.unified_downloads`) veya anahtarsız Statistics API | Açık veri (atıf), BigQuery koşulları |
+| **WorldPop** | 1 km nüfus 2020 (UN-adjusted) | Ülke rasterleri | CC BY 4.0 |
+| **GHSL / VIIRS** | Yapılaşma yüzeyi 2020 (VIIRS VNL yoksa ikame) | JRC / EOG | CC BY 4.0 / EOG koşulları |
+| **Natural Earth / OSM** | Yol ağı, ülke sınırları | naciscdn, GitHub, Geofabrik | Kamu malı / ODbL |
+| **AWS Terrain Tiles** | Yükseklik, eğim | `s3://elevation-tiles-prod` | Açık (atıf) |
+| **GADM 4.1** | 81 il sınırı | geodata.ucdavis.edu | Akademik / ticari olmayan |
+| **BTK** | İl bazında yıllık istatistik bülteni 2020–2025 | Excel | Resmî kamu verisi |
+| **TÜİK ADNKS** | İl nüfusu (BTK bülteninde), kır/kent (CSV eklenirse) | 81 il | Resmî kamu verisi |
+
+Lisans kırılması ayrıntısı: [docs/DATASHEET.md §7](docs/DATASHEET.md#7-dağıtım-ve-lisans-kırılması-cc-by-nc-sa-40).
 
 ## Kurulum ve çalıştırma
 
-Gereksinimler: Python 3.11+, Java 17/21 (PySpark için), ~2 GB disk (ham veri önbelleği).
+Gereksinimler: Python 3.11+, Java 17/21 (PySpark), ~3 GB disk.
 
 ```powershell
 git clone https://github.com/silanpehlivan/Global-Rural-Urban-Digital-Divide.git
@@ -154,70 +175,61 @@ python -m venv .venv
 ```
 
 ```powershell
-.venv\Scripts\python.exe -m pytest -q                                   # 70 birim + geri kazanım testi
-.venv\Scripts\python.exe -m pytest -q -m "not slow"                     # Spark/CNN'siz hızlı set
-.venv\Scripts\python.exe -m src.pipeline --mode sample                  # uçtan uca gerçek veri (~80 dk)
-.venv\Scripts\python.exe -m src.pipeline --mode sample --steps figures finalize   # yalnız grafikler
-.venv\Scripts\python.exe -m src.pipeline --mode full --dry-run          # küme planı + BigQuery SQL
-.venv\Scripts\python.exe scripts\build_notebooks.py --execute
-.venv\Scripts\python.exe scripts\build_deliverables.py
-.venv\Scripts\python.exe -m src.utils.license_guard --audit outputs deliverables
+.venv\Scripts\python.exe -m pytest -q                                   # birim + geri kazanım + panel testleri
+.venv\Scripts\python.exe -m pytest -q -m live                           # yalnızca canlı S3 testi
+.venv\Scripts\python.exe -m src.pipeline --mode sample --quick          # 15-20 dk duman testi (tüm adımlar)
+.venv\Scripts\python.exe -m src.pipeline --mode sample                  # tam canlı çalışma (~2 sa)
+.venv\Scripts\python.exe -m streamlit run app/dashboard.py              # inceleme paneli
+.venv\Scripts\python.exe scripts\build_deliverables.py                  # rapor/README/DATASHEET/MODEL_CARD (+ .docx)
+.venv\Scripts\python.exe -m src.pipeline --mode full --dry-run          # küresel küme planı
 ```
 
-`make` bulunan sistemlerde: `make setup`, `make test`, `make run-sample`, `make run-full`, `make notebooks`, `make build-deliverables`, `make license-audit`.
-
-> **Windows notu:** Spark'ın dosya yazması `winutils.exe` ister. Bölümlenmiş Parquet'i bu yüzden aynı Hive düzeninde `pyarrow` yazar; H3 toplulaştırması ve MLlib Spark'ta çalışır. Spark ve pandas sonuçları birbirini tutar (en büyük göreli fark 2,8×10⁻¹⁵).
+`make` bulunan sistemlerde: `make setup | test | test-live | quick | run-sample | dashboard | build-deliverables | license-audit`.
 
 ## Modül detayları
 
 | Modül | İçerik |
 |---|---|
-| `src/utils/geo_utils.py` | Vektörel quadkey → karo merkezi (Ookla `tile_x/tile_y` ile birebir), H3 indeksleme, k-halka mekânsal gecikme (SLX), poligon eşleme |
-| `src/utils/license_guard.py` | Parquet şema metadata, PNG tEXt, SVG yorumu, HTML altbilgisi, JSON `_license`, CSV yan dosyası, DOCX özellikleri; `--audit` / `--stamp` |
-| `src/etl/ookla_s3_ingestor.py` | DuckDB httpfs ile bbox yüklem itmesi (sample); Spark `s3a` + pandas UDF (full); 2019–2022 dosyaları için quadkey önek filtresi |
-| `src/etl/mlab_bq_extractor.py` | BigQuery SQL üretimi + test düzeyi H3; Statistics API günlük histogramlarının çeyrek toplulaştırması |
-| `src/etl/worldpop_weighter.py` | DEGURBA (kent merkezi / kentsel küme / kırsal), denklem 1 nüfus ağırlığı, pandas ve Spark H3 toplulaştırması |
-| `src/etl/covariate_rasters.py` | 30″ hizalı yığın: nüfus, gece ışığı/GHSL, yol yoğunluğu, yükseklik, eğim; CNN yamaları |
-| `src/etl/partition_writer.py` | `year_quarter × country_code` Hive bölümleme (Spark veya pyarrow), zstd |
-| `src/spatial/*` | Yöntem birleşimi, Bland-Altman/KS/W1, Empirical Bayes + bootstrap, Gini/Theil |
-| `src/models/selection_bias.py` | Propensity/IPW, Heckman iki aşama (ρσ, bootstrap p), hayal kırıklığı testi, sentetik dünya |
-| `src/models/mllib_regressor.py` | GBTRegressor ve RandomForestRegressor, blok tabanlı `foldCol` CrossValidator, uzamsal ayrık test |
-| `src/models/cnn_blindspot.py` | 5×9×9 çok kanallı CNN, GroupKFold ile Spatial Block CV ve rastgele CV karşılaştırması |
-| `src/turkey_bridge/*` | 81 il kanonik tablosu, BTK Excel ayrıştırıcı, TR-DDI (PCA/eşit ağırlık), Spearman/Pearson, Moran's I, LISA, son-km bayrakları |
-| `src/visualization/*` | CVD-doğrulanmış palet, 300 DPI PNG+SVG, Folium hex haritası, Plotly Türkiye panosu |
+| `src/etl/live_s3.py` | Anonim kova listeleme, `latest` çözümü, ETag'li önbellek, DuckDB/pyarrow push-down, paralel ön-çekim, `live_status` |
+| `src/etl/provenance.py` | `DataManifest`: URI, UTC zaman, ETag/SHA-256, ham/temiz satır, temizlenen pay, lisans, doğrulama komutları |
+| `src/etl/mlab_bq_extractor.py` | `BigQueryRunner` (dry-run bütçesi + `maximum_bytes_billed`), şeffaf Statistics API yedeği |
+| `src/etl/worldpop_weighter.py` · `covariate_rasters.py` · `partition_writer.py` | DEGURBA, nüfus ağırlığı, 5 kanallı kovaryat yığını, Hive bölümleme |
+| `src/spatial/*` | Yöntem birleşimi, Bland-Altman/KS/W1, Empirical Bayes + bootstrap, Gini/Theil, **yakınsama paneli** (trend, σ, β) |
+| `src/models/selection_bias.py` | Propensity/IPW, **AIPW** (uzamsal çapraz uydurma), Heckman, **δ- ve ρ-duyarlılık**, hayal kırıklığı testi |
+| `src/models/mllib_regressor.py` | GBT/RF, blok `foldCol` CV, blok-tutarlı hedef gecikmesi |
+| `src/models/cnn_blindspot.py` · `xai.py` | CNN + Spatial Block CV; **TreeSHAP**, **Saliency**, **Grad-CAM**, hata dilimleri |
+| `src/turkey_bridge/*` | 81 il, BTK ayrıştırıcı, TR-DDI, Spearman/Pearson, Moran's I, LISA, son-km |
+| `src/utils/metrics_summary.py` · `report_fill.py` | Tek doğruluk kaynağı ve şablon doldurucu (yer tutucu + tablo yönergeleri) |
+| `app/dashboard.py` | Streamlit inceleme paneli (5 sekme, `AppTest` ile test edilir) |
 
 ## Çıktılar ve teslimatlar
 
 | Yol | İçerik |
 |---|---|
-| `data/processed/ookla_tiles/` | `year_quarter=…/country_code=…/part-0.parquet` (git dışı, yeniden üretilir) |
-| `outputs/tables/` | AS-1, AS-2, seçim yanlılığı, eşitsizlik, TR-DDI ve BTK tabloları (CSV + lisans dosyası) |
-| `outputs/figures/` | 16 figür × (PNG 300 DPI + SVG) |
-| `outputs/maps/` | `turkiye_h3_sabit_hiz_interaktif.html`, `turkiye_dijital_ucurum_panosu.html`, il GeoJSON |
-| `notebooks/` | `01_eda_spatial_join`, `02_ml_dl_bias`, `03_turkey_bridge` (çalıştırılmış) |
-| `deliverables/` | `Akademik_Proje_Raporu.md/.docx`, `Canva_Sunum_Plani.md`, `canva_assets/` (sürükle-bırak PNG'ler) |
+| `results/metrics_summary.json` | Tüm sayıların tek doğruluk kaynağı (`key_findings` + ayrıntı blokları) |
+| `results/data_manifest.json` | Canlı veri soyağacı |
+| `outputs/tables/` · `outputs/figures/` · `outputs/maps/` | CSV tablolar, 22 figür (300 DPI PNG + SVG), Folium/Plotly haritalar |
+| `docs/DATASHEET.md` · `docs/MODEL_CARD.md` | Veri seti datasheet'i ve model kartı (otomatik dolgu) |
+| `deliverables/` | `Akademik_Proje_Raporu.md/.docx`, `Canva_Sunum_Plani.md`, `canva_assets/` |
+| `notebooks/` | Çalıştırılmış 3 analiz defteri |
 
 ## Metodolojik sınırlılıklar
 
-1. **Sample modu küresel değildir:** Türkiye + komşu ülke kutusu; komşu ülkelerin yalnızca kutu içindeki kısmı vardır (ör. İran ve Suriye'nin küçük dilimleri; az örneklemli birimler AS-1'den çıkarılır).
-2. **M-Lab sample modunda il düzeyindedir:** Anahtarsız istatistik API'si test konumu vermez; birleşim `(il, çeyrek)` düzeyinde yapılır, kır/kent oranı ekolojik regresyonla (Goodman) türetilir. Tam modda `(h3, çeyrek)` birleşimi BigQuery ile yapılır. NDT kapsamı 2024Q1'de biter.
-3. **Ookla karo ortalamaları tekil test değildir:** Dağılım karşılaştırmaları test ağırlıklı karo ortalamalarıyla yapılır; bu dağılımı daraltır.
-4. **VIIRS yerine GHSL:** EOG oturum açma gerektirdiğinden gece ışığı kanalı yapılaşma yüzeyiyle ikame edilir; `data/raw/viirs/*.tif` eklendiğinde otomatik olarak VIIRS kullanılır.
-5. **Yol ağı:** Sample modunda Natural Earth ana yolları (OSM'nin yalnızca ana ağı); yerel yollar tam modda OSM PBF ile gelir.
-6. **TÜİK kır/kent:** CSV yoksa kırsal pay WorldPop + DEGURBA ile tahmin edilir (uluslararası tanım; TÜİK'in idari tanımından farklıdır). Bu durum çıktıdaki `rural_share_source` sütununda belirtilir.
-7. **Heckman tanımlaması:** Dışlama kısıtı log nüfustur (test *maruziyeti*), yani nüfus hızı yalnızca kent sınıfı ve ışık üzerinden etkiler. Bu bir varsayımdır; sonuçlar ρ'nun işaretine ve büyüklüğüne duyarlıdır.
-8. **Model başarımı mütevazıdır:** H3 düzeyindeki hız, açık kovaryatlarla sınırlı açıklanır (MLlib R² 0,09–0,16; CNN 0,27). Tahminler belirsizlik aralıklarıyla birlikte okunmalıdır.
+1. Sample modu Türkiye + 8 komşu ülke kutusudur; küresel karşılaştırma tam modda (Spark + BigQuery) yapılır.
+2. GCP kimlik bilgisi yoksa M-Lab il düzeyinde birleşir; NDT kır/kent oranı ekolojik çıkarımdır. NDT istatistik kapsamı 2024Q1 ile sınırlıdır.
+3. Ookla karo ortalamaları tekil test değildir; açık veri operatör/teknoloji/paket bilgisi içermez.
+4. Gece ışığı kanalı: GHSL built-up surface 2020 (VIIRS substitute). Yol kanalı: Natural Earth 10m roads (OSM-class major network).
+5. IPW/AIPW yalnızca gözlenen değişkenlere göre seçimi düzeltir; gözlenmeyenler için Heckman ve duyarlılık analizi kullanılır — Heckman'ın dışlama kısıtı (log nüfus) bir varsayımdır.
+6. Model açıklama gücü sınırlıdır (bkz. [MODEL_CARD](docs/MODEL_CARD.md)); kör nokta tahminleri aralıklarla okunmalıdır.
 
 ## Lisans ve akademik atıf
 
-Ookla Open Data **CC BY-NC-SA 4.0** lisanslıdır. Bu depodaki tüm türetilmiş haritalar, birleştirilmiş veri setleri ve tahminler **ticari olmayan** amaçla ve **aynı lisansla** yayımlanır (tam metin: [LICENSE](LICENSE)). `license_guard` her çıktıya lisans damgası basar ve denetler.
-
-> Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps. Measurement Lab NDT (ndt7). WorldPop (2020). JRC GHSL (2023). GADM 4.1. Natural Earth. BTK İl Bazında Yıllık İstatistik Bülteni.
+Ookla Open Data **CC BY-NC-SA 4.0** lisanslıdır; tüm türetilmiş haritalar, birleşik veri setleri ve tahminler **ticari olmayan** amaçla ve **aynı lisansla** yayımlanır ([LICENSE](LICENSE)). `license_guard` her çıktıyı damgalar ve denetler (son denetim: 107 dosya, damgasız 0).
 
 ```bibtex
 @misc{pehlivan2026digitaldivide,
   author       = {Pehlivan, Şilan},
-  title        = {Global Rural-Urban Digital Divide: Ookla and M-Lab Based Measurement
+  title        = {Global Rural-Urban Digital Divide: Live Ookla and M-Lab Based Measurement
                   of the Rural-Urban Internet Speed Gap (World and Türkiye)},
   year         = {2026},
   howpublished = {\url{https://github.com/silanpehlivan/Global-Rural-Urban-Digital-Divide}},

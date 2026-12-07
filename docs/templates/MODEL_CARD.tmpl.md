@@ -57,7 +57,9 @@ Kır/kent (DEGURBA), hücre başına test sayısı (gürültü), bölge (iç bö
 <!-- TABLE: xai_cnn_channel_attribution.csv | kanal,Tümü,Kırsal,Kentsel | nd=3;headers=Kanal,Tümü,Kırsal,Kentsel -->
 
 - **Grad-CAM merkez odağı** (pencerenin 3×3 merkezindeki ağırlık): kırsal {{xai.cnn.gradcam_centre_focus_rural|pct1}},
-  kentsel {{xai.cnn.gradcam_centre_focus_urban|pct1}}. Model bir hücrenin hızına karar verirken çevresine de bakar.
+  kentsel {{xai.cnn.gradcam_centre_focus_urban|pct1}} (yalnızca sıfır olmayan haritalar). Model bir hücrenin hızına karar verirken çevresine de bakar.
+  Grad-CAM haritalarının kırsalda {{xai.cnn.gradcam_zero_map_share_rural|pct1}} kadarı, kentte {{xai.cnn.gradcam_zero_map_share_urban|pct1}} kadarı tamamen sıfırdır
+  (son konvolüsyon katmanındaki gradyanların hepsi negatif): bu hücrelerde Grad-CAM bilgi vermez ve kanal düzeyindeki Saliency esas alınmalıdır.
 
 ## 7. Eğitim ve değerlendirme verisi
 

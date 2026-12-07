@@ -24,8 +24,8 @@
 
 - **Etiketler:** DEGURBA (Eurostat 2021) 1 km ızgara sınıfı → `Kentsel` (kent merkezi + kentsel küme) / `Kırsal`.
 - **Kişisel veri:** Yok. Ookla ve M-Lab verileri kaynakta toplulaştırılmıştır; proje yalnızca karo, H3 ve il düzeyinde çalışır.
-- **Eksik veri:** Karoların {{ookla.share_tiles_lt10_tests|pct1}}'inde (kırsal karolarda {{ookla.share_rural_tiles_lt10_tests|pct1}}) 10'dan az test vardır;
-  nüfuslu kırsal H3 hücrelerinin yalnızca {{kf.sel_observed_share_rural|pct1}}'inde test bulunur (kentte {{kf.sel_observed_share_urban|pct1}}).
+- **Eksik veri:** Karoların {{ookla.share_tiles_lt10_tests|pct1}} kadarında (kırsal karolarda {{ookla.share_rural_tiles_lt10_tests|pct1}}) 10'dan az test vardır;
+  nüfuslu kırsal H3 hücrelerinin yalnızca {{kf.sel_observed_share_rural|pct1}} kadarında test bulunur (kentte {{kf.sel_observed_share_urban|pct1}}).
   Bu eksiklik **rastgele değildir** (bkz. §5 ve seçim yanlılığı analizi).
 
 ## 3. Toplama süreci ve soyağacı (canlı)
@@ -53,7 +53,7 @@ Tek-iki testli bir kırsal karonun ham ortalaması tek bir kullanıcının anlı
 - Bölgesel oranlar H3-res4 bloklarında **uzamsal küme bootstrap** ile güven aralığı taşır
   (Türkiye sabit, son çeyrek: {{kf.rq1_tr_fixed_ratio_latest|2}} [{{kf.rq1_tr_fixed_ratio_ci_low|2}}–{{kf.rq1_tr_fixed_ratio_ci_high|2}}]).
 - Haritalarda belirsizlik ayrı bir katmandır (`outputs/figures/02_belirsizlik_haritasi.png`): tek testli bir köy "yavaş köy" olarak damgalanmaz.
-- Hiç testi olmayan nüfuslu hücreler ({{kf.blindspot_population|m1}} milyon kişi, nüfusun {{kf.blindspot_pop_share|pct1}}'i) CNN ile
+- Hiç testi olmayan nüfuslu hücreler ({{kf.blindspot_population|m1}} milyon kişi, nüfusun {{kf.blindspot_pop_share|pct1}} kadarı) CNN ile
   **tahmin** edilir ve ölçülen değerlerden ayrı bir katmanda, aralıklarla gösterilir.
 
 ## 6. Kullanımlar

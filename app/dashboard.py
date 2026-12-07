@@ -56,7 +56,7 @@ def fmt(v, nd: int = 2, pct: bool = False) -> str:
 
 
 def plotly_layout(fig: go.Figure, height: int = 420) -> go.Figure:
-    fig.update_layout(template="plotly_white", height=height, margin=dict(l=10, r=10, t=40, b=10),
+    fig.update_layout(height=height, margin=dict(l=10, r=10, t=40, b=10),   # Streamlit theme (light/dark)
                       font=dict(family="Segoe UI, sans-serif", size=12), legend=dict(orientation="h", y=-0.15))
     return fig
 
@@ -80,8 +80,9 @@ c[2].metric("Testli kırsal hücre payı", fmt(KF.get("sel_observed_share_rural"
             f"kent {fmt(KF.get('sel_observed_share_urban'), pct=True)}", delta_color="off")
 c[3].metric("Hiç ölçülmeyen nüfus", f"{fmt((KF.get('blindspot_population') or 0) / 1e6, 1)} M",
             f"{fmt(KF.get('blindspot_pop_share'), pct=True)} nüfus", delta_color="off")
+_p = KF.get("panel_tr_fixed_trend_p")
 c[4].metric("Oran eğilimi (sabit, %/yıl)", fmt(KF.get("panel_tr_fixed_ratio_trend_pct_yr"), 1),
-            f"p = {fmt(KF.get('panel_tr_fixed_trend_p'), 3)}", delta_color="off")
+            "p < 0,001" if isinstance(_p, (int, float)) and _p < 0.001 else f"p = {fmt(_p, 3)}", delta_color="off")
 
 tabs = st.tabs(["🛰️ Canlı S3 & Soyağacı", "🌍 Küresel & Yöntem Farkı", "⚖️ Seçim Yanlılığı Laboratuvarı",
                 "🇹🇷 Türkiye Köprüsü (81 il)", "🧠 Modeller & XAI"])
@@ -98,10 +99,10 @@ with tabs[0]:
             try:
                 with st.spinner("Kova listeleniyor, nesne üst verisi alınıyor…"):
                     stt = live_status(bbox)
-                st.session_state["live_status"] = stt
+                st.session_state["live_status_result"] = stt
             except Exception as err:  # noqa: BLE001 - shown to the reviewer
                 st.error(f"Canlı bağlantı kurulamadı: {err}")
-        stt = st.session_state.get("live_status")
+        stt = st.session_state.get("live_status_result")
         if stt:
             st.success(f"En güncel çeyrek: **{stt['latest_quarter']}** · kovada {stt['n_quarters_fixed']} sabit çeyrek · "
                        f"{stt['seconds']} sn · {stt['checked_at_utc']}")
@@ -119,10 +120,10 @@ with tabs[0]:
                     raw = LiveOoklaClient(ROOT / "data" / "raw" / "ookla").fetch_bbox(nt, q, bbox, man, force=True)
                     man.save()
                     load_json.clear()
-                st.session_state["live_fetch"] = (nt, q, raw)
+                st.session_state["live_fetch_result"] = (nt, q, raw)
             except Exception as err:  # noqa: BLE001
                 st.error(f"Canlı çekim başarısız: {err}")
-        lf = st.session_state.get("live_fetch")
+        lf = st.session_state.get("live_fetch_result")
         if lf:
             nt_, q_, raw = lf
             mb = raw["avg_d_kbps"] / 1000
@@ -302,7 +303,7 @@ with tabs[3]:
             fig = px.choropleth(tr, geojson=geo, locations="il_kodu", color=var, hover_name="il_adi", color_continuous_scale=scale,
                                 hover_data={"tr_ddi": ":.1f", "fixed_pop_w_mbps": ":.1f", "fixed_kir_kent_orani": ":.2f",
                                             "sabit_genisbant_100": ":.1f", "fiber_payi": ":.2f", "il_kodu": False})
-        fig.update_geos(fitbounds="locations", visible=False)
+        fig.update_geos(fitbounds="locations", visible=False, bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(plotly_layout(fig, 460), use_container_width=True)
         col1, col2 = st.columns([3, 2])
         tr["durum"] = np.where(tr["son_km_darbogazi"], "Son-km darboğazı adayı", "İl")

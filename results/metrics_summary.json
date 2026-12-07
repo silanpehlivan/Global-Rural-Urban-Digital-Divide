@@ -1,0 +1,1934 @@
+{
+  "run": {
+    "mode": "sample",
+    "git_commit": "7c4b4df",
+    "quarters_cross_section": [
+      "2024Q1",
+      "2026Q3"
+    ],
+    "join_quarter": "2024Q1",
+    "panel_quarters": [
+      "2019Q1",
+      "2026Q3"
+    ],
+    "timings_s": {
+      "boundaries": 0.8,
+      "population": 2.2,
+      "covariates": 0.6,
+      "ookla": 12.3,
+      "aggregate": 34.9,
+      "rq1": 1.9,
+      "methods": 12.0,
+      "selection": 816.9,
+      "ml": 655.5,
+      "cnn": 1562.8,
+      "xai": 255.9,
+      "turkey": 7.2,
+      "panel": 205.5,
+      "figures": 78.7
+    }
+  },
+  "data": {
+    "manifest": "results/data_manifest.json",
+    "n_datasets": 78,
+    "n_live_fetches": 36,
+    "total_rows_raw": 4381320,
+    "total_rows_clean": 4381320,
+    "ookla_objects": [
+      "s3://ookla-open-data/parquet/performance/type=fixed/year=2019/quarter=1/2019-01-01_performance_fixed_tiles.parquet",
+      "s3://ookla-open-data/parquet/performance/type=fixed/year=2019/quarter=2/2019-04-01_performance_fixed_tiles.parquet",
+      "s3://ookla-open-data/parquet/performance/type=fixed/year=2019/quarter=3/2019-07-01_performance_fixed_tiles.parquet",
+      "s3://ookla-open-data/parquet/performance/type=fixed/year=2019/quarter=4/2019-10-01_performance_fixed_tiles.parquet",
+      "s3://ookla-open-data/parquet/performance/type=fixed/year=2020/quarter=1/2020-01-01_performance_fixed_tiles.parquet"
+    ],
+    "mlab_access": "statistics_api_fallback"
+  },
+  "key_findings": [
+    {
+      "id": "rq1_tr_fixed_ratio_latest",
+      "value": 0.30917919916916925,
+      "unit": "rural/urban",
+      "source": "outputs/tables/rq1_country_rural_urban_gap.csv"
+    },
+    {
+      "id": "rq1_tr_fixed_ratio_ci_low",
+      "value": 0.2756915015795713,
+      "unit": "rural/urban",
+      "source": "rq1 table"
+    },
+    {
+      "id": "rq1_tr_fixed_ratio_ci_high",
+      "value": 0.35996864838795645,
+      "unit": "rural/urban",
+      "source": "rq1 table"
+    },
+    {
+      "id": "rq1_tr_fixed_rural_mbps_latest",
+      "value": 61.47265039547466,
+      "unit": "Mbps",
+      "source": "rq1 table"
+    },
+    {
+      "id": "rq1_tr_fixed_urban_mbps_latest",
+      "value": 198.8253108898168,
+      "unit": "Mbps",
+      "source": "rq1 table"
+    },
+    {
+      "id": "rq1_tr_fixed_ratio_join_quarter",
+      "value": 0.3577547733505326,
+      "unit": "rural/urban",
+      "source": "rq1 table"
+    },
+    {
+      "id": "rq2_ookla_over_ndt_ratio",
+      "value": 3.281840334665643,
+      "unit": "x",
+      "source": "outputs/tables/rq2_ookla_vs_ndt_provinces_fixed.csv"
+    },
+    {
+      "id": "rq2_n_provinces",
+      "value": 73,
+      "unit": "provinces",
+      "source": "rq2 table"
+    },
+    {
+      "id": "rq2_ba_ci_low",
+      "value": 3.083026399590033,
+      "unit": "x",
+      "source": "rq2"
+    },
+    {
+      "id": "rq2_ba_ci_high",
+      "value": 3.493475107339499,
+      "unit": "x",
+      "source": "rq2"
+    },
+    {
+      "id": "rq2_loa_low",
+      "value": 1.9414589622580274,
+      "unit": "x",
+      "source": "rq2"
+    },
+    {
+      "id": "rq2_loa_high",
+      "value": 5.5476196981838966,
+      "unit": "x",
+      "source": "rq2"
+    },
+    {
+      "id": "rq2_prop_bias_p",
+      "value": 0.9971413630697405,
+      "unit": "p",
+      "source": "rq2"
+    },
+    {
+      "id": "rq2_ks_d_tr",
+      "value": 0.4554305880195381,
+      "unit": "D",
+      "source": "rq2"
+    },
+    {
+      "id": "rq2_w1_tr",
+      "value": 0.58827563775801,
+      "unit": "decades",
+      "source": "rq2"
+    },
+    {
+      "id": "rq2_ndt_ratio_ci_low",
+      "value": 0.4893339253211792,
+      "unit": "rural/urban",
+      "source": "rq2"
+    },
+    {
+      "id": "rq2_ndt_ratio_ci_high",
+      "value": 1.3493390319776544,
+      "unit": "rural/urban",
+      "source": "rq2"
+    },
+    {
+      "id": "rq2_ookla_ratio_ci_low",
+      "value": 0.21328066955806477,
+      "unit": "rural/urban",
+      "source": "rq2"
+    },
+    {
+      "id": "rq2_ookla_ratio_ci_high",
+      "value": 0.6001941811977932,
+      "unit": "rural/urban",
+      "source": "rq2"
+    },
+    {
+      "id": "rq2_ratio_ookla_ecological",
+      "value": 0.3596410255688089,
+      "unit": "rural/urban",
+      "source": "rq2"
+    },
+    {
+      "id": "rq2_ratio_ndt_ecological",
+      "value": 0.7863846700804734,
+      "unit": "rural/urban",
+      "source": "rq2"
+    },
+    {
+      "id": "sel_observed_share_rural",
+      "value": 0.09657282647873067,
+      "unit": "share",
+      "source": "selection"
+    },
+    {
+      "id": "sel_observed_share_urban",
+      "value": 0.8024923924068975,
+      "unit": "share",
+      "source": "selection"
+    },
+    {
+      "id": "sel_naive_ratio",
+      "value": 0.24929154245122415,
+      "unit": "rural/urban",
+      "source": "selection table"
+    },
+    {
+      "id": "sel_ipw_ratio",
+      "value": 0.21611759022511892,
+      "unit": "rural/urban",
+      "source": "selection table"
+    },
+    {
+      "id": "sel_aipw_ratio",
+      "value": 0.19886215449906575,
+      "unit": "rural/urban",
+      "source": "selection table"
+    },
+    {
+      "id": "sel_heckman_ratio",
+      "value": 0.2520061680361271,
+      "unit": "rural/urban",
+      "source": "selection table"
+    },
+    {
+      "id": "sel_heckman_rho",
+      "value": 0.029210961433715408,
+      "unit": "rho",
+      "source": "selection"
+    },
+    {
+      "id": "sel_heckman_p",
+      "value": 0.5200635504883437,
+      "unit": "p",
+      "source": "selection"
+    },
+    {
+      "id": "sel_heckman_rho_join_quarter",
+      "value": 0.11789553000872738,
+      "unit": "rho",
+      "source": "selection"
+    },
+    {
+      "id": "sel_heckman_p_join_quarter",
+      "value": 0.0138186749030421,
+      "unit": "p",
+      "source": "selection"
+    },
+    {
+      "id": "sens_tipping_multiplier",
+      "value": 11.087741108494987,
+      "unit": "x",
+      "source": "sensitivity_delta"
+    },
+    {
+      "id": "frustration_beta",
+      "value": 0.07023306424069208,
+      "unit": "beta",
+      "source": "selection"
+    },
+    {
+      "id": "cnn_spatial_r2",
+      "value": 0.2681971889336374,
+      "unit": "R2",
+      "source": "cnn"
+    },
+    {
+      "id": "cnn_random_r2",
+      "value": 0.30657277131650706,
+      "unit": "R2",
+      "source": "cnn"
+    },
+    {
+      "id": "blindspot_population",
+      "value": 25135344.090837,
+      "unit": "people",
+      "source": "cnn"
+    },
+    {
+      "id": "blindspot_pop_share",
+      "value": 0.3061234232637304,
+      "unit": "share",
+      "source": "cnn"
+    },
+    {
+      "id": "panel_tr_fixed_ratio_trend_pct_yr",
+      "value": -8.169850491393227,
+      "unit": "%/yr",
+      "source": "panel_convergence_tests.csv"
+    },
+    {
+      "id": "panel_tr_fixed_trend_p",
+      "value": 2.7825387765437296e-37,
+      "unit": "p",
+      "source": "panel"
+    },
+    {
+      "id": "panel_tr_mobile_ratio_trend_pct_yr",
+      "value": -2.5360838591585555,
+      "unit": "%/yr",
+      "source": "panel"
+    },
+    {
+      "id": "panel_tr_fixed_rural_cagr_pct",
+      "value": 27.882578950714752,
+      "unit": "%/yr",
+      "source": "panel"
+    },
+    {
+      "id": "panel_tr_fixed_urban_cagr_pct",
+      "value": 37.033354179012036,
+      "unit": "%/yr",
+      "source": "panel"
+    },
+    {
+      "id": "tr_ddi_moran_I",
+      "value": 0.14218160857346365,
+      "unit": "I",
+      "source": "turkey"
+    },
+    {
+      "id": "tr_ddi_moran_p",
+      "value": 0.0343,
+      "unit": "p",
+      "source": "turkey"
+    }
+  ],
+  "country_names": {
+    "TR": "Türkiye",
+    "SY": "Suriye",
+    "IQ": "Irak",
+    "IR": "İran",
+    "GR": "Yunanistan",
+    "GE": "Gürcistan",
+    "BG": "Bulgaristan",
+    "AZ": "Azerbaycan",
+    "AM": "Ermenistan"
+  },
+  "rq1": {
+    "tr": [
+      {
+        "country_code": "TR",
+        "net_type": "fixed",
+        "year_quarter": "2024Q1",
+        "n_tiles": 54829,
+        "tests": 1237888,
+        "kirsal_mbps": 26.174661204645258,
+        "kentsel_mbps": 73.16369523041695,
+        "oran": 0.3577547733505326,
+        "oran_ci_low": 0.3073703098705184,
+        "oran_ci_high": 0.44010692814731145,
+        "ucurum_yuzde": 64.22452266494673,
+        "naif_test_agirlikli_oran": 0.42424522004546467,
+        "kirsal_tile_payi_lt10_test": 0.8744271310724107,
+        "kentsel_tile_payi_lt10_test": 0.5049916805324459
+      },
+      {
+        "country_code": "TR",
+        "net_type": "fixed",
+        "year_quarter": "2026Q3",
+        "n_tiles": 67288,
+        "tests": 1205746,
+        "kirsal_mbps": 61.47265039547466,
+        "kentsel_mbps": 198.8253108898168,
+        "oran": 0.30917919916916925,
+        "oran_ci_low": 0.2756915015795713,
+        "oran_ci_high": 0.35996864838795645,
+        "ucurum_yuzde": 69.08208008308307,
+        "naif_test_agirlikli_oran": 0.41115379032968785,
+        "kirsal_tile_payi_lt10_test": 0.8778866202446989,
+        "kentsel_tile_payi_lt10_test": 0.5255200745181399
+      },
+      {
+        "country_code": "TR",
+        "net_type": "mobile",
+        "year_quarter": "2024Q1",
+        "n_tiles": 33274,
+        "tests": 125585,
+        "kirsal_mbps": 35.21161942338325,
+        "kentsel_mbps": 38.272354816281414,
+        "oran": 0.9200275131334197,
+        "oran_ci_low": 0.8885647852181269,
+        "oran_ci_high": 0.9648718675923008,
+        "ucurum_yuzde": 7.997248686658032,
+        "naif_test_agirlikli_oran": 0.9155876456546287,
+        "kirsal_tile_payi_lt10_test": 0.9809649227822339,
+        "kentsel_tile_payi_lt10_test": 0.8979575458448698
+      },
+      {
+        "country_code": "TR",
+        "net_type": "mobile",
+        "year_quarter": "2026Q3",
+        "n_tiles": 53259,
+        "tests": 247608,
+        "kirsal_mbps": 66.98686628100418,
+        "kentsel_mbps": 167.82917106798885,
+        "oran": 0.39913720513978646,
+        "oran_ci_low": 0.369000657970382,
+        "oran_ci_high": 0.437917400787844,
+        "ucurum_yuzde": 60.086279486021354,
+        "naif_test_agirlikli_oran": 0.39022924371706563,
+        "kirsal_tile_payi_lt10_test": 0.9668689682618645,
+        "kentsel_tile_payi_lt10_test": 0.8462164852067436
+      }
+    ],
+    "fixed_latest_ratio_range": [
+      0.30917919916916925,
+      0.791598051965368
+    ]
+  },
+  "rq2": {
+    "quarter": "2024Q1",
+    "fixed": {
+      "bland_altman_province": {
+        "n": 73,
+        "bias": 1.188404342692809,
+        "sd": 0.2678440083591181,
+        "loa_low": 0.6634397328340924,
+        "loa_high": 1.7133689525515257,
+        "bias_ci_low": 1.1259117118222761,
+        "bias_ci_high": 1.250896973563342,
+        "loa_ci_halfwidth": 0.10824041176641039,
+        "prop_slope": -0.00046428733836309977,
+        "prop_p": 0.9971413630697405,
+        "ratio": 3.281840334665643,
+        "log_scale": true
+      },
+      "bland_altman_country": {
+        "n": 8,
+        "bias": 1.0537639470282736,
+        "sd": 0.8085418006646813,
+        "loa_low": -0.5309488622696652,
+        "loa_high": 2.638476756326212,
+        "bias_ci_low": 0.3778060856604404,
+        "bias_ci_high": 1.7297218083961068,
+        "loa_ci_halfwidth": 1.1707933596646867,
+        "prop_slope": -0.27869230968999387,
+        "prop_p": 0.45551440589461867,
+        "ratio": 2.8684274335144972,
+        "log_scale": true
+      },
+      "ks_tr_pooled": {
+        "ks_d": 0.4554305880195381,
+        "ks_p": 0.0
+      },
+      "wasserstein_tr_pooled_log10": 0.58827563775801,
+      "n_provinces": 73,
+      "n_countries": 8,
+      "share_provinces_ks_p_lt_0_001": 1.0
+    },
+    "fixed+mobile": {
+      "bland_altman_province": {
+        "n": 73,
+        "bias": 1.161037713322712,
+        "sd": 0.2592630256549543,
+        "loa_low": 0.6528915205161177,
+        "loa_high": 1.6691839061293066,
+        "bias_ci_low": 1.100547173848298,
+        "bias_ci_high": 1.2215282527971263,
+        "loa_ci_halfwidth": 0.1047726877469363,
+        "prop_slope": -0.08651137247824377,
+        "prop_p": 0.5034876984173772,
+        "ratio": 3.193245230507765,
+        "log_scale": true
+      },
+      "bland_altman_country": {
+        "n": 9,
+        "bias": 1.265023435412738,
+        "sd": 0.6713286339148193,
+        "loa_low": -0.05075650885078242,
+        "loa_high": 2.580803379676259,
+        "bias_ci_low": 0.7489945667832257,
+        "bias_ci_high": 1.7810523040422503,
+        "loa_ci_halfwidth": 0.8937882186386009,
+        "prop_slope": -0.4963509491943051,
+        "prop_p": 0.09868441259041703,
+        "ratio": 3.5431757709225957,
+        "log_scale": true
+      },
+      "ks_tr_pooled": {
+        "ks_d": 0.4444391891599711,
+        "ks_p": 0.0
+      },
+      "wasserstein_tr_pooled_log10": 0.5668093022960891,
+      "n_provinces": 73,
+      "n_countries": 9,
+      "share_provinces_ks_p_lt_0_001": 1.0
+    },
+    "rural_urban_ratio_by_method": {
+      "ookla_ecological": {
+        "slope": 1.02264889621573,
+        "ratio_rural_urban": 0.3596410255688089,
+        "ratio_ci_low": 0.21328066955806477,
+        "ratio_ci_high": 0.6001941811977932,
+        "n_regions": 73
+      },
+      "ndt_ecological": {
+        "slope": 0.2403092041330914,
+        "ratio_rural_urban": 0.7863846700804734,
+        "ratio_ci_low": 0.4893339253211792,
+        "ratio_ci_high": 1.3493390319776544,
+        "n_regions": 73
+      },
+      "ookla_direct_test_weighted": {
+        "ratio": 0.42424522004546467,
+        "ci_low": 0.35196011004353317,
+        "ci_high": 0.5241508700693789,
+        "gap_pct": 57.575477995453525,
+        "n_boot": 500,
+        "cluster": "block"
+      },
+      "difference_ookla_minus_ndt": -0.4267436445116645
+    }
+  },
+  "mlab_access": {
+    "mode": "statistics_api_fallback",
+    "reason": "no GCP credentials: DefaultCredentialsError",
+    "note": "Key-less M-Lab Statistics API (daily histograms per country / ISO 3166-2 region, built by M-Lab from the same NDT tables). Join level: (region, quarter) instead of (h3, quarter)."
+  },
+  "selection_bias": {
+    "TR 2026Q3": {
+      "table": [
+        {
+          "kapsam": "TR 2026Q3",
+          "yontem": "Naif (test ağırlıklı, testli hücreler)",
+          "kirsal_mbps": 43.595775581131285,
+          "kentsel_mbps": 174.87867880500255,
+          "oran_kirsal_kentsel": 0.24929154245122415,
+          "oran_ci_low": 0.21149746616790682,
+          "oran_ci_high": 0.3057142593535092,
+          "ucurum_yuzde": 75.0708457548776,
+          "naif_ucuruma_gore_yanlilik_payi_yuzde": 0.0
+        },
+        {
+          "kapsam": "TR 2026Q3",
+          "yontem": "Nüfus ağırlıklı (testli hücreler)",
+          "kirsal_mbps": 29.841263579288555,
+          "kentsel_mbps": 139.74459107600615,
+          "oran_kirsal_kentsel": 0.21354145695025928,
+          "oran_ci_low": 0.17608736512550213,
+          "oran_ci_high": 0.2738510740448142,
+          "ucurum_yuzde": 78.64585430497407,
+          "naif_ucuruma_gore_yanlilik_payi_yuzde": -4.76217966395322
+        },
+        {
+          "kapsam": "TR 2026Q3",
+          "yontem": "IPW (nüfus × 1/ê, gözlenenlere göre)",
+          "kirsal_mbps": 26.18507391570788,
+          "kentsel_mbps": 121.16123397652265,
+          "oran_kirsal_kentsel": 0.21611759022511892,
+          "oran_ci_low": 0.17670116419194473,
+          "oran_ci_high": 0.2622391133275965,
+          "ucurum_yuzde": 78.38824097748811,
+          "naif_ucuruma_gore_yanlilik_payi_yuzde": -4.419019379963456
+        },
+        {
+          "kapsam": "TR 2026Q3",
+          "yontem": "Heckman (tüm nüfuslu hücreler, E[y*|X])",
+          "kirsal_mbps": 23.753938073412264,
+          "kentsel_mbps": 94.25935189811287,
+          "oran_kirsal_kentsel": 0.2520061680361271,
+          "oran_ci_low": 0.19467828679682422,
+          "oran_ci_high": 0.3149855448835073,
+          "ucurum_yuzde": 74.7993831963873,
+          "naif_ucuruma_gore_yanlilik_payi_yuzde": 0.36160849895934627
+        },
+        {
+          "kapsam": "TR 2026Q3",
+          "yontem": "AIPW (çift sağlam, uzamsal çapraz uydurma)",
+          "kirsal_mbps": 26.744860761992935,
+          "kentsel_mbps": 134.489444858743,
+          "oran_kirsal_kentsel": 0.19886215449906575,
+          "oran_ci_low": 0.16511220787433287,
+          "oran_ci_high": 0.2544653759708794,
+          "ucurum_yuzde": 80.11378455009343,
+          "naif_ucuruma_gore_yanlilik_payi_yuzde": -6.717572906640893
+        }
+      ],
+      "heckman": {
+        "beta": {
+          "const": 2.8247699880752823,
+          "urban": 0.7003917752190264,
+          "log_ntl": 0.22499199535365533,
+          "log_road": 0.026436296396791584,
+          "slope": 0.011433855919399853,
+          "elev_km": 0.030671775472558435
+        },
+        "gamma": {
+          "const": -3.3653419070966546,
+          "log_pop": 0.3501284653179128,
+          "log_ntl": 0.5314032313605488,
+          "log_road": 0.07509150651485823,
+          "slope": 0.027441848570281552,
+          "urban": 0.016849912720435067
+        },
+        "lambda_coef": 0.029660729499684284,
+        "lambda_se_naive": 0.025746151811614906,
+        "lambda_p_naive": 0.24931771358998234,
+        "rho": 0.029210961433715408,
+        "sigma": 1.0153972359653234,
+        "rho_sigma": 0.029660729499684284,
+        "probit_pseudo_r2": 0.39092779353460694,
+        "n_obs": 18131,
+        "n_total": 137300,
+        "lambda_se_bootstrap": 0.04611091677174043,
+        "lambda_p_bootstrap": 0.5200635504883437,
+        "n_boot_ok": 200
+      },
+      "propensity_auc": 0.8937774333800645,
+      "frustration": {
+        "beta_speed_resid": 0.07023306424069208,
+        "se": 0.00497577880496953,
+        "p_value": 3.070628561755117e-45,
+        "n": 18131,
+        "interpretation": "Yavaşlığa bağlı aşırı test kanıtı yok"
+      },
+      "n_cells": 137300,
+      "observed_share": 0.13205389657683902,
+      "observed_share_rural": 0.09657282647873067,
+      "observed_share_urban": 0.8024923924068975,
+      "aipw": {
+        "trimmed_share": 0.3291769847050255,
+        "outcome_r2_oof": 0.2507933025553343
+      },
+      "sensitivity": {
+        "tipping_delta_log": 2.4058400933740027,
+        "tipping_multiplier": 11.087741108494987,
+        "ratio_at_delta0": 0.19944190813404342,
+        "ratio_range_rho": [
+          0.0735151460678628,
+          0.47856671377212945
+        ],
+        "gap_closes_within_rho_grid": false
+      }
+    },
+    "TR 2024Q1": {
+      "table": [
+        {
+          "kapsam": "TR 2024Q1",
+          "yontem": "Naif (test ağırlıklı, testli hücreler)",
+          "kirsal_mbps": 19.006984775755676,
+          "kentsel_mbps": 65.58081734232024,
+          "oran_kirsal_kentsel": 0.28982537190017904,
+          "oran_ci_low": 0.23256034530388606,
+          "oran_ci_high": 0.36489782135866755,
+          "ucurum_yuzde": 71.01746280998209,
+          "naif_ucuruma_gore_yanlilik_payi_yuzde": 0.0
+        },
+        {
+          "kapsam": "TR 2024Q1",
+          "yontem": "Nüfus ağırlıklı (testli hücreler)",
+          "kirsal_mbps": 16.883842058559626,
+          "kentsel_mbps": 51.739078954933674,
+          "oran_kirsal_kentsel": 0.3263266838063733,
+          "oran_ci_low": 0.26729730295044324,
+          "oran_ci_high": 0.41127262136519777,
+          "ucurum_yuzde": 67.36733161936267,
+          "naif_ucuruma_gore_yanlilik_payi_yuzde": 5.139765694510792
+        },
+        {
+          "kapsam": "TR 2024Q1",
+          "yontem": "IPW (nüfus × 1/ê, gözlenenlere göre)",
+          "kirsal_mbps": 15.486842102066756,
+          "kentsel_mbps": 45.94269111954007,
+          "oran_kirsal_kentsel": 0.3370904429993215,
+          "oran_ci_low": 0.26663584404832646,
+          "oran_ci_high": 0.40059695714525906,
+          "ucurum_yuzde": 66.29095570006784,
+          "naif_ucuruma_gore_yanlilik_payi_yuzde": 6.655415334339292
+        },
+        {
+          "kapsam": "TR 2024Q1",
+          "yontem": "Heckman (tüm nüfuslu hücreler, E[y*|X])",
+          "kirsal_mbps": 12.709605451738755,
+          "kentsel_mbps": 37.49095667534517,
+          "oran_kirsal_kentsel": 0.3390045648020728,
+          "oran_ci_low": 0.25912068564279284,
+          "oran_ci_high": 0.4186343404368486,
+          "ucurum_yuzde": 66.09954351979272,
+          "naif_ucuruma_gore_yanlilik_payi_yuzde": 6.924943662586211
+        },
+        {
+          "kapsam": "TR 2024Q1",
+          "yontem": "AIPW (çift sağlam, uzamsal çapraz uydurma)",
+          "kirsal_mbps": 15.73491592238109,
+          "kentsel_mbps": 49.985963200497174,
+          "oran_kirsal_kentsel": 0.3147866904008081,
+          "oran_ci_low": 0.2529939978957406,
+          "oran_ci_high": 0.3929853912407614,
+          "ucurum_yuzde": 68.5213309599192,
+          "naif_ucuruma_gore_yanlilik_payi_yuzde": 3.5148141756931968
+        }
+      ],
+      "heckman": {
+        "beta": {
+          "const": 2.188959853751762,
+          "urban": 0.48957230088182235,
+          "log_ntl": 0.20328215924616344,
+          "log_road": 0.02207286989094513,
+          "slope": 0.01666172273791636,
+          "elev_km": 0.054793285426729066
+        },
+        "gamma": {
+          "const": -3.698463662951368,
+          "log_pop": 0.37185654673104357,
+          "log_ntl": 0.5286227446461828,
+          "log_road": 0.06283140176986306,
+          "slope": 0.017780264265647487,
+          "urban": 0.060950137889065226
+        },
+        "lambda_coef": 0.11202429036539686,
+        "lambda_se_naive": 0.027040847291130307,
+        "lambda_p_naive": 3.4512220979672926e-05,
+        "rho": 0.11789553000872738,
+        "sigma": 0.9501996416412405,
+        "rho_sigma": 0.11202429036539686,
+        "probit_pseudo_r2": 0.44928994920311394,
+        "n_obs": 14102,
+        "n_total": 137300,
+        "lambda_se_bootstrap": 0.04550239582425052,
+        "lambda_p_bootstrap": 0.0138186749030421,
+        "n_boot_ok": 100
+      },
+      "propensity_auc": 0.9187856219791534,
+      "frustration": {
+        "beta_speed_resid": 0.06120879058379209,
+        "se": 0.00608451791807271,
+        "p_value": 8.320084091901965e-24,
+        "n": 14102,
+        "interpretation": "Yavaşlığa bağlı aşırı test kanıtı yok"
+      },
+      "n_cells": 137300,
+      "observed_share": 0.10270939548434085,
+      "observed_share_rural": 0.06755419903526867,
+      "observed_share_urban": 0.7669902912621359,
+      "aipw": {
+        "trimmed_share": 0.5118208302986161,
+        "outcome_r2_oof": 0.12638843157163504
+      },
+      "sensitivity": {
+        "tipping_delta_log": 1.5846101521006744,
+        "tipping_multiplier": 4.877389567751172,
+        "ratio_at_delta0": 0.3156500133634872,
+        "ratio_range_rho": [
+          0.11484115208151013,
+          0.7970062308812701
+        ],
+        "gap_closes_within_rho_grid": false
+      }
+    },
+    "Bölge (9 ülke) 2026Q3": {
+      "table": [
+        {
+          "kapsam": "Bölge (9 ülke) 2026Q3",
+          "yontem": "Naif (test ağırlıklı, testli hücreler)",
+          "kirsal_mbps": 43.86459617065032,
+          "kentsel_mbps": 156.39987757928148,
+          "oran_kirsal_kentsel": 0.28046438942009205,
+          "oran_ci_low": 0.23386605118785816,
+          "oran_ci_high": 0.34434182889877163,
+          "ucurum_yuzde": 71.9535610579908,
+          "naif_ucuruma_gore_yanlilik_payi_yuzde": 0.0
+        },
+        {
+          "kapsam": "Bölge (9 ülke) 2026Q3",
+          "yontem": "Nüfus ağırlıklı (testli hücreler)",
+          "kirsal_mbps": 30.167852118359512,
+          "kentsel_mbps": 126.60105653020898,
+          "oran_kirsal_kentsel": 0.23829068212523957,
+          "oran_ci_low": 0.19258423831036436,
+          "oran_ci_high": 0.2930793009738329,
+          "ucurum_yuzde": 76.17093178747605,
+          "naif_ucuruma_gore_yanlilik_payi_yuzde": -5.8612397600256
+        },
+        {
+          "kapsam": "Bölge (9 ülke) 2026Q3",
+          "yontem": "IPW (nüfus × 1/ê, gözlenenlere göre)",
+          "kirsal_mbps": 26.8985639210065,
+          "kentsel_mbps": 103.07333859561382,
+          "oran_kirsal_kentsel": 0.26096529216480757,
+          "oran_ci_low": 0.20951638344542628,
+          "oran_ci_high": 0.3098689242096101,
+          "ucurum_yuzde": 73.90347078351924,
+          "naif_ucuruma_gore_yanlilik_payi_yuzde": -2.709955833814698
+        },
+        {
+          "kapsam": "Bölge (9 ülke) 2026Q3",
+          "yontem": "Heckman (tüm nüfuslu hücreler, E[y*|X])",
+          "kirsal_mbps": 21.6798969679241,
+          "kentsel_mbps": 80.17726963453885,
+          "oran_kirsal_kentsel": 0.2703995417497332,
+          "oran_ci_low": 0.21404857416129244,
+          "oran_ci_high": 0.32965327848182757,
+          "ucurum_yuzde": 72.96004582502668,
+          "naif_ucuruma_gore_yanlilik_payi_yuzde": -1.3987977137430516
+        },
+        {
+          "kapsam": "Bölge (9 ülke) 2026Q3",
+          "yontem": "AIPW (çift sağlam, uzamsal çapraz uydurma)",
+          "kirsal_mbps": 26.784585215883364,
+          "kentsel_mbps": 113.41722799951864,
+          "oran_kirsal_kentsel": 0.23615975886835325,
+          "oran_ci_low": 0.18820422552779287,
+          "oran_ci_high": 0.2916674399770944,
+          "ucurum_yuzde": 76.38402411316467,
+          "naif_ucuruma_gore_yanlilik_payi_yuzde": -6.157392337542757
+        }
+      ],
+      "heckman": {
+        "beta": {
+          "const": 2.702053548572562,
+          "urban": 0.6250303720921006,
+          "log_ntl": 0.23668984992833011,
+          "log_road": 0.03803198360635985,
+          "slope": 0.016057959621533672,
+          "elev_km": 0.024746380012185897
+        },
+        "gamma": {
+          "const": -3.062752139312946,
+          "log_pop": 0.25054330451554613,
+          "log_ntl": 0.5615960844214788,
+          "log_road": 0.09380582507394819,
+          "slope": 0.03728872674880717,
+          "urban": -0.04985377099759242
+        },
+        "lambda_coef": 0.10188027036635537,
+        "lambda_se_naive": 0.031016317744611596,
+        "lambda_p_naive": 0.001022374248996813,
+        "rho": 0.09948985989973162,
+        "sigma": 1.0240266743669442,
+        "rho_sigma": 0.10188027036635537,
+        "probit_pseudo_r2": 0.34763261852729943,
+        "n_obs": 22249,
+        "n_total": 172524,
+        "lambda_se_bootstrap": 0.06069814751701784,
+        "lambda_p_bootstrap": 0.09325457658581983,
+        "n_boot_ok": 200
+      },
+      "propensity_auc": 0.882111474372433,
+      "frustration": {
+        "beta_speed_resid": 0.06085933219872392,
+        "se": 0.004406855647348423,
+        "p_value": 2.213738679592659e-43,
+        "n": 22249,
+        "interpretation": "Yavaşlığa bağlı aşırı test kanıtı yok"
+      },
+      "n_cells": 172524,
+      "observed_share": 0.12896176763812572,
+      "observed_share_rural": 0.09548134078349653,
+      "observed_share_urban": 0.6823123031596058,
+      "aipw": {
+        "trimmed_share": 0.24815677818738263,
+        "outcome_r2_oof": 0.2087010490039677
+      },
+      "sensitivity": {
+        "tipping_delta_log": 1.9983443375195251,
+        "tipping_multiplier": 7.376832437902306,
+        "ratio_at_delta0": 0.2345806544441192,
+        "ratio_range_rho": [
+          0.08652261010830323,
+          0.5594763764047477
+        ],
+        "gap_closes_within_rho_grid": false
+      }
+    }
+  },
+  "panel": {
+    "quarters": [
+      "2019Q1",
+      "2026Q3"
+    ],
+    "n_quarters": 31,
+    "skipped_objects": [],
+    "countries": [
+      "TR",
+      "GR",
+      "GE",
+      "AM",
+      "IQ"
+    ],
+    "convergence": [
+      {
+        "country_code": "AM",
+        "net_type": "fixed",
+        "first_quarter": "2019Q1",
+        "last_quarter": "2026Q3",
+        "n_quarters": 31,
+        "ratio_first": 0.3826630531234126,
+        "ratio_last": 0.40668587469916223,
+        "ratio_trend_pct_per_year": -3.676826642145925,
+        "trend_p": 0.0034726912560059473,
+        "trend_ci_low": -0.06258478964094583,
+        "trend_ci_high": -0.012337728317609688,
+        "rural_cagr_pct": 30.68738789150114,
+        "urban_cagr_pct": 29.630740964600434,
+        "verdict": "Iraksama (uçurum açılıyor)"
+      },
+      {
+        "country_code": "AM",
+        "net_type": "mobile",
+        "first_quarter": "2019Q1",
+        "last_quarter": "2026Q3",
+        "n_quarters": 31,
+        "ratio_first": 0.6893145219950938,
+        "ratio_last": 0.42798924256531234,
+        "ratio_trend_pct_per_year": 1.2800260111397677,
+        "trend_p": 0.6169627805536948,
+        "trend_ci_low": -0.03712275072216817,
+        "trend_ci_high": 0.06256080918575124,
+        "rural_cagr_pct": 8.324279510346667,
+        "urban_cagr_pct": 15.431344032840965,
+        "verdict": "Anlamlı eğilim yok"
+      },
+      {
+        "country_code": "GE",
+        "net_type": "fixed",
+        "first_quarter": "2019Q1",
+        "last_quarter": "2026Q3",
+        "n_quarters": 31,
+        "ratio_first": 0.456760601933881,
+        "ratio_last": 0.723192820668752,
+        "ratio_trend_pct_per_year": 2.896323857774674,
+        "trend_p": 3.525256435120054e-05,
+        "trend_ci_low": 0.015023548240311893,
+        "trend_ci_high": 0.042079913415064604,
+        "rural_cagr_pct": 20.496691126323263,
+        "urban_cagr_pct": 13.33561143787605,
+        "verdict": "Yakınsama (uçurum daralıyor)"
+      },
+      {
+        "country_code": "GE",
+        "net_type": "mobile",
+        "first_quarter": "2019Q1",
+        "last_quarter": "2026Q3",
+        "n_quarters": 31,
+        "ratio_first": 0.8942482682388977,
+        "ratio_last": 0.578031242204124,
+        "ratio_trend_pct_per_year": -0.21624269342878089,
+        "trend_p": 0.8952053512135256,
+        "trend_ci_low": -0.03437590664155574,
+        "trend_ci_high": 0.030046369930646494,
+        "rural_cagr_pct": 24.603605123186824,
+        "urban_cagr_pct": 32.06817622288405,
+        "verdict": "Anlamlı eğilim yok"
+      },
+      {
+        "country_code": "GR",
+        "net_type": "fixed",
+        "first_quarter": "2019Q1",
+        "last_quarter": "2026Q3",
+        "n_quarters": 31,
+        "ratio_first": 0.6540569019353315,
+        "ratio_last": 0.5057426446210654,
+        "ratio_trend_pct_per_year": -3.1656947566293225,
+        "trend_p": 0.00013908395948613472,
+        "trend_ci_low": -0.0487182730928902,
+        "trend_ci_high": -0.015619449862914882,
+        "rural_cagr_pct": 25.565022797738912,
+        "urban_cagr_pct": 29.945169773059565,
+        "verdict": "Iraksama (uçurum açılıyor)"
+      },
+      {
+        "country_code": "GR",
+        "net_type": "mobile",
+        "first_quarter": "2019Q1",
+        "last_quarter": "2026Q3",
+        "n_quarters": 31,
+        "ratio_first": 1.1235022952618874,
+        "ratio_last": 0.8976656525085268,
+        "ratio_trend_pct_per_year": -3.9301047499207042,
+        "trend_p": 0.05664979405060378,
+        "trend_ci_low": -0.0813234733541465,
+        "trend_ci_high": 0.0011351055201482482,
+        "rural_cagr_pct": 17.462510557268306,
+        "urban_cagr_pct": 21.03023030387996,
+        "verdict": "Anlamlı eğilim yok"
+      },
+      {
+        "country_code": "IQ",
+        "net_type": "fixed",
+        "first_quarter": "2019Q1",
+        "last_quarter": "2026Q3",
+        "n_quarters": 31,
+        "ratio_first": 1.0797687211732736,
+        "ratio_last": 0.791598051965368,
+        "ratio_trend_pct_per_year": -5.3618437038136735,
+        "trend_p": 0.18034046493006795,
+        "trend_ci_low": -0.13573341560469676,
+        "trend_ci_high": 0.02551452012488993,
+        "rural_cagr_pct": 24.611723072094893,
+        "urban_cagr_pct": 29.878033629247057,
+        "verdict": "Anlamlı eğilim yok"
+      },
+      {
+        "country_code": "IQ",
+        "net_type": "mobile",
+        "first_quarter": "2019Q1",
+        "last_quarter": "2026Q3",
+        "n_quarters": 31,
+        "ratio_first": 0.9371303873807526,
+        "ratio_last": 1.1481731031040052,
+        "ratio_trend_pct_per_year": 7.4489282592155925,
+        "trend_p": 0.04481324072837457,
+        "trend_ci_low": 0.0016629016419611592,
+        "trend_ci_high": 0.14202802381753832,
+        "rural_cagr_pct": 30.755147314944043,
+        "urban_cagr_pct": 27.261727596260066,
+        "verdict": "Yakınsama (uçurum daralıyor)"
+      },
+      {
+        "country_code": "TR",
+        "net_type": "fixed",
+        "first_quarter": "2019Q1",
+        "last_quarter": "2026Q3",
+        "n_quarters": 31,
+        "ratio_first": 0.51918487803775,
+        "ratio_last": 0.3091791991691693,
+        "ratio_trend_pct_per_year": -8.169850491393227,
+        "trend_p": 2.7825387765437296e-37,
+        "trend_ci_low": -0.09832212964827569,
+        "trend_ci_high": -0.07213690287569363,
+        "rural_cagr_pct": 27.882578950714752,
+        "urban_cagr_pct": 37.033354179012036,
+        "verdict": "Iraksama (uçurum açılıyor)"
+      },
+      {
+        "country_code": "TR",
+        "net_type": "mobile",
+        "first_quarter": "2019Q1",
+        "last_quarter": "2026Q3",
+        "n_quarters": 31,
+        "ratio_first": 0.7043803442621676,
+        "ratio_last": 0.39913720513978646,
+        "ratio_trend_pct_per_year": -2.5360838591585555,
+        "trend_p": 0.43683969017348645,
+        "trend_ci_low": -0.0904401729836665,
+        "trend_ci_high": 0.039064238287707415,
+        "rural_cagr_pct": 16.583796375566884,
+        "urban_cagr_pct": 25.756235663621794,
+        "verdict": "Anlamlı eğilim yok"
+      }
+    ],
+    "sigma_convergence_tr_fixed": {
+      "kirsal": {
+        "n": 31,
+        "slope_per_year": 0.0223124480874579,
+        "p_value": 3.029853477980926e-09,
+        "ci_low": 0.014937777400573282,
+        "ci_high": 0.02968711877434252,
+        "pct_change_per_year": NaN,
+        "first": 0.17880544010364804,
+        "last": 0.3065997992226552,
+        "r2": 0.6559269070622249,
+        "verdict": "sigma-ıraksama"
+      },
+      "genel": {
+        "n": 31,
+        "slope_per_year": 0.015388422926242588,
+        "p_value": 9.446751473111303e-11,
+        "ci_low": 0.010730786575262542,
+        "ci_high": 0.020046059277222635,
+        "pct_change_per_year": NaN,
+        "first": 0.07212692804010848,
+        "last": 0.15487404248689413,
+        "r2": 0.7467762288402446,
+        "verdict": "sigma-ıraksama"
+      }
+    },
+    "beta_convergence_tr_fixed": {
+      "kirsal": {
+        "start": "2019Q1",
+        "end": "2026Q3",
+        "years": 7.5,
+        "n": 80,
+        "beta": -0.04906871490164072,
+        "p_value": 0.034934397524815995,
+        "ci_low": -0.09466735564822568,
+        "ci_high": -0.0034700741550557704,
+        "r2": 0.050095275470660616,
+        "half_life_years": 11.328644516790956,
+        "verdict": "beta-yakınsama (geride kalan iller daha hızlı büyüyor)"
+      },
+      "genel": {
+        "start": "2019Q1",
+        "end": "2026Q3",
+        "years": 7.5,
+        "n": 81,
+        "beta": 0.04251207759400538,
+        "p_value": 0.17845206207004172,
+        "ci_low": -0.019412771542652772,
+        "ci_high": 0.10443692673066354,
+        "r2": 0.0341945154693899,
+        "half_life_years": null,
+        "verdict": "Anlamlı yakınsama yok"
+      }
+    }
+  },
+  "mllib": {
+    "features": [
+      "log_pop_density",
+      "log_ntl",
+      "log_road",
+      "urban",
+      "elev_km",
+      "slope",
+      "lag_log_pop_density",
+      "lag_log_ntl",
+      "lag_log_road",
+      "lag_urban",
+      "lag_elev_km",
+      "lag_slope",
+      "lag_target",
+      "has_lag_target"
+    ],
+    "n_train": 17872,
+    "n_test": 4377,
+    "validation": "spatial hold-out (5 block groups) + 3-fold block CV",
+    "baseline_mean": {
+      "rmse_log": 1.1449119208548855,
+      "mae_log": 0.9112549644670414,
+      "r2_log": -0.00999338185369436,
+      "rmse_mbps": 96.71278110340269,
+      "mae_mbps": 51.92342900773228,
+      "mape_pct": 136.60781780651075
+    },
+    "GBTRegressor": {
+      "metrics": {
+        "rmse_log": 0.9935880327092036,
+        "mae_log": 0.763728932135391,
+        "r2_log": 0.23934613305506824,
+        "rmse_mbps": 84.72727259857092,
+        "mae_mbps": 43.4983650111407,
+        "mape_pct": 119.48225848836191
+      },
+      "best_params": {
+        "maxDepth": 3,
+        "maxIter": 80
+      },
+      "cv_rmse": [
+        1.0016816209029442,
+        1.0012456937501442,
+        1.0143541514087873,
+        1.020228657958265
+      ],
+      "feature_importance": {
+        "urban": 0.18358,
+        "log_pop_density": 0.14109,
+        "lag_elev_km": 0.09726,
+        "lag_slope": 0.08933,
+        "lag_target": 0.08344,
+        "lag_log_pop_density": 0.0803,
+        "lag_log_ntl": 0.07472,
+        "elev_km": 0.07141,
+        "log_ntl": 0.06945,
+        "slope": 0.04001,
+        "lag_urban": 0.03539,
+        "lag_log_road": 0.02079,
+        "has_lag_target": 0.00764,
+        "log_road": 0.00559
+      }
+    },
+    "RandomForestRegressor": {
+      "metrics": {
+        "rmse_log": 0.9907630808525065,
+        "mae_log": 0.7627728668380535,
+        "r2_log": 0.24366533931174672,
+        "rmse_mbps": 84.86929684417503,
+        "mae_mbps": 43.3914673599014,
+        "mape_pct": 117.48462083807662
+      },
+      "best_params": {
+        "numTrees": 120,
+        "maxDepth": 10
+      },
+      "cv_rmse": [
+        0.9972426013558954,
+        0.9917794765906871,
+        0.99683317306649,
+        0.9905506960573827
+      ],
+      "feature_importance": {
+        "log_pop_density": 0.20785,
+        "lag_log_pop_density": 0.1228,
+        "urban": 0.11661,
+        "lag_urban": 0.1081,
+        "log_ntl": 0.09274,
+        "lag_log_ntl": 0.06341,
+        "lag_elev_km": 0.0533,
+        "elev_km": 0.04953,
+        "lag_slope": 0.049,
+        "lag_target": 0.04162,
+        "slope": 0.04134,
+        "lag_log_road": 0.03186,
+        "log_road": 0.01748,
+        "has_lag_target": 0.00437
+      }
+    }
+  },
+  "cnn": {
+    "spatial_cv": {
+      "folds": [
+        {
+          "fold": 0,
+          "n_test": 7100,
+          "rmse_log": 1.0340862872007246,
+          "mae_log": 0.7952473393150072,
+          "r2_log": 0.315257756994873,
+          "mae_mbps": 67.09915393237223
+        },
+        {
+          "fold": 1,
+          "n_test": 7100,
+          "rmse_log": 1.0605454350477528,
+          "mae_log": 0.8257886341265418,
+          "r2_log": 0.25736704391663856,
+          "mae_mbps": 58.48558638730421
+        },
+        {
+          "fold": 2,
+          "n_test": 7099,
+          "rmse_log": 1.1001796458376656,
+          "mae_log": 0.852940024139706,
+          "r2_log": 0.2129980032216563,
+          "mae_mbps": 66.6547349056772
+        },
+        {
+          "fold": 3,
+          "n_test": 7099,
+          "rmse_log": 1.0898299339164488,
+          "mae_log": 0.8566203795129628,
+          "r2_log": 0.26626236415290716,
+          "mae_mbps": 61.60967521788984
+        },
+        {
+          "fold": 4,
+          "n_test": 7099,
+          "rmse_log": 1.0698377226507236,
+          "mae_log": 0.8352469981563383,
+          "r2_log": 0.26476126159242375,
+          "mae_mbps": 70.04076635708405
+        }
+      ],
+      "overall": {
+        "rmse_log": 1.0711446389218897,
+        "mae_log": 0.833167398847146,
+        "r2_log": 0.2681971889336374,
+        "mae_mbps": 64.77787148507888
+      }
+    },
+    "random_cv": {
+      "folds": [
+        {
+          "fold": 0,
+          "n_test": 7100,
+          "rmse_log": 1.0590520394763725,
+          "mae_log": 0.8192255010584647,
+          "r2_log": 0.2790570364914037,
+          "mae_mbps": 62.95601166530858
+        },
+        {
+          "fold": 1,
+          "n_test": 7100,
+          "rmse_log": 1.0494997724567192,
+          "mae_log": 0.8049706155164044,
+          "r2_log": 0.3100150634906247,
+          "mae_mbps": 61.33573019694872
+        },
+        {
+          "fold": 2,
+          "n_test": 7099,
+          "rmse_log": 1.0376113646838765,
+          "mae_log": 0.8039651245520433,
+          "r2_log": 0.31188949942917754,
+          "mae_mbps": 62.129913728509685
+        },
+        {
+          "fold": 3,
+          "n_test": 7099,
+          "rmse_log": 1.0364073706305947,
+          "mae_log": 0.8034561793027838,
+          "r2_log": 0.30598409464251664,
+          "mae_mbps": 61.54970515757333
+        },
+        {
+          "fold": 4,
+          "n_test": 7099,
+          "rmse_log": 1.0305797377263333,
+          "mae_log": 0.797520559430252,
+          "r2_log": 0.32512643374829175,
+          "mae_mbps": 62.65322391320894
+        }
+      ],
+      "overall": {
+        "rmse_log": 1.0426811620866494,
+        "mae_log": 0.8058279492673281,
+        "r2_log": 0.30657277131650706,
+        "mae_mbps": 62.12491811291659
+      }
+    },
+    "leakage_r2_inflation": 0.038375582382869644,
+    "n_train": 35497,
+    "n_zero_test": 280142,
+    "blindspot_summary": {
+      "zero_test_population": 25135344.090837,
+      "zero_test_pop_share": 0.3061234232637304,
+      "pred_median_mbps_rural": 25.170225143432617,
+      "pred_median_mbps_urban": 63.553260803222656,
+      "observed_median_mbps": 45.627
+    }
+  },
+  "xai": {
+    "shap_GBT": {
+      "n_explained": 3000,
+      "base_value_log": 3.800421224402056,
+      "base_value_mbps": 44.7200176892326,
+      "additivity_max_abs_err": 2.6645352591003757e-15,
+      "mean_abs": {
+        "urban": 0.2877,
+        "lag_log_ntl": 0.08671,
+        "log_ntl": 0.08139,
+        "log_pop_density": 0.07925,
+        "lag_elev_km": 0.06057,
+        "lag_target": 0.05249,
+        "lag_slope": 0.04524,
+        "lag_log_pop_density": 0.04449,
+        "lag_urban": 0.0432,
+        "elev_km": 0.03938,
+        "slope": 0.03512,
+        "lag_log_road": 0.0343,
+        "has_lag_target": 0.00586,
+        "log_road": 0.00534
+      },
+      "signed_mean_rural": {
+        "urban": -0.25878,
+        "lag_log_ntl": -0.02384,
+        "log_ntl": -0.06158,
+        "log_pop_density": -0.03346,
+        "lag_elev_km": 0.00768,
+        "lag_target": -0.01448,
+        "lag_slope": 0.00068,
+        "lag_log_pop_density": -0.03019,
+        "lag_urban": -0.02589,
+        "elev_km": -0.00088,
+        "slope": 0.00752,
+        "lag_log_road": -0.02116,
+        "has_lag_target": 0.00124,
+        "log_road": 0.0017
+      },
+      "signed_mean_urban": {
+        "urban": 0.35362,
+        "lag_log_ntl": 0.04623,
+        "log_ntl": 0.04646,
+        "log_pop_density": 0.0051,
+        "lag_elev_km": 0.03254,
+        "lag_target": 0.02824,
+        "lag_slope": 6e-05,
+        "lag_log_pop_density": 0.01863,
+        "lag_urban": 0.00043,
+        "elev_km": 0.01416,
+        "slope": 0.00356,
+        "lag_log_road": 0.01136,
+        "has_lag_target": -0.00068,
+        "log_road": -0.00073
+      }
+    },
+    "shap_RF": {
+      "n_explained": 3000,
+      "base_value_log": 3.8001992710241383,
+      "base_value_mbps": 44.7100930316923,
+      "additivity_max_abs_err": 6.217248937900877e-15,
+      "mean_abs": {
+        "log_pop_density": 0.14889,
+        "urban": 0.10663,
+        "lag_urban": 0.10522,
+        "log_ntl": 0.08941,
+        "lag_log_pop_density": 0.06919,
+        "lag_log_ntl": 0.06412,
+        "lag_elev_km": 0.03768,
+        "lag_target": 0.0358,
+        "lag_slope": 0.0348,
+        "elev_km": 0.03361,
+        "slope": 0.02496,
+        "lag_log_road": 0.02081,
+        "log_road": 0.00579,
+        "has_lag_target": 0.00259
+      },
+      "signed_mean_rural": {
+        "log_pop_density": -0.12927,
+        "urban": -0.09448,
+        "lag_urban": -0.06714,
+        "log_ntl": -0.06721,
+        "lag_log_pop_density": -0.05111,
+        "lag_log_ntl": -0.0443,
+        "lag_elev_km": 0.00564,
+        "lag_target": -0.00748,
+        "lag_slope": 0.00165,
+        "elev_km": 0.00659,
+        "slope": -0.00145,
+        "lag_log_road": -0.00918,
+        "log_road": -0.0009,
+        "has_lag_target": 7e-05
+      },
+      "signed_mean_urban": {
+        "log_pop_density": 0.13249,
+        "urban": 0.13431,
+        "lag_urban": 0.10609,
+        "log_ntl": 0.03027,
+        "lag_log_pop_density": 0.05621,
+        "lag_log_ntl": 0.01544,
+        "lag_elev_km": 0.01563,
+        "lag_target": 0.01264,
+        "lag_slope": 0.01043,
+        "elev_km": 0.01585,
+        "slope": 0.00051,
+        "lag_log_road": 0.0004,
+        "log_road": 0.00035,
+        "has_lag_target": -0.0006
+      }
+    },
+    "error_slices_mllib": {
+      "GBTRegressor": [
+        {
+          "dilim": "Tümü",
+          "n": 4377,
+          "rmse_log": 0.9935880327092036,
+          "mae_log": 0.763728932135391,
+          "bias_log": 0.005784202034124219,
+          "bias_carpan": 1.0058009628310725,
+          "mae_mbps": 43.4983650111407,
+          "r2_log": 0.23934613305506824
+        },
+        {
+          "dilim": "Kırsal",
+          "n": 3044,
+          "rmse_log": 1.0466493045195706,
+          "mae_log": 0.805313960607894,
+          "bias_log": 0.0036569009842205317,
+          "bias_carpan": 1.0036635956046587,
+          "mae_mbps": 35.70147065214078,
+          "r2_log": 0.04381686728593337
+        },
+        {
+          "dilim": "Kentsel",
+          "n": 1333,
+          "rmse_log": 0.8602344459965572,
+          "mae_log": 0.6687665715425186,
+          "bias_log": 0.010642044791743742,
+          "bias_carpan": 1.0106988727601105,
+          "mae_mbps": 61.303126022990476,
+          "r2_log": 0.2308674349561295
+        },
+        {
+          "dilim": "1 test",
+          "n": 1146,
+          "rmse_log": 1.1388002147358773,
+          "mae_log": 0.8819886879618672,
+          "bias_log": 0.16386876931231056,
+          "bias_carpan": 1.1780597073627683,
+          "mae_mbps": 34.57517206583102,
+          "r2_log": -0.018484732932151582
+        },
+        {
+          "dilim": "2–9 test",
+          "n": 1677,
+          "rmse_log": 1.0217080502214997,
+          "mae_log": 0.792043204763455,
+          "bias_log": 0.08362418698235792,
+          "bias_carpan": 1.0872202255084127,
+          "mae_mbps": 37.895187881486976,
+          "r2_log": 0.028174024529929342
+        },
+        {
+          "dilim": "10+ test",
+          "n": 1554,
+          "rmse_log": 0.8352906874769293,
+          "mae_log": 0.6459627060257352,
+          "bias_log": -0.19479660160743914,
+          "bias_carpan": 0.8230020383246721,
+          "mae_mbps": 56.1254609968255,
+          "r2_log": 0.24507743046608366
+        }
+      ],
+      "RandomForestRegressor": [
+        {
+          "dilim": "Tümü",
+          "n": 4377,
+          "rmse_log": 0.9907630808525065,
+          "mae_log": 0.7627728668380535,
+          "bias_log": -0.005100482486641339,
+          "bias_carpan": 0.9949125028875518,
+          "mae_mbps": 43.3914673599014,
+          "r2_log": 0.24366533931174672
+        },
+        {
+          "dilim": "Kırsal",
+          "n": 3044,
+          "rmse_log": 1.0443878601418373,
+          "mae_log": 0.8040549234308287,
+          "bias_log": 0.0015578281530855213,
+          "bias_carpan": 1.0015590421977052,
+          "mae_mbps": 35.62709237725256,
+          "r2_log": 0.04794436044432093
+        },
+        {
+          "dilim": "Kentsel",
+          "n": 1333,
+          "rmse_log": 0.8558008349175461,
+          "mae_log": 0.6685023640110412,
+          "bias_log": -0.02030520685823065,
+          "bias_carpan": 0.9798995555979435,
+          "mae_mbps": 61.12196807046632,
+          "r2_log": 0.23877515614063916
+        },
+        {
+          "dilim": "1 test",
+          "n": 1146,
+          "rmse_log": 1.142967865074945,
+          "mae_log": 0.8860590170622963,
+          "bias_log": 0.16507221804746255,
+          "bias_carpan": 1.1794782952552196,
+          "mae_mbps": 34.68269602679742,
+          "r2_log": -0.025953040891655732
+        },
+        {
+          "dilim": "2–9 test",
+          "n": 1677,
+          "rmse_log": 1.0160732567421171,
+          "mae_log": 0.7900366396468541,
+          "bias_log": 0.07832800960539832,
+          "bias_carpan": 1.0814773354522564,
+          "mae_mbps": 37.7276046152227,
+          "r2_log": 0.03886384594157133
+        },
+        {
+          "dilim": "10+ test",
+          "n": 1554,
+          "rmse_log": 0.8290355584679856,
+          "mae_log": 0.6424335649350031,
+          "bias_log": -0.2206265417211546,
+          "bias_carpan": 0.8020161439368466,
+          "mae_mbps": 55.9259266717182,
+          "r2_log": 0.2563416696457538
+        }
+      ]
+    },
+    "cnn": {
+      "n_explained": 4000,
+      "channel_attribution": {
+        "Tümü": {
+          "pop": 0.23499999940395355,
+          "ntl": 0.2867000102996826,
+          "road": 0.12150000035762787,
+          "elev": 0.14970000088214874,
+          "slope": 0.2071000039577484
+        },
+        "Kırsal": {
+          "pop": 0.22450000047683716,
+          "ntl": 0.27239999175071716,
+          "road": 0.11969999969005585,
+          "elev": 0.1535000056028366,
+          "slope": 0.23000000417232513
+        },
+        "Kentsel": {
+          "pop": 0.24560000002384186,
+          "ntl": 0.3009999990463257,
+          "road": 0.12319999933242798,
+          "elev": 0.1459999978542328,
+          "slope": 0.1842000037431717
+        }
+      },
+      "gradcam_centre_focus_rural": 0.3171660304069519,
+      "gradcam_centre_focus_urban": 0.18522042036056519,
+      "gradcam_zero_map_share_rural": 0.5925,
+      "gradcam_zero_map_share_urban": 0.05349999999999999,
+      "error_slices_spatial_cv": [
+        {
+          "dilim": "Tümü",
+          "n": 35497,
+          "rmse_log": 1.0711446389218897,
+          "mae_log": 0.833167398847146,
+          "bias_log": 0.13941277780808384,
+          "bias_carpan": 1.1495985308413452,
+          "mae_mbps": 64.77787148507888,
+          "r2_log": 0.2681971889336374
+        },
+        {
+          "dilim": "Kırsal",
+          "n": 17532,
+          "rmse_log": 1.1095018634826728,
+          "mae_log": 0.864056764007094,
+          "bias_log": 0.12380498499061966,
+          "bias_carpan": 1.1317951324378395,
+          "mae_mbps": 44.592221621153264,
+          "r2_log": 0.05905001424098755
+        },
+        {
+          "dilim": "Kentsel",
+          "n": 17965,
+          "rmse_log": 1.032338753481512,
+          "mae_log": 0.803022542182286,
+          "bias_log": 0.15464438502632946,
+          "bias_carpan": 1.1672427982734654,
+          "mae_mbps": 84.47699831025804,
+          "r2_log": 0.1503285131330242
+        },
+        {
+          "dilim": "1 test",
+          "n": 9306,
+          "rmse_log": 1.2828692305393736,
+          "mae_log": 0.9984982164187831,
+          "bias_log": 0.3962443833535958,
+          "bias_carpan": 1.4862324836522853,
+          "mae_mbps": 51.20490619539564,
+          "r2_log": -0.12316400718096365
+        },
+        {
+          "dilim": "2–9 test",
+          "n": 13264,
+          "rmse_log": 1.1117360041436999,
+          "mae_log": 0.8856925087879207,
+          "bias_log": 0.21662343388651098,
+          "bias_carpan": 1.2418763655200133,
+          "mae_mbps": 60.50347091549951,
+          "r2_log": 0.04933826560732879
+        },
+        {
+          "dilim": "10+ test",
+          "n": 12927,
+          "rmse_log": 0.8352487338777672,
+          "mae_log": 0.6602532156200945,
+          "bias_log": -0.12470086522052229,
+          "bias_carpan": 0.8827609275885017,
+          "mae_mbps": 78.93472645070838,
+          "r2_log": 0.2656991019881556
+        }
+      ]
+    }
+  },
+  "turkey": {
+    "quarter": "2026Q3",
+    "ddi_meta": {
+      "weights_pca": {
+        "fixed_rural_gap": 0.1893,
+        "mobile_rural_gap": 0.1717,
+        "speed_deficit": 0.2968,
+        "blind_spot_share": 0.186,
+        "slow_share": 0.1561
+      },
+      "pc1_variance_explained": 0.4381421020616479,
+      "spearman_pca_vs_equal": 0.9843044263775971,
+      "leave_one_out_spearman": {
+        "fixed_rural_gap": 0.8714317976513098,
+        "mobile_rural_gap": 0.9194218608852756,
+        "speed_deficit": 0.8745934959349593,
+        "blind_spot_share": 0.812330623306233,
+        "slow_share": 0.9028455284552845
+      },
+      "n_imputed_provinces": 0
+    },
+    "moran_tr_ddi": {
+      "I": 0.14218160857346365,
+      "expected_I": -0.0125,
+      "z_sim": 2.1407776792332687,
+      "p_sim": 0.0343,
+      "permutations": 9999
+    },
+    "moran_fixed_rural_urban_ratio": {
+      "I": 0.1391899646469057,
+      "expected_I": -0.0125,
+      "z_sim": 2.11443999821629,
+      "p_sim": 0.0357,
+      "permutations": 9999
+    },
+    "lisa_counts": {
+      "Anlamsız": 72,
+      "LL": 4,
+      "LH": 3,
+      "HH": 2
+    },
+    "correlations": [
+      {
+        "btk_gosterge": "sabit_genisbant_100",
+        "n": 81,
+        "spearman_rho": -0.3347335140018067,
+        "spearman_p": 0.0022550642235197875,
+        "pearson_r": -0.38767199720503825,
+        "pearson_p": 0.00034925144249431844
+      },
+      {
+        "btk_gosterge": "fiber_abone_100",
+        "n": 81,
+        "spearman_rho": -0.44812556458897923,
+        "spearman_p": 2.7267720724191304e-05,
+        "pearson_r": -0.5772128106444467,
+        "pearson_p": 1.6933365897293934e-08
+      },
+      {
+        "btk_gosterge": "fiber_payi",
+        "n": 81,
+        "spearman_rho": -0.31989611562782294,
+        "spearman_p": 0.0036000944014683662,
+        "pearson_r": -0.32058633488093985,
+        "pearson_p": 0.0035243789910440835
+      },
+      {
+        "btk_gosterge": "xdsl_payi",
+        "n": 81,
+        "spearman_rho": 0.43337850045167114,
+        "spearman_p": 5.314606877082991e-05,
+        "pearson_r": 0.38371263369267333,
+        "pearson_p": 0.00040605118744964174
+      },
+      {
+        "btk_gosterge": "fiber_km_10bin_kisi",
+        "n": 81,
+        "spearman_rho": 0.153906955736224,
+        "spearman_p": 0.17011880619729278,
+        "pearson_r": 0.21048522082539223,
+        "pearson_p": 0.05927982499016639
+      },
+      {
+        "btk_gosterge": "fiber_km_100km2",
+        "n": 81,
+        "spearman_rho": -0.3530939476061427,
+        "spearman_p": 0.0012238127931164847,
+        "pearson_r": -0.4463212037604536,
+        "pearson_p": 2.9636828636927692e-05
+      },
+      {
+        "btk_gosterge": "mobil_genisbant_100",
+        "n": 81,
+        "spearman_rho": -0.16899277326106593,
+        "spearman_p": 0.13151221862192705,
+        "pearson_r": -0.2945599581695145,
+        "pearson_p": 0.007600129725254885
+      }
+    ],
+    "speed_vs_btk": [
+      {
+        "btk_gosterge": "sabit_genisbant_100",
+        "n": 81,
+        "spearman_rho": 0.2656278229448961,
+        "spearman_p": 0.016542576730796076,
+        "pearson_r": 0.38541042474285947,
+        "pearson_p": 0.0003807319369417593
+      },
+      {
+        "btk_gosterge": "fiber_payi",
+        "n": 81,
+        "spearman_rho": 0.4702348690153569,
+        "spearman_p": 9.4470243473433e-06,
+        "pearson_r": 0.445698018480961,
+        "pearson_p": 3.0498684546896363e-05
+      },
+      {
+        "btk_gosterge": "fiber_km_10bin_kisi",
+        "n": 81,
+        "spearman_rho": -0.18285907859078593,
+        "spearman_p": 0.10226701143648458,
+        "pearson_r": -0.20198571567899548,
+        "pearson_p": 0.0705591631221757
+      }
+    ],
+    "last_mile_provinces": [
+      "Artvin",
+      "Çanakkale",
+      "Erzincan",
+      "Kars",
+      "Niğde",
+      "Tunceli",
+      "Yozgat",
+      "Bayburt",
+      "Kırıkkale",
+      "Ardahan"
+    ],
+    "top10_ddi": [
+      {
+        "il_adi": "Mardin",
+        "tr_ddi": 100.0
+      },
+      {
+        "il_adi": "Ağrı",
+        "tr_ddi": 90.0166032862268
+      },
+      {
+        "il_adi": "Kars",
+        "tr_ddi": 89.4486161009121
+      },
+      {
+        "il_adi": "Zonguldak",
+        "tr_ddi": 84.36031266219192
+      },
+      {
+        "il_adi": "Ardahan",
+        "tr_ddi": 82.86573896743224
+      },
+      {
+        "il_adi": "Sinop",
+        "tr_ddi": 81.84298248861087
+      },
+      {
+        "il_adi": "Çanakkale",
+        "tr_ddi": 77.06383476437257
+      },
+      {
+        "il_adi": "Amasya",
+        "tr_ddi": 76.43410690566049
+      },
+      {
+        "il_adi": "Sakarya",
+        "tr_ddi": 75.80838073830809
+      },
+      {
+        "il_adi": "Yozgat",
+        "tr_ddi": 75.7308263770637
+      }
+    ],
+    "bottom5_ddi": [
+      {
+        "il_adi": "İstanbul",
+        "tr_ddi": 0.0
+      },
+      {
+        "il_adi": "Ankara",
+        "tr_ddi": 11.699560281841828
+      },
+      {
+        "il_adi": "İzmir",
+        "tr_ddi": 14.63743028315895
+      },
+      {
+        "il_adi": "Bursa",
+        "tr_ddi": 24.177339102274832
+      },
+      {
+        "il_adi": "Yalova",
+        "tr_ddi": 27.619227888900433
+      }
+    ],
+    "rural_share_source": "WorldPop 2020 + DEGURBA kırsal ızgara payı (TÜİK ADNKS CSV yok)",
+    "btk_source": "BTK İl Bazında Yıllık İstatistik Bülteni (2024)",
+    "btk_infra_spearman": -0.25729448961156276
+  },
+  "ookla": {
+    "n_tiles": 269748,
+    "n_tests": 3615859,
+    "share_tiles_lt10_tests": 0.7511492207541854,
+    "share_rural_tiles_lt10_tests": 0.8932260530390639,
+    "partitions": [
+      {
+        "year_quarter": "2024Q1",
+        "country_code": "AM"
+      },
+      {
+        "year_quarter": "2024Q1",
+        "country_code": "AZ"
+      },
+      {
+        "year_quarter": "2024Q1",
+        "country_code": "BG"
+      },
+      {
+        "year_quarter": "2024Q1",
+        "country_code": "GE"
+      },
+      {
+        "year_quarter": "2024Q1",
+        "country_code": "GR"
+      },
+      {
+        "year_quarter": "2024Q1",
+        "country_code": "IQ"
+      },
+      {
+        "year_quarter": "2024Q1",
+        "country_code": "IR"
+      },
+      {
+        "year_quarter": "2024Q1",
+        "country_code": "SY"
+      },
+      {
+        "year_quarter": "2024Q1",
+        "country_code": "TR"
+      },
+      {
+        "year_quarter": "2026Q3",
+        "country_code": "AM"
+      },
+      {
+        "year_quarter": "2026Q3",
+        "country_code": "AZ"
+      },
+      {
+        "year_quarter": "2026Q3",
+        "country_code": "BG"
+      },
+      {
+        "year_quarter": "2026Q3",
+        "country_code": "GE"
+      },
+      {
+        "year_quarter": "2026Q3",
+        "country_code": "GR"
+      },
+      {
+        "year_quarter": "2026Q3",
+        "country_code": "IQ"
+      },
+      {
+        "year_quarter": "2026Q3",
+        "country_code": "IR"
+      },
+      {
+        "year_quarter": "2026Q3",
+        "country_code": "SY"
+      },
+      {
+        "year_quarter": "2026Q3",
+        "country_code": "TR"
+      }
+    ]
+  },
+  "aggregation": {
+    "engine": "Spark 4.2.0 local[*]",
+    "rows_r7": 76867,
+    "rows_r8_tr": 123390,
+    "spark_seconds": 15.7,
+    "spark_vs_pandas_max_rel_diff": 2.7565328177356214e-15
+  },
+  "covariate_sources": {
+    "pop": "WorldPop 2020 1km UNadj",
+    "ntl": "GHSL built-up surface 2020 (VIIRS substitute)",
+    "road": "Natural Earth 10m roads (OSM-class major network)",
+    "elev": "AWS Terrain Tiles (terrarium)",
+    "slope": "derived from elev"
+  },
+  "license_audit": {
+    "files": 107,
+    "unstamped": 0,
+    "newly_stamped": 0
+  },
+  "_license": {
+    "grudd_license": "CC BY-NC-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Speedtest(R) by Ookla(R) Global Fixed and Mobile Network Performance Maps (Ookla Open Data, CC BY-NC-SA 4.0); Measurement Lab NDT; WorldPop; GADM; Natural Earth; Mapzen/AWS Terrain Tiles",
+    "commercial_use": "prohibited",
+    "share_alike": "required"
+  }
+}

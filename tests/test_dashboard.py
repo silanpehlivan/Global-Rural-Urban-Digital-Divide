@@ -31,3 +31,14 @@ def test_sensitivity_slider_recomputes_ratio():
     after = next(m.value for m in at.metric if m.label.startswith("Kırsal / kentsel oran (tüm"))
     assert float(after) > float(before)
     assert not at.exception
+
+
+@pytest.mark.live
+@pytest.mark.skipif(not HAS_RESULTS, reason="run the pipeline first (results/metrics_summary.json)")
+def test_live_status_button_queries_bucket():
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(APP), default_timeout=180).run()
+    next(b for b in at.button if b.key == "live_status").click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert any("En güncel çeyrek" in s.value for s in at.success)

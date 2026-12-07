@@ -37,7 +37,7 @@ AS-1 ülkelere göre uçurum · AS-2 Ookla vs M-Lab · Çürütme: seçim yanlı
 - **Formül:** V̄ = Σ Pᵢ·ṽᵢ / Σ Pᵢ · DEGURBA kır/kent · Empirical Bayes
 - **Görsel:** `02_belirsizlik_haritasi.png` (küçük, sağda)
 
-### 6 · AS-1: Türkiye'de kırsal hız kentin {{kf.rq1_tr_fixed_ratio_latest|pct0}}'i
+### 6 · AS-1: Türkiye'de kırsal hız kentin {{kf.rq1_tr_fixed_ratio_latest|pct0}} kadarı
 - **Görsel:** `03_ulke_kir_kent_ucurumu_fixed.png`
 - **Vurgu:** oran {{kf.rq1_tr_fixed_ratio_latest|2}} (GA {{kf.rq1_tr_fixed_ratio_ci_low|2}}–{{kf.rq1_tr_fixed_ratio_ci_high|2}}) · kırsal {{kf.rq1_tr_fixed_rural_mbps_latest|0}} / kentsel {{kf.rq1_tr_fixed_urban_mbps_latest|0}} Mbps
 
@@ -93,3 +93,7 @@ AS-1 ülkelere göre uçurum · AS-2 Ookla vs M-Lab · Çürütme: seçim yanlı
 - [ ] Her veri slaytında kaynak ve lisans notu
 - [ ] Canlı demo için `streamlit run app/dashboard.py` sunumdan önce açık
 - [ ] Slayt 12–13 ana mesaj; en çok zaman burada
+
+<!-- grudd_license: CC BY-NC-SA 4.0 -->
+---
+*Kaynak: Ookla Open Data, M-Lab NDT, WorldPop, GADM | Lisans: CC BY-NC-SA 4.0 - ticari olmayan, aynı lisansla paylaşım*

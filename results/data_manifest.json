@@ -1,0 +1,2023 @@
+{
+  "generated_at_utc": "2026-12-07T11:40:21Z",
+  "run": {
+    "mode": "sample",
+    "started_at_utc": "2026-12-07T10:39:33Z",
+    "quarters": [
+      "2024Q1",
+      "2026Q3"
+    ],
+    "bbox": [
+      25.5,
+      35.7,
+      45.0,
+      42.3
+    ],
+    "steps": [
+      "boundaries",
+      "population",
+      "covariates",
+      "ookla",
+      "aggregate",
+      "rq1",
+      "methods",
+      "selection",
+      "ml",
+      "cnn",
+      "xai",
+      "turkey",
+      "panel",
+      "figures",
+      "finalize"
+    ],
+    "latest_quarter_discovered_live": "2026Q3",
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "summary": {
+    "n_datasets": 78,
+    "n_live_fetches": 36,
+    "total_rows_raw": 4381320,
+    "total_rows_clean": 4381320
+  },
+  "how_to_verify": {
+    "ookla_etag": "aws s3api head-object --no-sign-request --bucket ookla-open-data --key <key>  (or HTTPS HEAD)",
+    "sha256": "certutil -hashfile <file> SHA256  |  sha256sum <file>"
+  },
+  "datasets": [
+    {
+      "dataset_id": "boundaries/gadm41_tur_l1",
+      "source": "GADM 4.1 Türkiye level 1",
+      "uri": "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_TUR_1.json",
+      "access": "HTTPS download (no key)",
+      "fetched_at_utc": "2026-11-30T16:48:37Z",
+      "fingerprint": "b6e3540354814e14c0bfe39939b47db9ffe6135309d9bcd357323ec0040a3f6d",
+      "fingerprint_type": "sha256",
+      "license": "GADM licence: free for academic / non-commercial use",
+      "rows_raw": 81,
+      "rows_clean": 81,
+      "cleaned_share": 0.0,
+      "bytes_source": 529323,
+      "source_last_modified": null,
+      "live": true,
+      "notes": "81 provinces matched to plate codes",
+      "extra": {}
+    },
+    {
+      "dataset_id": "boundaries/natural_earth_admin0",
+      "source": "Natural Earth 1:50m admin-0",
+      "uri": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson",
+      "access": "HTTPS download (no key)",
+      "fetched_at_utc": "2026-11-30T16:55:25Z",
+      "fingerprint": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "fingerprint_type": "sha256",
+      "license": "Public domain",
+      "rows_raw": null,
+      "rows_clean": null,
+      "cleaned_share": null,
+      "bytes_source": 3083490,
+      "source_last_modified": null,
+      "live": true,
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "covariates/aws_terrain_tiles",
+      "source": "AWS Terrain Tiles (terrarium, zoom 7)",
+      "uri": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "access": "HTTPS, no key",
+      "fetched_at_utc": "2026-11-30T16:39:22Z",
+      "fingerprint": "d73f1773fbc0027179cb7ece2088f273c01de9da986112e678fad6486f6a52fe",
+      "fingerprint_type": "sha256_combined",
+      "license": "AWS Terrain Tiles (multi-source, attribution)",
+      "rows_raw": null,
+      "rows_clean": null,
+      "cleaned_share": null,
+      "bytes_source": null,
+      "source_last_modified": null,
+      "live": true,
+      "notes": "32 tiles",
+      "extra": {}
+    },
+    {
+      "dataset_id": "covariates/ghsl_built_s_2020",
+      "source": "JRC GHSL built-up surface 2020 (30 arc-sec)",
+      "uri": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2020_GLOBE_R2023A_4326_30ss/V1-0/GHS_BUILT_S_E2020_GLOBE_R2023A_4326_30ss_V1_0.zip",
+      "access": "HTTPS download (no key)",
+      "fetched_at_utc": "2026-11-30T16:38:24Z",
+      "fingerprint": "3dda6099f02b45e31548a4f2e75b82249b32c815238065db703b477bdcba8aa2",
+      "fingerprint_type": "sha256",
+      "license": "CC BY 4.0 (JRC)",
+      "rows_raw": null,
+      "rows_clean": null,
+      "cleaned_share": null,
+      "bytes_source": 187081725,
+      "source_last_modified": null,
+      "live": true,
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "covariates/ne_roads_10m",
+      "source": "Natural Earth 10m roads",
+      "uri": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_roads.zip",
+      "access": "HTTPS download (no key)",
+      "fetched_at_utc": "2026-11-30T16:38:27Z",
+      "fingerprint": "880b235383a1e1ccf33f4ea6f82b6755a2ffbce07e3974e412b43e88fe954ae9",
+      "fingerprint_type": "sha256",
+      "license": "Public domain",
+      "rows_raw": null,
+      "rows_clean": null,
+      "cleaned_share": null,
+      "bytes_source": 9075919,
+      "source_last_modified": null,
+      "live": true,
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "mlab/ndt/statistics_api",
+      "source": "M-Lab NDT statistics (histogram_daily_stats)",
+      "uri": "https://statistics.measurementlab.net/v0/{continent}/{country}[/{ISO3166-2}]/{year}/histogram_daily_stats.json",
+      "access": "HTTPS, no key (fallback: no GCP credentials: DefaultCredentialsError)",
+      "fetched_at_utc": "2026-12-07T01:44:57Z",
+      "fingerprint": "5e0fe991996867bb2e8d4a56c2d4c4f1ab220de70465a49d68e89d7aba1b379c",
+      "fingerprint_type": "sha256_combined",
+      "license": "M-Lab open data (CC0 1.0), attribution requested; BigQuery terms for test-level access",
+      "rows_raw": 522810,
+      "rows_clean": 522810,
+      "cleaned_share": 0.0,
+      "bytes_source": null,
+      "source_last_modified": null,
+      "live": true,
+      "notes": "88 JSON files; rows = NDT download tests in the quarter(s)",
+      "extra": {
+        "quarters": [
+          "2024Q1"
+        ],
+        "units": 88
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2019Q1",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2019/quarter=1/2019-01-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:23:23Z",
+      "fingerprint": "921e7e414a81f5eb426810e73a3ee108-28",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 55195,
+      "rows_clean": 55195,
+      "cleaned_share": 0.0,
+      "bytes_source": 227829253,
+      "source_last_modified": "Thu, 25 Aug 2022 21:03:21 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:23:23Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 150.76,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2019Q2",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2019/quarter=2/2019-04-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:23:20Z",
+      "fingerprint": "80f96a404e6d84ff0eb10db040db90f6-28",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 55639,
+      "rows_clean": 55639,
+      "cleaned_share": 0.0,
+      "bytes_source": 228023795,
+      "source_last_modified": "Thu, 25 Aug 2022 21:03:26 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:23:20Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 147.28,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2019Q3",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2019/quarter=3/2019-07-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:30:41Z",
+      "fingerprint": "4070d74dfa594cb3f96e81925557161f-32",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 73671,
+      "rows_clean": 73671,
+      "cleaned_share": 0.0,
+      "bytes_source": 261539901,
+      "source_last_modified": "Thu, 25 Aug 2022 21:03:23 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 49.8,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2019Q4",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2019/quarter=4/2019-10-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:30:41Z",
+      "fingerprint": "0eea9da4eea25362c7e2e1d6cab33bbe-37",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 74714,
+      "rows_clean": 74714,
+      "cleaned_share": 0.0,
+      "bytes_source": 305683942,
+      "source_last_modified": "Thu, 25 Aug 2022 21:03:28 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 50.03,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2020Q1",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2020/quarter=1/2020-01-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:26:34Z",
+      "fingerprint": "edaf6b4ba389b7683487456361633d1f-27",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 48254,
+      "rows_clean": 48254,
+      "cleaned_share": 0.0,
+      "bytes_source": 219391862,
+      "source_last_modified": "Mon, 01 Apr 2024 05:47:06 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:26:34Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 70.6,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2020Q2",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2020/quarter=2/2020-04-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:26:30Z",
+      "fingerprint": "f2c6598a13fdea3f3fa1672e40e56162-28",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 56602,
+      "rows_clean": 56602,
+      "cleaned_share": 0.0,
+      "bytes_source": 231238044,
+      "source_last_modified": "Mon, 01 Apr 2024 06:34:27 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:26:30Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 66.87,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2020Q3",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2020/quarter=3/2020-07-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:30:58Z",
+      "fingerprint": "cde07f7b753e99af38832261a736e457-27",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 53440,
+      "rows_clean": 53440,
+      "cleaned_share": 0.0,
+      "bytes_source": 223626091,
+      "source_last_modified": "Mon, 01 Apr 2024 15:08:45 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 13.03,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2020Q4",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2020/quarter=4/2020-10-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:29:02Z",
+      "fingerprint": "ddc285f66b144f1162e93007a1284124-23",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 44984,
+      "rows_clean": 44984,
+      "cleaned_share": 0.0,
+      "bytes_source": 188364841,
+      "source_last_modified": "Mon, 01 Apr 2024 17:58:23 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:29:02Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 127.56,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2021Q1",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2021/quarter=1/2021-01-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:30:58Z",
+      "fingerprint": "69a0e398fae48a5a87f7872fae6ec9a0-26",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 50048,
+      "rows_clean": 50048,
+      "cleaned_share": 0.0,
+      "bytes_source": 210574910,
+      "source_last_modified": "Mon, 01 Apr 2024 02:34:18 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 11.83,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2021Q2",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2021/quarter=2/2021-04-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:31:34Z",
+      "fingerprint": "622cd3286ac85e43978912cd3ada53d5-27",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 51824,
+      "rows_clean": 51824,
+      "cleaned_share": 0.0,
+      "bytes_source": 218743050,
+      "source_last_modified": "Mon, 01 Apr 2024 03:31:13 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:31:34Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 101.84,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2021Q3",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2021/quarter=3/2021-07-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:31:33Z",
+      "fingerprint": "efc93a2050a86784ea477485e5bf5e10-40",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 87098,
+      "rows_clean": 87098,
+      "cleaned_share": 0.0,
+      "bytes_source": 329910518,
+      "source_last_modified": "Thu, 25 Aug 2022 21:03:49 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 33.55,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2021Q4",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2021/quarter=4/2021-10-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:31:43Z",
+      "fingerprint": "3f2186fc3f32d857eabe0f5425b5fd6f-27",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 45985,
+      "rows_clean": 45985,
+      "cleaned_share": 0.0,
+      "bytes_source": 221011459,
+      "source_last_modified": "Mon, 01 Apr 2024 04:51:15 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 14.75,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2022Q1",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2022/quarter=1/2022-01-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:34:32Z",
+      "fingerprint": "af88d26801c3f32c5a3fcd99bb2d7395-41",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 76198,
+      "rows_clean": 76198,
+      "cleaned_share": 0.0,
+      "bytes_source": 340120542,
+      "source_last_modified": "Sun, 31 Mar 2024 22:14:01 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:34:32Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 85.02,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2022Q2",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2022/quarter=2/2022-04-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:31:48Z",
+      "fingerprint": "bfd9d704c58fa457c7ee0c41cff46807-40",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 77829,
+      "rows_clean": 77829,
+      "cleaned_share": 0.0,
+      "bytes_source": 332924853,
+      "source_last_modified": "Sun, 31 Mar 2024 23:07:54 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 16.63,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2022Q3",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2022/quarter=3/2022-07-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:32:04Z",
+      "fingerprint": "4c1698a2f2e5719cbeab5ed5e8718ca4-43",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 83943,
+      "rows_clean": 83943,
+      "cleaned_share": 0.0,
+      "bytes_source": 353199518,
+      "source_last_modified": "Mon, 01 Apr 2024 00:16:43 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 19.24,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2022Q4",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2022/quarter=4/2022-10-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:37:57Z",
+      "fingerprint": "fdec798bdad850868777949b0d00c31b-42",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 77524,
+      "rows_clean": 77524,
+      "cleaned_share": 0.0,
+      "bytes_source": 350249208,
+      "source_last_modified": "Mon, 01 Apr 2024 02:13:51 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:37:57Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 76.5,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2023Q1",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2023/quarter=1/2023-01-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:32:04Z",
+      "fingerprint": "85da9d625b33bac08acd49b32aa8024b-41",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 75651,
+      "rows_clean": 75651,
+      "cleaned_share": 0.0,
+      "bytes_source": 343673234,
+      "source_last_modified": "Sun, 31 Mar 2024 20:51:21 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 16.73,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2023Q2",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2023/quarter=2/2023-04-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:32:07Z",
+      "fingerprint": "e4d67d23155913abdb79380dfce40af6-42",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 81285,
+      "rows_clean": 81285,
+      "cleaned_share": 0.0,
+      "bytes_source": 345915057,
+      "source_last_modified": "Sun, 31 Mar 2024 03:56:25 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 17.54,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2023Q3",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2023/quarter=3/2023-07-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:32:25Z",
+      "fingerprint": "3ca296dfc83b2d856c89a4dad33a20ca-44",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 85993,
+      "rows_clean": 85993,
+      "cleaned_share": 0.0,
+      "bytes_source": 361671950,
+      "source_last_modified": "Wed, 11 Oct 2023 17:23:37 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 19.86,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2023Q4",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2023/quarter=4/2023-10-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:41:56Z",
+      "fingerprint": "9db67c9c29046e99c917f94389708421-44",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 78015,
+      "rows_clean": 78015,
+      "cleaned_share": 0.0,
+      "bytes_source": 361363546,
+      "source_last_modified": "Mon, 08 Jan 2024 20:09:28 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:41:56Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 37.87,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2024Q1",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2024/quarter=1/2024-01-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T01:35:44Z",
+      "fingerprint": "e2e4bf7d1d3465e7b0270f7bea0e6f1d-44",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 78579,
+      "rows_clean": 78579,
+      "cleaned_share": 0.0,
+      "bytes_source": 362203929,
+      "source_last_modified": "Wed, 03 Apr 2024 01:28:50 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T01:35:44Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 61.35,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2024Q2",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2024/quarter=2/2024-04-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:42:19Z",
+      "fingerprint": "f1a6fface45a426a67ba298967f552c1-43",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 80999,
+      "rows_clean": 80999,
+      "cleaned_share": 0.0,
+      "bytes_source": 354398509,
+      "source_last_modified": "Tue, 16 Jul 2024 16:33:08 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:42:19Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 32.67,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2024Q3",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2024/quarter=3/2024-07-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:42:45Z",
+      "fingerprint": "e8d331f306ce7f68876f401f1236efe6-44",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 85655,
+      "rows_clean": 85655,
+      "cleaned_share": 0.0,
+      "bytes_source": 364335655,
+      "source_last_modified": "Mon, 14 Oct 2024 19:39:29 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:42:45Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 45.25,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2024Q4",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2024/quarter=4/2024-10-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:43:06Z",
+      "fingerprint": "dadb0e0e7c93afbd60286450ad62c3c6-43",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 76733,
+      "rows_clean": 76733,
+      "cleaned_share": 0.0,
+      "bytes_source": 359418242,
+      "source_last_modified": "Fri, 03 Jan 2025 00:26:18 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:43:06Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 34.57,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2025Q1",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2025/quarter=1/2025-01-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:44:01Z",
+      "fingerprint": "3375dd30c3a13903eecbf4dc00336fd5-42",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 77323,
+      "rows_clean": 77323,
+      "cleaned_share": 0.0,
+      "bytes_source": 350077086,
+      "source_last_modified": "Thu, 03 Apr 2025 00:14:57 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:44:01Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 71.17,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2025Q2",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2025/quarter=2/2025-04-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:43:58Z",
+      "fingerprint": "5b9f792a209d8bec44d7e78dcb766b48-45",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 87191,
+      "rows_clean": 87191,
+      "cleaned_share": 0.0,
+      "bytes_source": 374427578,
+      "source_last_modified": "Thu, 03 Jul 2025 00:16:09 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:43:58Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 43.22,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2025Q3",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2025/quarter=3/2025-07-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:44:36Z",
+      "fingerprint": "962e5a1b271c61604c0e805f9180a257-46",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 92721,
+      "rows_clean": 92721,
+      "cleaned_share": 0.0,
+      "bytes_source": 382294240,
+      "source_last_modified": "Fri, 03 Oct 2025 00:14:53 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:44:36Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 35.86,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2025Q4",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2025/quarter=4/2025-10-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:44:50Z",
+      "fingerprint": "84ea436ada70cd53424c6e2f3af6add7-44",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 87221,
+      "rows_clean": 87221,
+      "cleaned_share": 0.0,
+      "bytes_source": 363645901,
+      "source_last_modified": "Sat, 03 Jan 2026 00:08:43 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:44:50Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 45.65,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2026Q1",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2026/quarter=1/2026-01-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:45:14Z",
+      "fingerprint": "ac6abd7abca38eb9ab9061c65c7d1f56-42",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 75322,
+      "rows_clean": 75322,
+      "cleaned_share": 0.0,
+      "bytes_source": 348853499,
+      "source_last_modified": "Mon, 13 Apr 2026 19:00:31 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:45:14Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 35.59,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2026Q2",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2026/quarter=2/2026-04-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:45:31Z",
+      "fingerprint": "d1abd67619e86a90d868b499e1bfb080",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 83832,
+      "rows_clean": 83832,
+      "cleaned_share": 0.0,
+      "bytes_source": 353986294,
+      "source_last_modified": "Wed, 19 Aug 2026 21:49:29 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:45:31Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 33.15,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/fixed/2026Q3",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=fixed/year=2026/quarter=3/2026-07-01_performance_fixed_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T01:39:18Z",
+      "fingerprint": "d08934cf5b828ef6ee0b8da6089b53c9",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 88679,
+      "rows_clean": 88679,
+      "cleaned_share": 0.0,
+      "bytes_source": 365146218,
+      "source_last_modified": "Fri, 09 Oct 2026 16:25:06 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T01:39:18Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 118.95,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2019Q1",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2019/quarter=1/2019-01-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:23:17Z",
+      "fingerprint": "2f029831c69d4c339c850e2d86d73da6-18",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 40715,
+      "rows_clean": 40715,
+      "cleaned_share": 0.0,
+      "bytes_source": 148611294,
+      "source_last_modified": "Thu, 25 Aug 2022 21:04:01 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:23:17Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 144.37,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2019Q2",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2019/quarter=2/2019-04-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:23:25Z",
+      "fingerprint": "ed7aabcd611c1b51276e795c3c55b045-19",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 42108,
+      "rows_clean": 42108,
+      "cleaned_share": 0.0,
+      "bytes_source": 154034407,
+      "source_last_modified": "Thu, 25 Aug 2022 21:04:03 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:23:25Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 152.02,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2019Q3",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2019/quarter=3/2019-07-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:30:42Z",
+      "fingerprint": "baf613f8c586f1670a596d629f2acd59-23",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 53146,
+      "rows_clean": 53146,
+      "cleaned_share": 0.0,
+      "bytes_source": 184820230,
+      "source_last_modified": "Thu, 25 Aug 2022 21:04:04 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 50.85,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2019Q4",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2019/quarter=4/2019-10-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:30:41Z",
+      "fingerprint": "a9cc2e8dd163d33a252584423f111af3-21",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 45420,
+      "rows_clean": 45420,
+      "cleaned_share": 0.0,
+      "bytes_source": 175335646,
+      "source_last_modified": "Thu, 25 Aug 2022 21:04:06 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 50.1,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2020Q1",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2020/quarter=1/2020-01-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:26:53Z",
+      "fingerprint": "930781d477ad57c7548a74eaaaf23cdb-23",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 46401,
+      "rows_clean": 46401,
+      "cleaned_share": 0.0,
+      "bytes_source": 189988511,
+      "source_last_modified": "Mon, 01 Apr 2024 05:52:47 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:26:53Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 84.85,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2020Q2",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2020/quarter=2/2020-04-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:30:58Z",
+      "fingerprint": "df3e545a46c20e795434340487fa69bc-24",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 51276,
+      "rows_clean": 51276,
+      "cleaned_share": 0.0,
+      "bytes_source": 199312810,
+      "source_last_modified": "Mon, 01 Apr 2024 06:40:04 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 14.1,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2020Q3",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2020/quarter=3/2020-07-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:27:47Z",
+      "fingerprint": "0478a789402af4280783c6f5b496cc14-26",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 55747,
+      "rows_clean": 55747,
+      "cleaned_share": 0.0,
+      "bytes_source": 213172798,
+      "source_last_modified": "Mon, 01 Apr 2024 15:15:02 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:27:47Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 57.47,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2020Q4",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2020/quarter=4/2020-10-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:29:18Z",
+      "fingerprint": "21a82e7bffa7aaf730dfbb74c29f8d0d-25",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 49949,
+      "rows_clean": 49949,
+      "cleaned_share": 0.0,
+      "bytes_source": 206365569,
+      "source_last_modified": "Mon, 01 Apr 2024 18:03:40 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:29:18Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 87.5,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2021Q1",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2021/quarter=1/2021-01-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:31:27Z",
+      "fingerprint": "bf4a733d65a9949541532114f12385b0-25",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 51063,
+      "rows_clean": 51063,
+      "cleaned_share": 0.0,
+      "bytes_source": 205713556,
+      "source_last_modified": "Mon, 01 Apr 2024 02:39:45 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 38.34,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2021Q2",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2021/quarter=2/2021-04-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:31:28Z",
+      "fingerprint": "7f1b31bde83d0062c0f4f461ae247fff-26",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 49045,
+      "rows_clean": 49045,
+      "cleaned_share": 0.0,
+      "bytes_source": 211627891,
+      "source_last_modified": "Mon, 01 Apr 2024 03:36:27 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 28.39,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2021Q3",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2021/quarter=3/2021-07-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:31:29Z",
+      "fingerprint": "8448cbb4c36f27e009abd2245bdc1ee4-25",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 56340,
+      "rows_clean": 56340,
+      "cleaned_share": 0.0,
+      "bytes_source": 204447354,
+      "source_last_modified": "Thu, 25 Aug 2022 21:04:18 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 27.63,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2021Q4",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2021/quarter=4/2021-10-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:34:33Z",
+      "fingerprint": "422b2404fc8ef34ba1d8b4747025ae41-25",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 45151,
+      "rows_clean": 45151,
+      "cleaned_share": 0.0,
+      "bytes_source": 206255624,
+      "source_last_modified": "Mon, 01 Apr 2024 04:58:37 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:34:33Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 133.3,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2022Q1",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2022/quarter=1/2022-01-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:31:44Z",
+      "fingerprint": "5442bf7454b159b154878fa907dc41e0-23",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 42100,
+      "rows_clean": 42100,
+      "cleaned_share": 0.0,
+      "bytes_source": 190719774,
+      "source_last_modified": "Sun, 31 Mar 2024 22:19:44 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 12.77,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2022Q2",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2022/quarter=2/2022-04-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:31:45Z",
+      "fingerprint": "1e28693a405faf164b02b30b024a266d-24",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 49359,
+      "rows_clean": 49359,
+      "cleaned_share": 0.0,
+      "bytes_source": 201249213,
+      "source_last_modified": "Sun, 31 Mar 2024 23:13:52 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 9.2,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2022Q3",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2022/quarter=3/2022-07-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:37:43Z",
+      "fingerprint": "abb2d840c712ea7660ada8718d125c01-26",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 57581,
+      "rows_clean": 57581,
+      "cleaned_share": 0.0,
+      "bytes_source": 213928694,
+      "source_last_modified": "Mon, 01 Apr 2024 00:23:05 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:37:43Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 80.69,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2022Q4",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2022/quarter=4/2022-10-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:39:07Z",
+      "fingerprint": "26fe9a0ebf536d3d4d7da4101251b2ea-25",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 48563,
+      "rows_clean": 48563,
+      "cleaned_share": 0.0,
+      "bytes_source": 205978993,
+      "source_last_modified": "Mon, 01 Apr 2024 02:19:08 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:39:07Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 115.99,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2023Q1",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2023/quarter=1/2023-01-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T10:32:02Z",
+      "fingerprint": "ed3c287aeaaf6a47505102ee1a3797ca-24",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 47274,
+      "rows_clean": 47274,
+      "cleaned_share": 0.0,
+      "bytes_source": 201049824,
+      "source_last_modified": "Sun, 31 Mar 2024 20:55:47 GMT",
+      "live": true,
+      "notes": "",
+      "extra": {
+        "fetch_seconds": 13.39,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2023Q2",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2023/quarter=2/2023-04-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:41:22Z",
+      "fingerprint": "c2a0fac57b0bb23882447c3a45cf1b32-25",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 50868,
+      "rows_clean": 50868,
+      "cleaned_share": 0.0,
+      "bytes_source": 209226707,
+      "source_last_modified": "Sun, 31 Mar 2024 04:01:34 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:41:22Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 91.5,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2023Q3",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2023/quarter=3/2023-07-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:41:53Z",
+      "fingerprint": "c6030a648032f6e20c66b5b965265b69-26",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 55585,
+      "rows_clean": 55585,
+      "cleaned_share": 0.0,
+      "bytes_source": 216912880,
+      "source_last_modified": "Wed, 11 Oct 2023 17:30:16 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:41:53Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 34.92,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2023Q4",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2023/quarter=4/2023-10-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:42:01Z",
+      "fingerprint": "db714910ac870901582fde257deecb28-25",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 49814,
+      "rows_clean": 49814,
+      "cleaned_share": 0.0,
+      "bytes_source": 205047379,
+      "source_last_modified": "Mon, 08 Jan 2024 20:14:21 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:42:01Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 41.22,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2024Q1",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2024/quarter=1/2024-01-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T01:36:41Z",
+      "fingerprint": "689faccc0f40726239cf4a39a1a71864-24",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 47318,
+      "rows_clean": 47318,
+      "cleaned_share": 0.0,
+      "bytes_source": 200294408,
+      "source_last_modified": "Wed, 03 Apr 2024 01:37:34 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T01:36:41Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 55.45,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2024Q2",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2024/quarter=2/2024-04-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:42:37Z",
+      "fingerprint": "c18a24ca096b80f7f1e1b70c851df144-25",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 51233,
+      "rows_clean": 51233,
+      "cleaned_share": 0.0,
+      "bytes_source": 203060783,
+      "source_last_modified": "Tue, 16 Jul 2024 16:39:10 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:42:37Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 40.18,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2024Q3",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2024/quarter=3/2024-07-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:42:50Z",
+      "fingerprint": "b89300c9656c81430e6055c88c16238e-25",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 56850,
+      "rows_clean": 56850,
+      "cleaned_share": 0.0,
+      "bytes_source": 206838799,
+      "source_last_modified": "Mon, 14 Oct 2024 19:44:40 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:42:50Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 43.01,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2024Q4",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2024/quarter=4/2024-10-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:43:53Z",
+      "fingerprint": "e9f7c792335ea5e417231a0a3757a888-24",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 48113,
+      "rows_clean": 48113,
+      "cleaned_share": 0.0,
+      "bytes_source": 195139957,
+      "source_last_modified": "Fri, 03 Jan 2025 01:01:01 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:43:53Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 67.47,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2025Q1",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2025/quarter=1/2025-01-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:43:59Z",
+      "fingerprint": "efdadac520f1d7bb75ae9cf4c518508c-23",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 45832,
+      "rows_clean": 45832,
+      "cleaned_share": 0.0,
+      "bytes_source": 186490624,
+      "source_last_modified": "Thu, 03 Apr 2025 00:24:15 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:43:59Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 65.57,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2025Q2",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2025/quarter=2/2025-04-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:44:35Z",
+      "fingerprint": "74ae7f2017beea35139074089970a0e0-24",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 52551,
+      "rows_clean": 52551,
+      "cleaned_share": 0.0,
+      "bytes_source": 194093178,
+      "source_last_modified": "Thu, 03 Jul 2025 00:20:51 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:44:35Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 35.53,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2025Q3",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2025/quarter=3/2025-07-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:44:37Z",
+      "fingerprint": "6199f92187c6e8af838cf0bb0cf77794-23",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 54992,
+      "rows_clean": 54992,
+      "cleaned_share": 0.0,
+      "bytes_source": 188770845,
+      "source_last_modified": "Fri, 03 Oct 2025 00:21:57 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:44:37Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 36.74,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2025Q4",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2025/quarter=4/2025-10-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:45:14Z",
+      "fingerprint": "9d568aa5d7a56dc68cb6b718bfb95077-22",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 51932,
+      "rows_clean": 51932,
+      "cleaned_share": 0.0,
+      "bytes_source": 182319554,
+      "source_last_modified": "Sat, 03 Jan 2026 00:12:25 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:45:14Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 36.86,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2026Q1",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2026/quarter=1/2026-01-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:45:29Z",
+      "fingerprint": "a2a2c8cd8111cf7ae0e65f4c6d2dac02-21",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 58885,
+      "rows_clean": 58885,
+      "cleaned_share": 0.0,
+      "bytes_source": 175330099,
+      "source_last_modified": "Mon, 13 Apr 2026 19:04:39 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:45:29Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 47.87,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2026Q2",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2026/quarter=2/2026-04-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T02:45:43Z",
+      "fingerprint": "56eecd8ef8f3d2bd418d92787f4d9e6e",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 84403,
+      "rows_clean": 84403,
+      "cleaned_share": 0.0,
+      "bytes_source": 184560046,
+      "source_last_modified": "Wed, 19 Aug 2026 21:35:46 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T02:45:43Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 25.59,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "ookla/mobile/2026Q3",
+      "source": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "uri": "s3://ookla-open-data/parquet/performance/type=mobile/year=2026/quarter=3/2026-07-01_performance_mobile_tiles.parquet",
+      "access": "anonymous S3, duckdb predicate push-down on bbox [25.5, 35.7, 45.0, 42.3]",
+      "fetched_at_utc": "2026-12-07T01:40:26Z",
+      "fingerprint": "f22f98824d61cd039c2cd57d3dea69b8",
+      "fingerprint_type": "s3_etag",
+      "license": "CC BY-NC-SA 4.0",
+      "rows_raw": 70587,
+      "rows_clean": 70587,
+      "cleaned_share": 0.0,
+      "bytes_source": 189644612,
+      "source_last_modified": "Fri, 09 Oct 2026 16:19:02 GMT",
+      "live": false,
+      "notes": "served from local cache of the live fetch at 2026-12-07T01:40:26Z (same ETag)",
+      "extra": {
+        "fetch_seconds": 65.47,
+        "bbox": [
+          25.5,
+          35.7,
+          45.0,
+          42.3
+        ],
+        "cleaning_rule": "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+      }
+    },
+    {
+      "dataset_id": "turkey/btk_il_bulteni",
+      "source": "Elektronik Haberleşme Sektörüne İlişkin İl Bazında Yıllık İstatistik Bülteni (2020-2025)",
+      "uri": "https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/e708565d-ed2c-4863-a0d0-65c5b1755551.xlsx",
+      "access": "HTTPS download (no key)",
+      "fetched_at_utc": "2026-11-30T16:49:56Z",
+      "fingerprint": "34b57a9c42845294261f88f796cfb6550bebb750980a2233fb7ddde81c0ff8af",
+      "fingerprint_type": "sha256",
+      "license": "Resmî kamu verisi - kaynak gösterilerek kullanılır",
+      "rows_raw": 81,
+      "rows_clean": 81,
+      "cleaned_share": 0.0,
+      "bytes_source": 801864,
+      "source_last_modified": null,
+      "live": true,
+      "notes": "sheet 'İl Bazlı Veri', year 2024",
+      "extra": {}
+    },
+    {
+      "dataset_id": "worldpop/ARM",
+      "source": "WorldPop 2020 1 km UN-adjusted",
+      "uri": "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/ARM/arm_ppp_2020_1km_Aggregated_UNadj.tif",
+      "access": "HTTPS download (no key)",
+      "fetched_at_utc": "2026-11-30T16:37:49Z",
+      "fingerprint": "b61cf687a9870954c65be50a80fc0d83627fed6bcef43c0caee9d9a707fc2175",
+      "fingerprint_type": "sha256",
+      "license": "CC BY 4.0",
+      "rows_raw": null,
+      "rows_clean": null,
+      "cleaned_share": null,
+      "bytes_source": 166966,
+      "source_last_modified": null,
+      "live": true,
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "worldpop/AZE",
+      "source": "WorldPop 2020 1 km UN-adjusted",
+      "uri": "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/AZE/aze_ppp_2020_1km_Aggregated_UNadj.tif",
+      "access": "HTTPS download (no key)",
+      "fetched_at_utc": "2026-11-30T16:37:51Z",
+      "fingerprint": "ac8e8ffaad3731177a5c284956ab87b342cd943f1ed62a1b06aae904ebf7790d",
+      "fingerprint_type": "sha256",
+      "license": "CC BY 4.0",
+      "rows_raw": null,
+      "rows_clean": null,
+      "cleaned_share": null,
+      "bytes_source": 601212,
+      "source_last_modified": null,
+      "live": true,
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "worldpop/BGR",
+      "source": "WorldPop 2020 1 km UN-adjusted",
+      "uri": "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/BGR/bgr_ppp_2020_1km_Aggregated_UNadj.tif",
+      "access": "HTTPS download (no key)",
+      "fetched_at_utc": "2026-11-30T16:37:47Z",
+      "fingerprint": "bdbd551b5b653156d82967db89023ba10fe380bc222a04980335ca9b6b42adb3",
+      "fingerprint_type": "sha256",
+      "license": "CC BY 4.0",
+      "rows_raw": null,
+      "rows_clean": null,
+      "cleaned_share": null,
+      "bytes_source": 807124,
+      "source_last_modified": null,
+      "live": true,
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "worldpop/GEO",
+      "source": "WorldPop 2020 1 km UN-adjusted",
+      "uri": "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/GEO/geo_ppp_2020_1km_Aggregated_UNadj.tif",
+      "access": "HTTPS download (no key)",
+      "fetched_at_utc": "2026-11-30T16:37:48Z",
+      "fingerprint": "231db7b16d08555730e0a8cd604e6344193c0c233bf41e94b9681afb75f6c18a",
+      "fingerprint_type": "sha256",
+      "license": "CC BY 4.0",
+      "rows_raw": null,
+      "rows_clean": null,
+      "cleaned_share": null,
+      "bytes_source": 491186,
+      "source_last_modified": null,
+      "live": true,
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "worldpop/GRC",
+      "source": "WorldPop 2020 1 km UN-adjusted",
+      "uri": "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/GRC/grc_ppp_2020_1km_Aggregated_UNadj.tif",
+      "access": "HTTPS download (no key)",
+      "fetched_at_utc": "2026-11-30T16:37:45Z",
+      "fingerprint": "1d0c85e07c9b6351fdb1fe16613bdc391d6fc6d2fd39126ade3a84fde96a00ce",
+      "fingerprint_type": "sha256",
+      "license": "CC BY 4.0",
+      "rows_raw": null,
+      "rows_clean": null,
+      "cleaned_share": null,
+      "bytes_source": 1034762,
+      "source_last_modified": null,
+      "live": true,
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "worldpop/IRN",
+      "source": "WorldPop 2020 1 km UN-adjusted",
+      "uri": "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/IRN/irn_ppp_2020_1km_Aggregated_UNadj.tif",
+      "access": "HTTPS download (no key)",
+      "fetched_at_utc": "2026-11-30T16:38:01Z",
+      "fingerprint": "2c9264b0dc017d8d307ddf6e471bc98fed780b64cad8a7f55495bffa7628ec08",
+      "fingerprint_type": "sha256",
+      "license": "CC BY 4.0",
+      "rows_raw": null,
+      "rows_clean": null,
+      "cleaned_share": null,
+      "bytes_source": 9815782,
+      "source_last_modified": null,
+      "live": true,
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "worldpop/IRQ",
+      "source": "WorldPop 2020 1 km UN-adjusted",
+      "uri": "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/IRQ/irq_ppp_2020_1km_Aggregated_UNadj.tif",
+      "access": "HTTPS download (no key)",
+      "fetched_at_utc": "2026-11-30T16:37:56Z",
+      "fingerprint": "ef5639fd6e58e91811112fd3b9b0ce192482d3e15a08e5e4a13f6681aadc91c9",
+      "fingerprint_type": "sha256",
+      "license": "CC BY 4.0",
+      "rows_raw": null,
+      "rows_clean": null,
+      "cleaned_share": null,
+      "bytes_source": 2657892,
+      "source_last_modified": null,
+      "live": true,
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "worldpop/SYR",
+      "source": "WorldPop 2020 1 km UN-adjusted",
+      "uri": "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/SYR/syr_ppp_2020_1km_Aggregated_UNadj.tif",
+      "access": "HTTPS download (no key)",
+      "fetched_at_utc": "2026-11-30T16:37:54Z",
+      "fingerprint": "025c100bda5ae2cecd75c68319b3a23942d83f02024fa5109c619d52f9d1573f",
+      "fingerprint_type": "sha256",
+      "license": "CC BY 4.0",
+      "rows_raw": null,
+      "rows_clean": null,
+      "cleaned_share": null,
+      "bytes_source": 1191457,
+      "source_last_modified": null,
+      "live": true,
+      "notes": "",
+      "extra": {}
+    },
+    {
+      "dataset_id": "worldpop/TUR",
+      "source": "WorldPop 2020 1 km UN-adjusted",
+      "uri": "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/TUR/tur_ppp_2020_1km_Aggregated_UNadj.tif",
+      "access": "HTTPS download (no key)",
+      "fetched_at_utc": "2026-11-30T16:37:43Z",
+      "fingerprint": "42c759fc3b19cc1dfbcec774adeb45d2fc382a37efcafd07e9c93d626cbfbfae",
+      "fingerprint_type": "sha256",
+      "license": "CC BY 4.0",
+      "rows_raw": null,
+      "rows_clean": null,
+      "cleaned_share": null,
+      "bytes_source": 5334464,
+      "source_last_modified": null,
+      "live": true,
+      "notes": "",
+      "extra": {}
+    }
+  ],
+  "_license": {
+    "grudd_license": "CC BY-NC-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Speedtest(R) by Ookla(R) Global Fixed and Mobile Network Performance Maps (Ookla Open Data, CC BY-NC-SA 4.0); Measurement Lab NDT; WorldPop; GADM; Natural Earth; Mapzen/AWS Terrain Tiles",
+    "commercial_use": "prohibited",
+    "share_alike": "required"
+  }
+}

@@ -9,7 +9,7 @@
 
 Kırsal alanlarda internetin "yavaş" olduğu sıkça söylenir; ancak bu yargının dayandığı veriler çoğunlukla kullanıcıların kendi başlattığı hız testleridir ve **kimin test yaptığı** rastgele değildir. Bu çalışma, `s3://ookla-open-data` kovasından kimlik bilgisi olmadan canlı çekilen Ookla karolarını ({{run.quarters_cross_section|raw}} kesitleri ve {{panel.quarters.0|raw}}–{{panel.quarters.1|raw}} arası {{panel.n_quarters|raw}} çeyreklik panel) M-Lab NDT ölçümleri, WorldPop nüfusu ve DEGURBA kır-kent sınıflamasıyla Uber H3 ızgarasında birleştirir. Türkiye ve komşu ülkelerde nüfus ağırlıklı kırsal/kentsel hız oranı, az testli karoların belirsizliği, iki ölçüm yönteminin uyumu, seçim yanlılığına karşı IPW, çift sağlam AIPW ve Heckman düzeltmeleri, gözlenmeyen karıştırıcılara karşı duyarlılık analizi, açıklanabilir kör nokta modelleri (SHAP, Grad-CAM) ve Türkiye'nin 81 ili için BTK resmî verileriyle sınanan bir dijital uçurum endeksi hesaplanmıştır.
 
-Türkiye sabit genişbantta kırsal/kentsel hız oranı **{{kf.rq1_tr_fixed_ratio_latest|2}}**'dir (%95 GA {{kf.rq1_tr_fixed_ratio_ci_low|2}}–{{kf.rq1_tr_fixed_ratio_ci_high|2}}); 2019'dan bu yana oranın eğilimi yılda {{kf.panel_tr_fixed_ratio_trend_pct_yr|1}} %'dir (p = {{kf.panel_tr_fixed_trend_p|p}}). Ookla il medyanları M-Lab NDT'nin {{kf.rq2_ookla_over_ndt_ratio|x2}} katıdır ve kır/kent oranı yönteme göre {{kf.rq2_ratio_ookla_ecological|2}} (Ookla) ile {{kf.rq2_ratio_ndt_ecological|2}} (NDT) arasında değişir. Nüfuslu kırsal hücrelerin yalnızca {{kf.sel_observed_share_rural|pct1}}'inde test vardır; buna karşın naif ({{kf.sel_naive_ratio|2}}), IPW ({{kf.sel_ipw_ratio|2}}), AIPW ({{kf.sel_aipw_ratio|2}}) ve Heckman ({{kf.sel_heckman_ratio|2}}) tahminleri uçurumun sürdüğünü gösterir; uçurumun kapanması için testsiz kırsal hücrelerin benzer testli hücrelerden {{kf.sens_tipping_multiplier|x1}} daha hızlı olması gerekirdi. {{kf.blindspot_population|m1}} milyon kişi hiç ölçülmeyen hücrelerde yaşamaktadır.
+Türkiye sabit genişbantta kırsal/kentsel hız oranı **{{kf.rq1_tr_fixed_ratio_latest|2}}** olarak ölçülmüştür (%95 GA {{kf.rq1_tr_fixed_ratio_ci_low|2}}–{{kf.rq1_tr_fixed_ratio_ci_high|2}}); 2019'dan bu yana oranın eğilimi yılda {{kf.panel_tr_fixed_ratio_trend_pct_yr|1}} %'dir (p = {{kf.panel_tr_fixed_trend_p|p}}). Ookla il medyanları M-Lab NDT'nin {{kf.rq2_ookla_over_ndt_ratio|x2}} katıdır ve kır/kent oranı yönteme göre {{kf.rq2_ratio_ookla_ecological|2}} (Ookla) ile {{kf.rq2_ratio_ndt_ecological|2}} (NDT) arasında değişir. Nüfuslu kırsal hücrelerin yalnızca {{kf.sel_observed_share_rural|pct1}} kadarında test vardır; buna karşın naif ({{kf.sel_naive_ratio|2}}), IPW ({{kf.sel_ipw_ratio|2}}), AIPW ({{kf.sel_aipw_ratio|2}}) ve Heckman ({{kf.sel_heckman_ratio|2}}) tahminleri uçurumun sürdüğünü gösterir; uçurumun kapanması için testsiz kırsal hücrelerin benzer testli hücrelerden {{kf.sens_tipping_multiplier|x1}} daha hızlı olması gerekirdi. {{kf.blindspot_population|m1}} milyon kişi hiç ölçülmeyen hücrelerde yaşamaktadır.
 
 ## 1. Giriş ve SKA bağlamı
 
@@ -51,7 +51,7 @@ $\tilde{v}_{i,t}$ Empirical Bayes ile stabilize edilmiş karo hızıdır. Kır/k
 
 ### 4.3 Az testli karolarda belirsizlik
 
-Karoların {{ookla.share_tiles_lt10_tests|pct1}}'inde (kırsalda {{ookla.share_rural_tiles_lt10_tests|pct1}}) 10'dan az test vardır. Log hız için $y_i | \theta_i \sim N(\theta_i, \sigma^2/n_i)$, $\theta_i \sim N(\mu_s, \tau^2_s)$ hiyerarşik modeli moment yöntemiyle kestirilir; büzülme:
+Karoların {{ookla.share_tiles_lt10_tests|pct1}} kadarında (kırsalda {{ookla.share_rural_tiles_lt10_tests|pct1}}) 10'dan az test vardır. Log hız için $y_i | \theta_i \sim N(\theta_i, \sigma^2/n_i)$, $\theta_i \sim N(\mu_s, \tau^2_s)$ hiyerarşik modeli moment yöntemiyle kestirilir; büzülme:
 
 $$B_i = \frac{\sigma^2 / n_i}{\sigma^2 / n_i + \tau^2}, \qquad \hat{\theta}_i = (1-B_i)\, y_i + B_i \, \mu_s$$
 
@@ -103,7 +103,7 @@ Eşitsizlik (sabit, {{run.quarters_cross_section.1|raw}}): Theil'in kır-kent **
 
 ### 5.2 Boylamsal: uçurum daralıyor mu?
 
-<!-- TABLE: panel_convergence_tests.csv | country_code,net_type,ratio_first,ratio_last,ratio_trend_pct_per_year,trend_p,rural_cagr_pct,urban_cagr_pct,verdict | nd=2;headers=Ülke,Ağ,İlk oran,Son oran,Eğilim %/yıl,p,Kırsal büyüme %/yıl,Kentsel büyüme %/yıl,Karar -->
+<!-- TABLE: panel_convergence_tests.csv | country_code,net_type,ratio_first,ratio_last,ratio_trend_pct_per_year,trend_p,rural_cagr_pct,urban_cagr_pct,verdict | nd=3;headers=Ülke,Ağ,İlk oran,Son oran,Eğilim %/yıl,p,Kırsal büyüme %/yıl,Kentsel büyüme %/yıl,Karar -->
 
 ![Kır-kent oranı 2019–bugün](canva_assets/20_panel_kir_kent_orani.png)
 
@@ -175,7 +175,17 @@ Global Moran's I = **{{kf.tr_ddi_moran_I|3}}** (p = {{kf.tr_ddi_moran_p|p}}). **
 
 ## 6. Tartışma: SKA 9.c, SKA 10.2 ve etik
 
-<!-- DISCUSSION -->
+**AS-1 ve zaman boyutu.** Türkiye'de kırsal/kentsel oran {{kf.rq1_tr_fixed_ratio_latest|2}} olup tabloda yer alan ülkeler arasında en düşük değerler arasındadır. 2019'dan bu yana mutlak hızlar hem kırda (yıllık {{kf.panel_tr_fixed_rural_cagr_pct|1}} %) hem kentte (yıllık {{kf.panel_tr_fixed_urban_cagr_pct|1}} %) artmıştır; oranın eğilimine ilişkin karar *{{panel.convergence[country_code=TR,net_type=fixed].verdict|raw}}*'dır. Kentsel hız kırsaldan daha hızlı büyüdüğü için mutlak erişimdeki iyileşme göreli uçurumu kapatmamış, tersine açmıştır. İller arasında ise kırsal hızda β-yakınsama gözlenir (β = {{panel.beta_convergence_tr_fixed.kirsal.beta|3}}, p = {{panel.beta_convergence_tr_fixed.kirsal.p_value|p}}): kırsalı geride kalan iller ortalamada daha hızlı büyümektedir; buna karşın iller arası dağılım (σ: *{{panel.sigma_convergence_tr_fixed.kirsal.verdict|raw}}*) genişlemektedir ve her ilin içinde kent kırdan daha hızlı ilerlemektedir. **SKA 9.c** için izlenmesi gereken gösterge ortalama hız değil, **nüfus ağırlıklı kırsal hız ve kır/kent oranıdır**.
+
+**AS-2 ve ölçüm yöntemi.** Ookla ile NDT aynı olguyu ölçmez: Ookla yakın sunucuya çoklu bağlantıyla erişim hattının tavanını, NDT tek bağlantıyla uçtan uca yolu ölçer. İki yöntem arasındaki fark ({{kf.rq2_ookla_over_ndt_ratio|x2}}) yalnızca bir düzey farkı değildir; kır/kent oranını da değiştirir (Ookla {{kf.rq2_ratio_ookla_ecological|2}}, NDT {{kf.rq2_ratio_ndt_ecological|2}}). Tek bir yönteme dayanan politika hedefi bu nedenle kırılgandır.
+
+**Seçim yanlılığı.** Kırsal nüfusun büyük kısmı hiç ölçülmemektedir (testli hücre payı {{kf.sel_observed_share_rural|pct1}}). Bu, başlı başına bir **SKA 10.2** kapsama sorunudur: ölçülmeyen ihtiyaç planlamaya girmez. Ancak hiçbir düzeltme uçurumu kapatmaz: Heckman ({{kf.sel_heckman_ratio|2}}) naif tahminle ({{kf.sel_naive_ratio|2}}) neredeyse aynıdır; gözlenen değişkenlere göre düzelten IPW ({{kf.sel_ipw_ratio|2}}) ve AIPW ({{kf.sel_aipw_ratio|2}}) ise uçurumu daha da **büyük** gösterir, çünkü testsiz kırsal hücreler testli kırsal hücrelerden daha seyrek nüfuslu ve daha az yapılaşmıştır. Duyarlılık analizi uçurumun kapanması için testsiz kırsal hücrelerin benzer testli hücrelerden {{kf.sens_tipping_multiplier|x1}} daha hızlı olması gerektiğini gösterir — olağan dışı güçlü bir varsayım. "Kırsalda internet yavaş" yargısının **güçlü biçimi** (uçurum yalnızca seçim yanlılığından ibarettir) bu veride **çürütülür**; **naif biçimi** (tek bir test ortalaması uçurumu doğru verir) de çürütülür, çünkü büyüklük ağırlıklandırmaya, çeyreğe ve yönteme duyarlıdır. Hayal kırıklığı testi "yavaş bağlantısı olan daha çok test eder" mekanizmasını desteklemez (β = {{kf.frustration_beta|3}}).
+
+**Kör noktalar ve açıklanabilirlik.** {{kf.blindspot_population|m1}} milyon kişinin yaşadığı hücrelerde hiç ölçüm yoktur. CNN tahminleri bu boşluğu bir öncül olarak doldurur. SHAP'e göre MLlib modelinde en güçlü etken kır/kent sınıfıdır, onu hücrenin ve çevresinin yapılaşması ile nüfus yoğunluğu izler; CNN Saliency'de de yapılaşma ve nüfus kanalları baskındır, eğim ise kırsalda daha belirleyicidir. Model kartındaki kır/kent hata dilimleri kırsal tahminlerin daha belirsiz olduğunu ve tek testli hücrelerde hatanın en yüksek olduğunu açıkça raporlar; tahminler ölçümün yerine geçmez.
+
+**Türkiye köprüsü.** TR-DDI'nin BTK fiber yaygınlığıyla beklenen yönde ilişkili olması endeksin dış geçerliliğini destekler. Resmî altyapı göstergeleri iyi olduğu hâlde ölçülen uçurumu yüksek iller ({{turkey.last_mile_provinces|raw}}) son kilometre (il merkezinden köye erişim ağı) darboğazına işaret eder.
+
+**Etik.** Tüm veriler toplulaştırılmıştır; kişisel veri yoktur. Az testli karolar büzülme ve güven aralıklarıyla sunulur, ölçülen ve tahmin edilen değerler ayrı katmanlardadır. Ookla lisansı gereği tüm türetilmiş ürünler ticari olmayan ve aynı lisanslıdır; `license_guard` son denetimde {{license_audit.files|int}} dosyada {{license_audit.unstamped|int}} damgasız dosya bulmuştur. Verinin nereden ve ne zaman geldiği `results/data_manifest.json` ile bağımsız olarak doğrulanabilir.
 
 ## 7. Sınırlılıklar
 
@@ -183,12 +193,17 @@ Global Moran's I = **{{kf.tr_ddi_moran_I|3}}** (p = {{kf.tr_ddi_moran_p|p}}). **
 2. GCP kimlik bilgisi bulunmadığından M-Lab il düzeyinde birleştirilmiştir; NDT kır/kent oranı ekolojik çıkarımdır ve NDT istatistik kapsamı {{run.join_quarter|raw}} ile sınırlıdır.
 3. Ookla karo ortalamaları tekil test değildir; açık veri operatör, teknoloji ve paket bilgisi içermez.
 4. Gece ışığı kanalı {{covariate_sources.ntl|raw}}; yol kanalı {{covariate_sources.road|raw}}; kırsal pay TÜİK idari tanımı yerine DEGURBA'dır.
-5. Heckman tanımlaması dışlama kısıtına dayanır; bu nedenle δ- ve ρ-duyarlılık analizleri raporlanmıştır.
+5. Heckman tanımlaması dışlama kısıtına dayanır; bu nedenle δ- ve ρ-duyarlılık analizleri raporlanmıştır. IPW/AIPW için eğilim skoru örtüşmesi zayıftır: AIPW'de gözlemlerin {{selection_bias.TR @LATEST@.aipw.trimmed_share|pct1}} kadarının eğilim skoru 0,02 sınırında kırpılmıştır; kırsal hücrelerin büyük kısmı için bu tahminler model dışa değerlemesine dayanır.
 6. Model açıklama gücü sınırlıdır (MODEL_CARD); kör nokta tahminleri ölçüm değildir.
 
 ## 8. Sonuç ve politika önerileri
 
-<!-- CONCLUSION -->
+1. **Uçurum gerçektir ve seçim düzeltmesine dayanıklıdır.** Türkiye sabit genişbantta kırsal hız kentin {{kf.rq1_tr_fixed_ratio_latest|pct0}} düzeyindedir; IPW, AIPW ve Heckman uçurumu kapatmaz.
+2. **Büyüklük yönteme bağlıdır.** Resmî izleme Ookla ve NDT'yi (veya BTK'nın kendi ölçümünü) birlikte, nüfus ağırlıklı ve güven aralıklı raporlamalıdır.
+3. **Ölçülmeyen nüfus ayrı bir göstergedir.** Kör nokta nüfus payı ({{kf.blindspot_pop_share|pct1}}) SKA 10.2 izleme setine eklenmelidir; kırsal ölçüm kapsaması artırılmadan kesin yargı verilmemelidir.
+4. **Zaman eğilimi:** *{{panel.convergence[country_code=TR,net_type=fixed].verdict|raw}}* — yatırımın göreli uçurumu kapatıp kapatmadığı oranla izlenmelidir, ortalama hızla değil.
+5. **Son kilometre:** {{turkey.last_mile_provinces|raw}} gibi illerde yatırım il merkezinden köy erişim ağına kaydırılmalı; bakırdan (xDSL) fibere geçiş en güçlü kaldıraçtır.
+6. **Tekrar üretilebilirlik:** Tüm analiz canlı açık veriyle tek komutla yeniden üretilebilir; sayıların tek kaynağı `results/metrics_summary.json`, verinin soyağacı `results/data_manifest.json`'dır.
 
 ## Kaynakça
 
@@ -222,3 +237,7 @@ python -m streamlit run app/dashboard.py      # inceleme paneli
 python -m pytest -q                           # testler
 python scripts/build_deliverables.py          # bu rapor (.md + .docx)
 ```
+
+<!-- grudd_license: CC BY-NC-SA 4.0 -->
+---
+*Kaynak: Ookla Open Data, M-Lab NDT, WorldPop, GADM | Lisans: CC BY-NC-SA 4.0 - ticari olmayan, aynı lisansla paylaşım*

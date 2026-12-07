@@ -219,6 +219,7 @@ def render_document(template_path: Path, out_path: Path, summary_path: Path | No
     text = expand_tokens(template_path.read_text(encoding="utf-8"), summary)
     text = render_tables(text)
     text, used = fill(text, summary)
+    text = text.replace("p = < ", "p < ")      # "p = < 0,001" -> "p < 0,001"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(text, encoding="utf-8")
     return used

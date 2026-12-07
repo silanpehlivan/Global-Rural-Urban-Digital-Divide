@@ -1,108 +1,98 @@
 # Canva Sunum Planı — İnternet Hızında Kırsal-Kentsel Uçurum
 
-**Süre:** 12–15 dakika · **Slayt:** 14 · **Format:** 16:9 · **Görseller:** `deliverables/canva_assets/` içindeki 300 DPI PNG'ler, Canva'ya sürükle-bırakla eklenir.
+**Süre:** 15–18 dakika · **Slayt:** 16 · **Format:** 16:9 · **Görseller:** `deliverables/canva_assets/` (300 DPI PNG, sürükle-bırak)
+**Sayılar:** tamamı `results/metrics_summary.json` dosyasından otomatik doldurulmuştur (commit `7c4b4df`).
 
 ## Tasarım rehberi
 
 | Öğe | Değer |
 |---|---|
-| Arka plan | `#FCFCFB` (açık yüzey), başlık slaytı için koyu `#0D1117` |
-| Kentsel (her grafikte aynı) | Mavi `#2A78D6` |
-| Kırsal (her grafikte aynı) | Turuncu `#EB6834` |
-| M-Lab NDT | Su yeşili `#1BAF7A` |
-| Metin | Birincil `#0B0B0B`, ikincil `#52514E` |
-| Yazı tipi | Başlık: Inter / Montserrat Bold; gövde: Inter Regular |
-| Kural | Slayt başına tek mesaj; başlık bir cümlelik bulgu olsun ("Ookla, NDT'nin 3,3 katı ölçüyor"), konu adı değil |
-| Lisans | Her veri slaytının altına küçük not: *Kaynak: Ookla Open Data (CC BY-NC-SA 4.0), M-Lab, WorldPop, BTK* |
+| Arka plan | `#FCFCFB`; başlık ve bölüm slaytları koyu `#0D1117` |
+| Kentsel / Kırsal / M-Lab | Mavi `#2A78D6` / Turuncu `#EB6834` / Su yeşili `#1BAF7A` (her grafikte aynı) |
+| Metin | `#0B0B0B` birincil, `#52514E` ikincil |
+| Yazı tipi | Başlık Inter/Montserrat Bold, gövde Inter Regular |
+| Kural | Başlık = bulgu cümlesi (konu adı değil); slayt başına tek mesaj |
+| Lisans notu | Her veri slaytının altında: *Kaynak: Ookla Open Data (CC BY-NC-SA 4.0), M-Lab, WorldPop, BTK* |
 
 ## Slayt akışı
 
 ### 1 · Başlık
-- **Başlık:** İnternet Hızında Kırsal-Kentsel Uçurum
-- **Alt başlık:** Dünya & Türkiye · Ookla × M-Lab × WorldPop × BTK
-- **Görsel:** `01_bolge_h3_sabit_hiz.png` (koyu arka plan üzerine, %60 opaklık)
-- **Konuşmacı notu:** "Kırsalda internet yavaş" cümlesini hepimiz duyduk. Bu cümlenin hangi veriye dayandığını ve o veriye ne kadar güvenebileceğimizi sınadık.
+- **Başlık:** İnternet Hızında Kırsal-Kentsel Uçurum — Dünya & Türkiye
+- **Alt başlık:** Canlı Ookla S3 × M-Lab NDT × WorldPop × BTK · 2026Q3
+- **Görsel:** `01_bolge_h3_sabit_hiz.png` (koyu zemin, %60 opaklık)
 
 ### 2 · Neden önemli? (SKA 9.c & 10.2)
-- **Metin:** SKA 9.c, BİT'e evrensel erişim · SKA 10.2, herkesin kapsanması · Hız verisi çoğunlukla *kullanıcı başlatımlı testlerden* gelir.
-- **Görsel:** İki SKA ikonu (Canva Elements: "SDG 9", "SDG 10")
-- **Not:** Testi kimin yaptığı rastgele değildir. Bu, sunumun ana gerilimi.
+- Hız verisi *kullanıcı başlatımlı* testlerden gelir; testi kimin yaptığı rastgele değildir.
+- **Not:** Sunumun ana gerilimi: ölçtüğümüz şey uçurum mu, yoksa kimin test ettiği mi?
 
 ### 3 · Araştırma soruları
-- AS-1: Uçurum ülkelere göre nasıl değişiyor?
-- AS-2: Ookla ile M-Lab NDT aynı sonucu veriyor mu?
-- Çürütme: Uçurum, seçim yanlılığından mı ibaret?
-- **Tasarım:** Üç numaralı kart; çürütme kartı turuncu çerçeveli.
+AS-1 ülkelere göre uçurum · AS-2 Ookla vs M-Lab · Çürütme: seçim yanlılığı (turuncu çerçeveli kart)
 
-### 4 · Veri ve büyük veri mimarisi
-- **Metin:** 269 748 karo · 3,6 M test · 9 ülke · 2 çeyrek · 81 il BTK · 948 bin H3 hücresi
-- **Görsel:** README'deki Mermaid diyagramının ekran görüntüsü (GitHub'da render edilmiş hâli) veya Canva akış diyagramı: S3 → DuckDB/Spark → H3 → Parquet (yıl_çeyrek × ülke) → Modeller
-- **Not:** Aynı kod tam modda 62 küresel dosyayı Spark kümesinde işler. Sample modu dizüstünde gerçek veriyle çalışır.
+### 4 · Canlı veri: kimlik bilgisi yok, uydurma yok
+- **Başlık:** "Veri, sunum anında kovadan doğrulanabilir"
+- **Metin:** `s3://ookla-open-data` anonim · en güncel çeyrek otomatik (2026Q3) · predicate push-down · 78 veri seti, 36 canlı çekim, her biri ETag/SHA-256 ile `data_manifest.json`'da
+- **Canlı demo:** Streamlit → *Canlı S3 & Soyağacı* sekmesi → "En güncel çeyreği şimdi sorgula"
 
-### 5 · Yöntem: Karodan altıgene, nüfus ağırlığı
-- **Formül (Canva "Math" öğesi):** V̄ = Σ Pᵢ·ṽᵢ / Σ Pᵢ
-- **Metin:** Zoom-16 quadkey → H3 r7/r8 · WorldPop nüfusu · DEGURBA kır/kent
-- **Görsel:** `05_turkiye_lorenz.png` (küçük, sağda)
-- **Not:** Ham ortalama İstanbul'daki bir test ile köydeki bir testi eşit sayar. Biz insanları sayıyoruz.
+### 5 · Yöntem: karodan altıgene, nüfus ağırlığı
+- **Formül:** V̄ = Σ Pᵢ·ṽᵢ / Σ Pᵢ · DEGURBA kır/kent · Empirical Bayes
+- **Görsel:** `02_belirsizlik_haritasi.png` (küçük, sağda)
 
-### 6 · AS-1: Türkiye bölgenin en derin uçurumuna sahip
-- **Başlık:** "Kırsal hız, kentin yalnızca %31'i"
-- **Görsel:** `03_ulke_kir_kent_ucurumu_fixed.png` (tam genişlik)
-- **Vurgu kutusu:** 2024Q1 → 2026Q3: kent 73 → 199 Mbps, kır 26 → 61 Mbps; oran 0,36 → 0,31
-- **Not:** Mutlak hız artıyor, göreli uçurum açılıyor.
+### 6 · AS-1: Türkiye'de kırsal hız kentin %31 kadarı
+- **Görsel:** `03_ulke_kir_kent_ucurumu_fixed.png`
+- **Vurgu:** oran 0,31 (GA 0,28–0,36) · kırsal 61 / kentsel 199 Mbps
 
-### 7 · Az testli karolar: belirsizliği göstermek
-- **Başlık:** "Kırsal karoların %89'unda 10'dan az test var"
-- **Görsel:** `02_belirsizlik_haritasi.png`
-- **Metin:** Empirical Bayes büzülmesi + %95 bootstrap güven aralığı
-- **Not:** Etik nokta: tek testli bir köyü "yavaş" diye damgalamıyoruz.
+### 7 · 2019'dan bugüne: uçurum daralıyor mu?
+- **Başlık:** "Iraksama (uçurum açılıyor)"
+- **Görsel:** `20_panel_kir_kent_orani.png` + küçük `21_panel_turkiye_hiz.png`
+- **Metin:** Türkiye sabit oran eğilimi yılda -8,2 % (p < 0,001) · kırsal büyüme 27,9 %/yıl, kentsel 37,0 %/yıl
 
-### 8 · AS-2: İki yöntem, iki farklı gerçek
-- **Başlık:** "Ookla, NDT'nin 3,3 katı ölçüyor"
-- **Görsel:** `06_bland_altman_iller.png` (sol) + `07_ookla_ndt_dagilim.png` (sağ)
-- **Vurgu:** 73/73 ilde dağılımlar farklı (KS p < 0,001) · Yunanistan ×1,2, Türkiye ×4,2, Irak ×7,9
-- **Not:** Çoklu bağlantı ve yakın sunucu (Ookla), tek bağlantı ve transit yol (NDT) ile karşılaştırıldığında farklı şeyler ölçülüyor.
+### 8 · İller birbirine yaklaşıyor mu? (σ / β-yakınsama)
+- **Görsel:** `22_yakinsama_sigma_beta.png`
+- **Metin:** β = -0,049 (p = 0,035) — *beta-yakınsama (geride kalan iller daha hızlı büyüyor)*
 
-### 9 · Yöntem uçurumu da değiştiriyor
-- **Büyük iki sayı (hero):** Ookla kır/kent **0,36** | NDT kır/kent **0,79** (GA 1'i kapsıyor)
-- **Not:** NDT'ye göre kırsal-kentsel fark istatistiksel olarak ayırt edilemiyor. Tek yöntemle politika yapmak risklidir.
+### 9 · AS-2: İki yöntem, iki farklı gerçek
+- **Başlık:** "Ookla, NDT'nin ×3,3 katı ölçüyor"
+- **Görsel:** `06_bland_altman_iller.png` + `07_ookla_ndt_dagilim.png`
+- **Vurgu:** 73 il · uyum sınırları ×1,94–×5,55 · KS D = 0,46
 
-### 10 · Çürütme motoru: Seçim yanlılığı
-- **Başlık:** "Kırsal hücrelerin %90'ında hiç test yok"
+### 10 · Yöntem uçurumu da değiştiriyor
+- **İki büyük sayı:** Ookla kır/kent **0,36** | NDT **0,79** (GA 0,49–1,35)
+
+### 11 · Kırsalın büyük kısmı hiç ölçülmüyor
+- **Başlık:** "Testli kırsal hücre payı %9,7 (kent %80,2)"
 - **Görsel:** `09_propensity_dagilimi.png`
-- **Metin:** Testli hücre payı: kır %9,7 · kent %80,3 · AUC 0,89
-- **Not:** Kırsal hakkında söylediğimiz her şey, görmediğimiz %90'a yapılan bir genelleme.
 
-### 11 · Naif ve düzeltilmiş tahminler
+### 12 · Çürütme motoru: naif → IPW → AIPW → Heckman
 - **Görsel:** `08_secim_yanliligi_duzeltme.png`
-- **Metin:** Heckman 2026Q3: ρ = 0,03 (p = 0,53) · 2024Q1: ρ = 0,12 (p = 0,014), uçurum %71 → %66
-- **Kutu (turuncu):** "Yavaş olan daha çok test eder" desteklenmedi; hızlı hücreler daha çok test ediyor.
-- **Sonuç cümlesi:** Uçurum gerçek, ama tek bir sayı olarak güvenilmez.
+- **Metin:** oranlar naif 0,25 · IPW 0,22 · AIPW 0,20 · Heckman 0,25 (ρ = 0,03, p = 0,520)
+- **Kutu:** "Yavaş olan daha çok test eder" — hayal kırıklığı β = 0,070 (pozitif: hızlı hücreler daha çok test ediyor)
 
-### 12 · Kör noktalar: CNN ile tahmin
-- **Başlık:** "25 milyon kişi hiç ölçülmüyor"
-- **Görsel:** `16_kor_nokta_cnn.png`
-- **Metin:** Spatial Block CV R² 0,27 (rastgele CV 0,31, sızıntı) · Kırsal kör nokta tahmini medyan 25 Mbps
-- **Ek görsel (isteğe bağlı):** `11_model_dogrulama.png`
+### 13 · Duyarlılık: uçurumu ne kapatırdı?
+- **Başlık:** "Testsiz kırsal, benzerlerinden ×11,1 hızlı olmalı ki uçurum kapansın"
+- **Görsel:** `17_duyarlilik_analizi.png`
+- **Canlı demo:** Streamlit → *Seçim Yanlılığı Laboratuvarı* → δ kaydırıcısı
 
-### 13 · Türkiye köprüsü: TR-DDI ve son kilometre
-- **Görsel:** `12_tr_ddi_haritasi.png` (üst) + `14_tr_ddi_btk_altyapi.png` (alt, küçük)
-- **Metin:** BTK fiber/100 kişi ile ρ = −0,45 · Moran's I = 0,14 (p = 0,034) · Son-km adayları: Kars, Ardahan, Tunceli, Bayburt, Artvin…
-- **Not:** Altyapı il merkezine gelmiş, köye gelmemiş. Kişi başı fiber km uçurumla ilişkisiz.
-- **Canlı demo (isteğe bağlı):** `outputs/maps/turkiye_dijital_ucurum_panosu.html`
+### 14 · Kör noktalar ve açıklanabilir yapay zekâ
+- **Başlık:** "25,1 milyon kişi hiç ölçülmüyor"
+- **Görsel:** `16_kor_nokta_cnn.png` (üst) + `19_cnn_saliency_gradcam.png` veya `18_shap_mllib.png` (alt)
+- **Metin:** CNN uzamsal blok CV R² 0,27 (rastgele CV 0,31: sızıntı) · SHAP & Grad-CAM modelin neye baktığını gösterir
 
-### 14 · Sonuç ve politika önerileri
-1. Uçurum gerçek ve Türkiye'de en derin.
-2. Ölçüm yöntemini ve seçimi birlikte raporla.
-3. Hedef ortalama hız değil; **kırsal nüfus ağırlıklı hız + kör nokta payı** olmalı.
-4. Son-km illerinde yatırım köy erişim ağına; bakırdan fibere geçiş.
-- **Kapanış:** GitHub QR kodu (Canva "QR code" uygulaması) + lisans notu: CC BY-NC-SA 4.0
+### 15 · Türkiye köprüsü: TR-DDI ve son kilometre
+- **Görsel:** `12_tr_ddi_haritasi.png` + `14_tr_ddi_btk_altyapi.png`
+- **Metin:** Moran's I = 0,14 (p = 0,034) · Son-km adayları: Artvin, Çanakkale, Erzincan, Kars, Niğde, Tunceli, Yozgat, Bayburt, Kırıkkale, Ardahan
+- **Canlı demo:** Streamlit → *Türkiye Köprüsü* (harita değişkeni seçimi)
+
+### 16 · Sonuç ve politika önerileri
+1. Uçurum gerçek ve seçim düzeltmesine dayanıklı; büyüklüğü yönteme bağlı.
+2. Resmî izleme Ookla + NDT'yi birlikte ve nüfus ağırlıklı raporlamalı; kör nokta payı ayrı gösterge olmalı.
+3. Son-km illerinde yatırım köy erişim ağına; bakırdan fibere geçiş.
+- **Kapanış:** GitHub QR + "Tüm sayılar `results/metrics_summary.json`'dan" + CC BY-NC-SA 4.0
 
 ## Kontrol listesi
-- [ ] Her grafikte kırsal = turuncu, kentsel = mavi
+- [ ] Kırsal = turuncu, kentsel = mavi her grafikte
 - [ ] Her veri slaytında kaynak ve lisans notu
-- [ ] Sayılar `outputs/metrics_sample.json` ile tutarlı
-- [ ] Slayt 9 ve 11 sunumun ana mesajı; en çok zaman bunlara ayrılmalı
+- [ ] Canlı demo için `streamlit run app/dashboard.py` sunumdan önce açık
+- [ ] Slayt 12–13 ana mesaj; en çok zaman burada
 
 <!-- grudd_license: CC BY-NC-SA 4.0 -->
 ---

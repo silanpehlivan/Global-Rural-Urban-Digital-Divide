@@ -99,7 +99,7 @@ flowchart LR
         WP[(WorldPop · GHSL/VIIRS<br/>NE yollar · AWS DEM)]
         TR[(BTK il bülteni<br/>TÜİK · GADM)]
     end
-    PV{{provenance<br/>results/data_manifest.json}}
+    PV[(provenance<br/>results/data_manifest.json)]
     subgraph ETL[src/etl]
         I1[live_s3 + ookla_s3_ingestor]
         I2[mlab_bq_extractor]
