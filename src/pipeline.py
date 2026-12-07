@@ -513,11 +513,19 @@ def step_panel(ctx: Ctx) -> None:
     t0 = time.time()
     got = prefetch([(nt, q) for q in quarters for nt in pcfg["net_types"]], ctx.bbox, ing.cache_dir, ctx.manifest,
                    workers=int(pcfg.get("workers", 4)))
-    log.info("Panel prefetch: %d objects, %d rows in %.1f min", len(got), sum(got.values()), (time.time() - t0) / 60)
+    failed = sorted(k for k, v in got.items() if v < 0)
+    log.info("Panel prefetch: %d objects, %d rows in %.1f min, %d failed", len(got),
+             sum(v for v in got.values() if v > 0), (time.time() - t0) / 60, len(failed))
     rows, prov_rows = [], []
+    skipped: list[str] = []
     for q in quarters:
         for nt in pcfg["net_types"]:
-            t = ing.read_bbox(nt, q, ctx.bbox, manifest=ctx.manifest)
+            try:
+                t = ing.read_bbox(nt, q, ctx.bbox, manifest=ctx.manifest)
+            except Exception as err:  # noqa: BLE001 - network failure after all retries: skip and report
+                log.error("Panel: skipping %s %s after repeated S3 failures: %s", nt, q, str(err)[:160])
+                skipped.append(f"{nt}/{q}")
+                continue
             t = wp.attach_population(t, ctx.store["surface"])
             t["country_code"] = assign_polygons(t["lon"].to_numpy(), t["lat"].to_numpy(), countries,
                                                 ["country_code"])["country_code"].to_numpy()
@@ -566,6 +574,7 @@ def step_panel(ctx: Ctx) -> None:
     ctx.store["panel"], ctx.store["panel_prov"] = panel, prov
     ctx.store["panel_sigma"] = (sig_r, sig_g)
     ctx.metrics["panel"] = {"quarters": [quarters[0], quarters[-1]], "n_quarters": len(quarters),
+                            "skipped_objects": skipped,
                             "countries": pcfg["countries"], "convergence": conv.to_dict("records"),
                             "sigma_convergence_tr_fixed": {"kirsal": sig_r_tr, "genel": sig_g_tr},
                             "beta_convergence_tr_fixed": {"kirsal": beta_r, "genel": beta_g}}
@@ -914,6 +923,8 @@ def main(argv: list[str] | None = None) -> int:
         log.info("=== step: %s", name)
         STEPS[name](ctx)
         ctx.metrics.setdefault("timings_s", {})[name] = round(time.time() - ts, 1)
+        lg.write_json(ctx.metrics, paths.outputs / "metrics_sample_partial.json")   # checkpoint after every step
+        ctx.manifest.save()
     if "finalize" not in order:
         lg.write_json(ctx.metrics, paths.outputs / "metrics_sample_partial.json")
         ctx.manifest.save()

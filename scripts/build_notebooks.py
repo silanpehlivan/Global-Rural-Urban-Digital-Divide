@@ -21,7 +21,8 @@ import numpy as np, pandas as pd
 import matplotlib.pyplot as plt
 from IPython.display import Image, display, Markdown
 pd.set_option('display.width', 200); pd.set_option('display.max_columns', 30)
-M = json.load(open('outputs/metrics_sample.json', encoding='utf-8'))
+M = json.load(open('results/metrics_summary.json', encoding='utf-8'))   # single source of truth
+MAN = json.load(open('results/data_manifest.json', encoding='utf-8'))
 def show(name, width=900):
     display(Image(filename=f'outputs/figures/{name}.png', width=width))"""
 
@@ -41,6 +42,9 @@ def notebook_01() -> nbf.NotebookNode:
         ("md", "# 01 · Keşifsel Analiz ve Mekânsal-Zamansal Join\n\nOokla karoları → H3, WorldPop/DEGURBA kır-kent etiketi, "
                "nüfus ağırlıklı hız (denklem 1), Ookla × M-Lab NDT birleşimi ve yöntem farkı (AS-2).\n\n" + LICENSE_MD),
         ("code", SETUP),
+        ("md", "## 0. Canlı veri soyağacı (`results/data_manifest.json`)\nHer veri seti URI, UTC çekim zamanı, S3 ETag / SHA-256, ham ve temiz satır sayısıyla kayıtlıdır."),
+        ("code", "print(MAN['summary']); print('M-Lab erişimi:', M['mlab_access'].get('mode'), '-', M['mlab_access'].get('reason'))\n"
+                 "pd.DataFrame(MAN['datasets'])[['dataset_id','uri','fetched_at_utc','fingerprint','rows_raw','rows_clean','cleaned_share','live']].head(20)"),
         ("md", "## 1. Bölümlenmiş veri katmanı (`year_quarter × country_code`)"),
         ("code", "from src.etl.partition_writer import list_partitions, read_partitioned\n"
                  "parts = pd.DataFrame(list_partitions('data/processed/ookla_tiles'))\n"
@@ -58,6 +62,10 @@ def notebook_01() -> nbf.NotebookNode:
         ("code", "rq1 = pd.read_csv('outputs/tables/rq1_country_rural_urban_gap.csv')\n"
                  "rq1[['country_name','net_type','year_quarter','kirsal_mbps','kentsel_mbps','oran','oran_ci_low','oran_ci_high','naif_test_agirlikli_oran']].round(3)"),
         ("code", "show('03_ulke_kir_kent_ucurumu_fixed'); show('04_esitsizlik_gini_theil')"),
+        ("md", "## 3b. Boylamsal katman: 2019 → bugün yakınsama"),
+        ("code", "pd.read_csv('outputs/tables/panel_convergence_tests.csv').round(3)"),
+        ("code", "print('sigma:', M['panel']['sigma_convergence_tr_fixed']['kirsal']); print('beta:', M['panel']['beta_convergence_tr_fixed']['kirsal'])\n"
+                 "show('20_panel_kir_kent_orani'); show('22_yakinsama_sigma_beta')"),
         ("md", "## 4. AS-2: Ookla ve M-Lab NDT aynı sonucu veriyor mu?"),
         ("code", "r2 = M['rq2']['fixed']\n"
                  "ba = r2['bland_altman_province']\n"
@@ -83,6 +91,8 @@ def notebook_02() -> nbf.NotebookNode:
                  "    'hayal kırıklığı beta': v['frustration']['beta_speed_resid'], 'hayal kırıklığı p': v['frustration']['p_value']}\n"
                  "    for k, v in sb.items()}).round(4)"),
         ("code", "show('08_secim_yanliligi_duzeltme'); show('09_propensity_dagilimi', 650)"),
+        ("md", "### Duyarlılık analizi (gözlenmeyen karıştırıcılar)\nδ: testsiz kırsal hücrelerin MAR tahmininden log-hız sapması; ρ: Heckman seçim korelasyonu."),
+        ("code", "k = [k for k in sb if k.startswith('TR')][0]; print(k, sb[k]['sensitivity'])\nshow('17_duyarlilik_analizi')"),
         ("md", "### Sentetik geri kazanım (recovery) testi\nGerçeği bilinen bir dünyada Heckman doğru oranı bulurken naif tahmin uçurumu abartır:"),
         ("code", "from src.models.selection_bias import simulate_selection, analyse_selection\n"
                  "df, truth = simulate_selection(n=15000, rho=-0.6, seed=0)\n"
@@ -92,12 +102,20 @@ def notebook_02() -> nbf.NotebookNode:
         ("code", "ml = M['mllib']\n"
                  "pd.DataFrame({k: ml[k]['metrics'] for k in ['GBTRegressor','RandomForestRegressor']} | {'Ortalama': ml['baseline_mean']}).T.round(3)"),
         ("code", "show('10_mllib_oznitelik_onemi', 650)"),
+        ("md", "### SHAP (TreeSHAP, PySpark GBT)"),
+        ("code", "print('toplanabilirlik hatası:', M['xai']['shap_GBT']['additivity_max_abs_err'])\n"
+                 "pd.read_csv('outputs/tables/xai_shap_slices_GBT.csv').round(4).head(10)"),
+        ("code", "show('18_shap_mllib')"),
         ("md", "## 3. CNN ile kör nokta tahmini (Spatial Block CV)"),
         ("code", "c = M['cnn']\n"
                  "print('Uzamsal blok CV:', {k: round(v,3) for k,v in c['spatial_cv']['overall'].items()})\n"
                  "print('Rastgele CV    :', {k: round(v,3) for k,v in c['random_cv']['overall'].items()})\n"
                  "print('Sızıntı kaynaklı R² şişmesi:', round(c['leakage_r2_inflation'],3)); c['blindspot_summary']"),
         ("code", "show('11_model_dogrulama', 650); show('16_kor_nokta_cnn')"),
+        ("md", "### CNN Saliency + Grad-CAM ve model kartı hata dilimleri"),
+        ("code", "pd.read_csv('outputs/tables/xai_cnn_channel_attribution.csv').round(4)"),
+        ("code", "pd.read_csv('outputs/tables/model_card_error_slices_CNN.csv').round(3)"),
+        ("code", "show('19_cnn_saliency_gradcam')"),
     ])
 
 

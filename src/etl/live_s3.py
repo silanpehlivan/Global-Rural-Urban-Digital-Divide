@@ -121,6 +121,7 @@ def head_object(net_type: str, yq: str, timeout: int = 30) -> ObjectMeta:
 class LiveOoklaClient:
     cache_dir: Path = Path("data/raw/ookla")
     engine: str = "duckdb"            # "duckdb" | "pyarrow"
+    max_attempts: int = 3
 
     def _cache_paths(self, net_type: str, yq: str, bbox: Sequence[float], etag: str) -> tuple[Path, Path]:
         tag = "_".join(f"{v:g}" for v in bbox)
@@ -138,7 +139,18 @@ class LiveOoklaClient:
             live = False
         else:
             t0 = time.time()
-            raw = self._duckdb(meta.s3_uri, bbox) if self.engine == "duckdb" else self._pyarrow(meta.key, bbox)
+            raw = None
+            for attempt in range(1, self.max_attempts + 1):
+                try:
+                    raw = self._duckdb(meta.s3_uri, bbox) if self.engine == "duckdb" else self._pyarrow(meta.key, bbox)
+                    break
+                except Exception as err:  # noqa: BLE001 - network I/O from DuckDB/pyarrow
+                    if attempt == self.max_attempts:
+                        raise
+                    wait = 15 * attempt
+                    log.warning("s3 %s %s attempt %d/%d failed (%s); retrying in %ds", net_type, yq, attempt,
+                                self.max_attempts, str(err)[:120], wait)
+                    time.sleep(wait)
             info = {"fetched_at_utc": utc_now(), "seconds": round(time.time() - t0, 2), "engine": self.engine,
                     "etag": meta.etag}
             data_p.parent.mkdir(parents=True, exist_ok=True)
@@ -175,7 +187,8 @@ class LiveOoklaClient:
         import duckdb
 
         con = duckdb.connect()
-        con.execute(f"INSTALL httpfs; LOAD httpfs; SET s3_region='{REGION}'; SET enable_progress_bar=false;")
+        con.execute(f"INSTALL httpfs; LOAD httpfs; SET s3_region='{REGION}'; SET enable_progress_bar=false; "
+                    "SET http_timeout=120; SET http_retries=8; SET http_retry_wait_ms=1000; SET http_retry_backoff=2.0;")
         cols = {r[0] for r in con.execute(f"DESCRIBE SELECT * FROM read_parquet('{s3_uri}')").fetchall()}
         df = con.execute(f"SELECT {', '.join(RAW_COLUMNS)} FROM read_parquet('{s3_uri}') "
                          f"WHERE {cls._where(cols, bbox)}").df()
@@ -210,7 +223,11 @@ def prefetch(jobs: Sequence[tuple[str, str]], bbox: Sequence[float], cache_dir: 
     with ThreadPoolExecutor(max_workers=workers) as ex:
         futs = {ex.submit(client.fetch_bbox, nt, q, bbox, manifest): (nt, q) for nt, q in jobs}
         for f in as_completed(futs):
-            out[futs[f]] = len(f.result())
+            try:
+                out[futs[f]] = len(f.result())
+            except Exception as err:  # noqa: BLE001 - one failed object must not abort the panel
+                log.error("prefetch failed for %s %s: %s", *futs[f], str(err)[:200])
+                out[futs[f]] = -1
     return out
 
 
