@@ -1026,5 +1026,3 @@ python scripts/build_deliverables.py          # bu rapor (.md + .docx)
 <sub>LISA sütununda “Anlamsız”, %5 düzeyinde anlamlı bir yerel küme bulunmadığını gösterir.</sub>
 
 <!-- grudd_license: CC BY-NC-SA 4.0 -->
----
-*Kaynak: Ookla Open Data, M-Lab NDT, WorldPop, GADM | Lisans: CC BY-NC-SA 4.0 - ticari olmayan, aynı lisansla paylaşım*

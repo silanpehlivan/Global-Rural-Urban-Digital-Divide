@@ -77,26 +77,171 @@ def add_inline(par, text: str) -> None:
             par.add_run(re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", part).replace("\\*", "*"))
 
 
+TABLE_FONT = Pt(9.5)
+TABLE_TEXT = RGBColor(0x26, 0x26, 0x26)
+NUMERIC = re.compile(r"^[−\-+–]?[%]?\s?[\d.,]+(\s?[%x×])?(\s?\[[^\]]*\])?$|^[\d.,]+\s?[–-]\s?[\d.,]+$|^—$|^-$")
+
+
+def _set_cell_shading(cell, fill: str) -> None:
+    tc_pr = cell._tc.get_or_add_tcPr()
+    shd = OxmlElement("w:shd")
+    shd.set(qn("w:val"), "clear")
+    shd.set(qn("w:color"), "auto")
+    shd.set(qn("w:fill"), fill)
+    tc_pr.append(shd)
+
+
+def _insert_ordered(parent, el) -> None:
+    """Insert before the elements that must follow it in w:tblPr / w:tcPr (Word rejects out-of-order XML)."""
+    later = {"w:tblBorders": ("w:shd", "w:tblLayout", "w:tblCellMar", "w:tblLook", "w:tblCaption", "w:tblDescription"),
+             "w:tblCellMar": ("w:tblLook", "w:tblCaption", "w:tblDescription"),
+             "w:tcBorders": ("w:shd", "w:noWrap", "w:tcMar", "w:textDirection", "w:tcFitText", "w:vAlign", "w:hideMark")}
+    tag = "w:" + el.tag.split("}")[1]
+    for child in parent:
+        if "w:" + child.tag.split("}")[1] in later.get(tag, ()):
+            child.addprevious(el)
+            return
+    parent.append(el)
+
+
+def _set_borders(el_pr, tag: str, **edges: tuple[int, str]) -> None:
+    """``edges`` maps top/bottom/left/right/insideH/insideV to (size in 1/8 pt, hex colour); size 0 = none."""
+    borders = OxmlElement(tag)
+    for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        if edge not in edges:
+            continue
+        size, color = edges[edge]
+        b = OxmlElement(f"w:{edge}")
+        b.set(qn("w:val"), "single" if size else "nil")
+        if size:
+            b.set(qn("w:sz"), str(size))
+            b.set(qn("w:space"), "0")
+            b.set(qn("w:color"), color)
+        borders.append(b)
+    _insert_ordered(el_pr, borders)
+
+
+def _style_cell_paragraph(par, align_right: bool) -> None:
+    pf = par.paragraph_format
+    pf.space_before = pf.space_after = Pt(0)
+    pf.line_spacing = 1.0
+    par.alignment = WD_ALIGN_PARAGRAPH.RIGHT if align_right else WD_ALIGN_PARAGRAPH.LEFT
+
+
+TABLE_WIDTH_CM = 16.4   # A4 width minus the 2.3 cm side margins
+KEEP_TOGETHER_ROWS = 30
+CHAR_CM = 0.18          # mean glyph width of 9.5 pt Calibri; floors add ~2 characters for the cell padding
+
+
+def _plain(s: str) -> str:
+    return re.sub(r"[*`$]|\[([^\]]+)\]\([^)]+\)", lambda m: m.group(1) or "", s)
+
+
+def column_widths(header: list[str], cells: list[list[str]], total: float = TABLE_WIDTH_CM) -> list[float]:
+    """Widths (cm) from content: every column gets at least its longest unbreakable token (capped so a hash
+    cannot take the page), the rest of the width goes to the columns with the most text."""
+    ncol = len(header)
+    floor, want = [], []
+    for j in range(ncol):
+        col = [_plain(header[j])] + [_plain(r[j]) for r in cells]
+        tokens = [w for c in col for w in c.split()] or [""]
+        floor.append(min(max(len(w) for w in tokens), 22) + 2.2)
+        body = [len(_plain(r[j])) for r in cells] or [0]
+        want.append(max(floor[-1], min(max(body), 60), sum(body) / len(body) * 1.4))
+    if sum(want) <= sum(floor) or sum(floor) >= total / CHAR_CM:   # nothing to share, or the floors alone overflow
+        return [total * f / sum(floor) for f in floor]
+    # characters -> cm: share what is left after the floors in proportion to the extra text each column has
+    scale = total / sum(want)
+    if all(w * scale >= f * CHAR_CM for w, f in zip(want, floor)):
+        return [w * scale for w in want]
+    spare = total - sum(f * CHAR_CM for f in floor)
+    extra = [w - f for w, f in zip(want, floor)]
+    return [f * CHAR_CM + spare * e / sum(extra) for f, e in zip(floor, extra)]
+
+
 def add_table(doc: Document, rows: list[list[str]]) -> None:
+    """Quiet academic table: horizontal rules only, light header band, soft zebra rows, numbers right-aligned."""
     header, body = rows[0], [r for r in rows[1:] if not all(re.fullmatch(r":?-{2,}:?", c.strip()) for c in r)]
-    t = doc.add_table(rows=1 + len(body), cols=len(header))
-    t.style = "Light Grid Accent 1"
+    ncol = len(header)
+    cells = [[(row[j].strip() if j < len(row) else "") for j in range(ncol)] for row in body]
+    # a column is numeric when every non-empty body cell looks like a number
+    numeric = [bool(col) and all(NUMERIC.match(c.replace("*", "")) for c in col)
+               for col in ([r[j] for r in cells if r[j]] for j in range(ncol))]
+    prev = doc.paragraphs[-1] if doc.paragraphs else None
+    t = doc.add_table(rows=1 + len(body), cols=ncol)
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    t.autofit = False
+    widths = column_widths(header, cells)
+    for j, w in enumerate(widths):
+        t.columns[j].width = Cm(w)
+        for cell in t.columns[j].cells:
+            cell.width = Cm(w)
+    tbl_pr = t._tbl.tblPr
+    _set_borders(tbl_pr, "w:tblBorders", top=(12, "404040"), bottom=(12, "404040"), left=(0, ""), right=(0, ""),
+                 insideH=(4, "D9D9D9"), insideV=(0, ""))
+    margins = OxmlElement("w:tblCellMar")
+    for edge, w in (("top", 45), ("bottom", 45), ("left", 90), ("right", 90)):
+        m = OxmlElement(f"w:{edge}")
+        m.set(qn("w:w"), str(w))
+        m.set(qn("w:type"), "dxa")
+        margins.append(m)
+    _insert_ordered(tbl_pr, margins)
+    # header row repeats on every page and never splits
+    tr_pr = t.rows[0]._tr.get_or_add_trPr()
+    for tag in ("w:cantSplit", "w:tblHeader"):   # schema order inside w:trPr
+        tr_pr.append(OxmlElement(tag))
     for j, h in enumerate(header):
         cell = t.rows[0].cells[j]
         cell.text = ""
-        add_inline(cell.paragraphs[0], h.strip())
-        for r in cell.paragraphs[0].runs:
+        _set_borders(cell._tc.get_or_add_tcPr(), "w:tcBorders", bottom=(8, "404040"))
+        _set_cell_shading(cell, "EEF1F4")
+        par = cell.paragraphs[0]
+        _style_cell_paragraph(par, numeric[j])
+        add_inline(par, h.strip())
+        for r in par.runs:
             r.bold = True
-            r.font.size = Pt(9)
-    for i, row in enumerate(body, start=1):
-        for j in range(len(header)):
+            r.font.size = TABLE_FONT
+            r.font.color.rgb = RGBColor(0x1F, 0x1F, 0x1F)
+    for i, row in enumerate(cells, start=1):
+        t.rows[i]._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+        for j in range(ncol):
             cell = t.rows[i].cells[j]
             cell.text = ""
-            add_inline(cell.paragraphs[0], row[j].strip() if j < len(row) else "")
-            for r in cell.paragraphs[0].runs:
-                r.font.size = Pt(9)
-    doc.add_paragraph()
+            if i % 2 == 0:
+                _set_cell_shading(cell, "F8F9FA")
+            par = cell.paragraphs[0]
+            _style_cell_paragraph(par, numeric[j])
+            add_inline(par, row[j])
+            for r in par.runs:
+                r.font.size = TABLE_FONT
+                r.font.color.rgb = TABLE_TEXT
+    # short tables stay on one page together with their "Tablo N." caption; long ones break with a repeated header
+    if len(cells) <= KEEP_TOGETHER_ROWS:
+        if prev is not None and prev.text.startswith("Tablo"):
+            prev.paragraph_format.keep_with_next = True
+        for row in t.rows[:-1]:
+            for cell in row.cells:
+                for par in cell.paragraphs:
+                    par.paragraph_format.keep_with_next = True
+    gap = doc.add_paragraph()
+    gap.paragraph_format.space_after = Pt(4)
+
+
+def add_page_number(par) -> None:
+    """Centred PAGE field in the footer."""
+    par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    for kind, text in (("begin", None), (None, "PAGE"), ("end", None)):
+        run = par.add_run()
+        run.font.size = Pt(9)
+        run.font.color.rgb = RGBColor(0x59, 0x59, 0x59)
+        if kind:
+            el = OxmlElement("w:fldChar")
+            el.set(qn("w:fldCharType"), kind)
+        else:
+            el = OxmlElement("w:instrText")
+            el.set(qn("xml:space"), "preserve")
+            el.text = text
+        run._r.append(el)
 
 
 def add_toc(doc: Document) -> None:
@@ -129,10 +274,8 @@ def build_docx(md_path: Path, out: Path) -> Path:
     for s in doc.sections:
         s.left_margin = s.right_margin = Cm(2.3)
         s.top_margin = s.bottom_margin = Cm(2.0)
-        fp = s.footer.paragraphs[0]
-        fp.text = lg.FOOTER_SHORT
-        fp.runs[0].font.size = Pt(7.5)
-        fp.runs[0].font.color.rgb = RGBColor(0x52, 0x51, 0x4E)
+        # footer: page number only (the license is stated in the report text and the docx properties)
+        add_page_number(s.footer.paragraphs[0])
     lines = md_path.read_text(encoding="utf-8").splitlines()
     i, eq_idx = 0, 0
     table_buf: list[list[str]] = []
