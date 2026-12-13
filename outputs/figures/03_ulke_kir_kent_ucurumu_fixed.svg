@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-07T14:39:11.978009</dc:date>
+    <dc:date>2026-12-14T01:30:42.538629</dc:date>
     <dc:description>Derived work - CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). Non-commercial use only; share alike. Sources: Speedtest(R) by Ookla(R) Global Fixed and Mobile Network Performance Maps (Ookla Open Data, CC BY-NC-SA 4.0); Measurement Lab NDT; WorldPop; GADM; Natural Earth; Mapzen/AWS Terrain Tiles.</dc:description>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
@@ -46,35 +46,35 @@ z
    <g id="LineCollection_1">
     <path d="M 154.652606 217.147438 
 L 328.728195 217.147438 
-" clip-path="url(#p2fe1d662db)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
+" clip-path="url(#p38e59fbb69)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
     <path d="M 156.128366 170.527438 
 L 289.552894 170.527438 
-" clip-path="url(#p2fe1d662db)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
+" clip-path="url(#p38e59fbb69)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
     <path d="M 164.750771 123.907438 
 L 265.848597 123.907438 
-" clip-path="url(#p2fe1d662db)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
+" clip-path="url(#p38e59fbb69)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
     <path d="M 80.294982 77.287437 
 L 128.354844 77.287437 
-" clip-path="url(#p2fe1d662db)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
+" clip-path="url(#p38e59fbb69)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
     <path d="M 71.019497 30.667437 
 L 105.676632 30.667437 
-" clip-path="url(#p2fe1d662db)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
+" clip-path="url(#p38e59fbb69)" style="fill: none; stroke: #c3c2b7; stroke-width: 2"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
      <g id="line2d_1">
       <path d="M 124.019078 226.471438 
 L 124.019078 21.343437 
-" clip-path="url(#p2fe1d662db)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p38e59fbb69)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_2">
       <defs>
-       <path id="me4a3c951c8" d="M 0 0 
+       <path id="ma56188febf" d="M 0 0 
 L 0 3.5 
 " style="stroke: #898781; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#me4a3c951c8" x="124.019078" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+       <use xlink:href="#ma56188febf" x="124.019078" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_1">
@@ -144,11 +144,11 @@ z
      <g id="line2d_3">
       <path d="M 226.810427 226.471438 
 L 226.810427 21.343437 
-" clip-path="url(#p2fe1d662db)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p38e59fbb69)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_4">
       <g>
-       <use xlink:href="#me4a3c951c8" x="226.810427" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+       <use xlink:href="#ma56188febf" x="226.810427" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_2">
@@ -182,11 +182,11 @@ z
      <g id="line2d_5">
       <path d="M 329.601775 226.471438 
 L 329.601775 21.343437 
-" clip-path="url(#p2fe1d662db)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p38e59fbb69)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_6">
       <g>
-       <use xlink:href="#me4a3c951c8" x="329.601775" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+       <use xlink:href="#ma56188febf" x="329.601775" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_3">
@@ -242,11 +242,11 @@ z
      <g id="line2d_7">
       <path d="M 465.484546 226.471438 
 L 465.484546 21.343437 
-" clip-path="url(#p2fe1d662db)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p38e59fbb69)" style="fill: none; stroke: #e1e0d9; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_8">
       <g>
-       <use xlink:href="#me4a3c951c8" x="465.484546" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+       <use xlink:href="#ma56188febf" x="465.484546" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_4">
@@ -261,61 +261,61 @@ L 465.484546 21.343437
     <g id="xtick_5">
      <g id="line2d_9">
       <defs>
-       <path id="mff03470bec" d="M 0 0 
+       <path id="mb6322e4f90" d="M 0 0 
 L 0 2 
 " style="stroke: #898781; stroke-width: 0.6"/>
       </defs>
       <g>
-       <use xlink:href="#mff03470bec" x="90.927655" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.6"/>
+       <use xlink:href="#mb6322e4f90" x="90.927655" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_6">
      <g id="line2d_10">
       <g>
-       <use xlink:href="#mff03470bec" x="151.05674" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.6"/>
+       <use xlink:href="#mb6322e4f90" x="151.05674" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_7">
      <g id="line2d_11">
       <g>
-       <use xlink:href="#mff03470bec" x="173.916756" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.6"/>
+       <use xlink:href="#mb6322e4f90" x="173.916756" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_8">
      <g id="line2d_12">
       <g>
-       <use xlink:href="#mff03470bec" x="193.719004" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.6"/>
+       <use xlink:href="#mb6322e4f90" x="193.719004" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_9">
      <g id="line2d_13">
       <g>
-       <use xlink:href="#mff03470bec" x="211.185824" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.6"/>
+       <use xlink:href="#mb6322e4f90" x="211.185824" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_10">
      <g id="line2d_14">
       <g>
-       <use xlink:href="#mff03470bec" x="389.730859" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.6"/>
+       <use xlink:href="#mb6322e4f90" x="389.730859" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_11">
      <g id="line2d_15">
       <g>
-       <use xlink:href="#mff03470bec" x="432.393123" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.6"/>
+       <use xlink:href="#mb6322e4f90" x="432.393123" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_12">
      <g id="line2d_16">
       <g>
-       <use xlink:href="#mff03470bec" x="492.522207" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.6"/>
+       <use xlink:href="#mb6322e4f90" x="492.522207" y="226.471438" style="fill: #898781; stroke: #898781; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
@@ -1151,12 +1151,12 @@ z
     <g id="ytick_1">
      <g id="line2d_17">
       <defs>
-       <path id="m69b0ac6ad8" d="M 0 0 
+       <path id="mfdedf0dd90" d="M 0 0 
 L -3.5 0 
 " style="stroke: #898781; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#m69b0ac6ad8" x="58.134062" y="217.147438" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+       <use xlink:href="#mfdedf0dd90" x="58.134062" y="217.147438" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_6">
@@ -1206,7 +1206,7 @@ z
     <g id="ytick_2">
      <g id="line2d_18">
       <g>
-       <use xlink:href="#m69b0ac6ad8" x="58.134062" y="170.527438" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+       <use xlink:href="#mfdedf0dd90" x="58.134062" y="170.527438" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_7">
@@ -1228,7 +1228,7 @@ z
     <g id="ytick_3">
      <g id="line2d_19">
       <g>
-       <use xlink:href="#m69b0ac6ad8" x="58.134062" y="123.907438" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+       <use xlink:href="#mfdedf0dd90" x="58.134062" y="123.907438" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_8">
@@ -1267,7 +1267,7 @@ z
     <g id="ytick_4">
      <g id="line2d_20">
       <g>
-       <use xlink:href="#m69b0ac6ad8" x="58.134062" y="77.287437" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+       <use xlink:href="#mfdedf0dd90" x="58.134062" y="77.287437" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_9">
@@ -1328,7 +1328,7 @@ z
     <g id="ytick_5">
      <g id="line2d_21">
       <g>
-       <use xlink:href="#m69b0ac6ad8" x="58.134062" y="30.667437" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
+       <use xlink:href="#mfdedf0dd90" x="58.134062" y="30.667437" style="fill: #898781; stroke: #898781; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_10">
@@ -1363,7 +1363,7 @@ L 504.534062 226.471438
    </g>
    <g id="PathCollection_1">
     <defs>
-     <path id="m53e36fab08" d="M 0 4 
+     <path id="mcc219f71ad" d="M 0 4 
 C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
 C 3.578535 2.078319 4 1.060812 4 0 
 C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
@@ -1375,17 +1375,17 @@ C -2.078319 3.578535 -1.060812 4 0 4
 z
 " style="stroke: #ffffff; stroke-width: 1.5"/>
     </defs>
-    <g clip-path="url(#p2fe1d662db)">
-     <use xlink:href="#m53e36fab08" x="154.652606" y="217.147438" style="fill: #eb6834; stroke: #ffffff; stroke-width: 1.5"/>
-     <use xlink:href="#m53e36fab08" x="156.128366" y="170.527438" style="fill: #eb6834; stroke: #ffffff; stroke-width: 1.5"/>
-     <use xlink:href="#m53e36fab08" x="164.750771" y="123.907438" style="fill: #eb6834; stroke: #ffffff; stroke-width: 1.5"/>
-     <use xlink:href="#m53e36fab08" x="80.294982" y="77.287437" style="fill: #eb6834; stroke: #ffffff; stroke-width: 1.5"/>
-     <use xlink:href="#m53e36fab08" x="71.019497" y="30.667437" style="fill: #eb6834; stroke: #ffffff; stroke-width: 1.5"/>
+    <g clip-path="url(#p38e59fbb69)">
+     <use xlink:href="#mcc219f71ad" x="154.652606" y="217.147438" style="fill: #eb6834; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#mcc219f71ad" x="156.128366" y="170.527438" style="fill: #eb6834; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#mcc219f71ad" x="164.750771" y="123.907438" style="fill: #eb6834; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#mcc219f71ad" x="80.294982" y="77.287437" style="fill: #eb6834; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#mcc219f71ad" x="71.019497" y="30.667437" style="fill: #eb6834; stroke: #ffffff; stroke-width: 1.5"/>
     </g>
    </g>
    <g id="PathCollection_2">
     <defs>
-     <path id="mbc8f5221f6" d="M 0 4 
+     <path id="m20016112be" d="M 0 4 
 C 1.060812 4 2.078319 3.578535 2.828427 2.828427 
 C 3.578535 2.078319 4 1.060812 4 0 
 C 4 -1.060812 3.578535 -2.078319 2.828427 -2.828427 
@@ -1397,29 +1397,18 @@ C -2.078319 3.578535 -1.060812 4 0 4
 z
 " style="stroke: #ffffff; stroke-width: 1.5"/>
     </defs>
-    <g clip-path="url(#p2fe1d662db)">
-     <use xlink:href="#mbc8f5221f6" x="328.728195" y="217.147438" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5"/>
-     <use xlink:href="#mbc8f5221f6" x="289.552894" y="170.527438" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5"/>
-     <use xlink:href="#mbc8f5221f6" x="265.848597" y="123.907438" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5"/>
-     <use xlink:href="#mbc8f5221f6" x="128.354844" y="77.287437" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5"/>
-     <use xlink:href="#mbc8f5221f6" x="105.676632" y="30.667437" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5"/>
+    <g clip-path="url(#p38e59fbb69)">
+     <use xlink:href="#m20016112be" x="328.728195" y="217.147438" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#m20016112be" x="289.552894" y="170.527438" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#m20016112be" x="265.848597" y="123.907438" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#m20016112be" x="128.354844" y="77.287437" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#m20016112be" x="105.676632" y="30.667437" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5"/>
     </g>
    </g>
    <g id="text_11">
-    <!-- oran 0.31 [0.28–0.36] -->
+    <!-- oran 0,31 [0,28–0,36] -->
     <g style="fill: #52514e" transform="translate(336.728195 219.061109) scale(0.075 -0.075)">
      <defs>
-      <path id="SegoeUI-2e" d="M 697 -69 
-Q 553 -69 451 34 
-Q 350 138 350 281 
-Q 350 425 451 529 
-Q 553 634 697 634 
-Q 844 634 947 529 
-Q 1050 425 1050 281 
-Q 1050 138 947 34 
-Q 844 -69 697 -69 
-z
-" transform="scale(0.015625)"/>
       <path id="SegoeUI-33" d="M 2978 1269 
 Q 2978 966 2864 717 
 Q 2750 469 2542 292 
@@ -1602,25 +1591,25 @@ z
      <use xlink:href="#SegoeUI-6e" transform="translate(144.238281 0)"/>
      <use xlink:href="#SegoeUI-20" transform="translate(200.830078 0)"/>
      <use xlink:href="#SegoeUI-30" transform="translate(228.222656 0)"/>
-     <use xlink:href="#SegoeUI-2e" transform="translate(282.128906 0)"/>
+     <use xlink:href="#SegoeUI-2c" transform="translate(282.128906 0)"/>
      <use xlink:href="#SegoeUI-33" transform="translate(303.808594 0)"/>
      <use xlink:href="#SegoeUI-31" transform="translate(357.714844 0)"/>
      <use xlink:href="#SegoeUI-20" transform="translate(411.621094 0)"/>
      <use xlink:href="#SegoeUI-5b" transform="translate(439.013672 0)"/>
      <use xlink:href="#SegoeUI-30" transform="translate(469.189453 0)"/>
-     <use xlink:href="#SegoeUI-2e" transform="translate(523.095703 0)"/>
+     <use xlink:href="#SegoeUI-2c" transform="translate(523.095703 0)"/>
      <use xlink:href="#SegoeUI-32" transform="translate(544.775391 0)"/>
      <use xlink:href="#SegoeUI-38" transform="translate(598.681641 0)"/>
      <use xlink:href="#SegoeUI-2013" transform="translate(652.587891 0)"/>
      <use xlink:href="#SegoeUI-30" transform="translate(702.587891 0)"/>
-     <use xlink:href="#SegoeUI-2e" transform="translate(756.494141 0)"/>
+     <use xlink:href="#SegoeUI-2c" transform="translate(756.494141 0)"/>
      <use xlink:href="#SegoeUI-33" transform="translate(778.173828 0)"/>
      <use xlink:href="#SegoeUI-36" transform="translate(832.080078 0)"/>
      <use xlink:href="#SegoeUI-5d" transform="translate(885.986328 0)"/>
     </g>
    </g>
    <g id="text_12">
-    <!-- oran 0.41 [0.38–0.47] -->
+    <!-- oran 0,41 [0,38–0,47] -->
     <g style="fill: #52514e" transform="translate(297.552894 172.441109) scale(0.075 -0.075)">
      <defs>
       <path id="SegoeUI-34" d="M 2656 4481 
@@ -1675,25 +1664,25 @@ z
      <use xlink:href="#SegoeUI-6e" transform="translate(144.238281 0)"/>
      <use xlink:href="#SegoeUI-20" transform="translate(200.830078 0)"/>
      <use xlink:href="#SegoeUI-30" transform="translate(228.222656 0)"/>
-     <use xlink:href="#SegoeUI-2e" transform="translate(282.128906 0)"/>
+     <use xlink:href="#SegoeUI-2c" transform="translate(282.128906 0)"/>
      <use xlink:href="#SegoeUI-34" transform="translate(303.808594 0)"/>
      <use xlink:href="#SegoeUI-31" transform="translate(357.714844 0)"/>
      <use xlink:href="#SegoeUI-20" transform="translate(411.621094 0)"/>
      <use xlink:href="#SegoeUI-5b" transform="translate(439.013672 0)"/>
      <use xlink:href="#SegoeUI-30" transform="translate(469.189453 0)"/>
-     <use xlink:href="#SegoeUI-2e" transform="translate(523.095703 0)"/>
+     <use xlink:href="#SegoeUI-2c" transform="translate(523.095703 0)"/>
      <use xlink:href="#SegoeUI-33" transform="translate(544.775391 0)"/>
      <use xlink:href="#SegoeUI-38" transform="translate(598.681641 0)"/>
      <use xlink:href="#SegoeUI-2013" transform="translate(652.587891 0)"/>
      <use xlink:href="#SegoeUI-30" transform="translate(702.587891 0)"/>
-     <use xlink:href="#SegoeUI-2e" transform="translate(756.494141 0)"/>
+     <use xlink:href="#SegoeUI-2c" transform="translate(756.494141 0)"/>
      <use xlink:href="#SegoeUI-34" transform="translate(778.173828 0)"/>
      <use xlink:href="#SegoeUI-37" transform="translate(832.080078 0)"/>
      <use xlink:href="#SegoeUI-5d" transform="translate(885.986328 0)"/>
     </g>
    </g>
    <g id="text_13">
-    <!-- oran 0.51 [0.39–0.69] -->
+    <!-- oran 0,51 [0,39–0,69] -->
     <g style="fill: #52514e" transform="translate(273.848597 125.821109) scale(0.075 -0.075)">
      <defs>
       <path id="SegoeUI-39" d="M 3138 2509 
@@ -1749,25 +1738,25 @@ z
      <use xlink:href="#SegoeUI-6e" transform="translate(144.238281 0)"/>
      <use xlink:href="#SegoeUI-20" transform="translate(200.830078 0)"/>
      <use xlink:href="#SegoeUI-30" transform="translate(228.222656 0)"/>
-     <use xlink:href="#SegoeUI-2e" transform="translate(282.128906 0)"/>
+     <use xlink:href="#SegoeUI-2c" transform="translate(282.128906 0)"/>
      <use xlink:href="#SegoeUI-35" transform="translate(303.808594 0)"/>
      <use xlink:href="#SegoeUI-31" transform="translate(357.714844 0)"/>
      <use xlink:href="#SegoeUI-20" transform="translate(411.621094 0)"/>
      <use xlink:href="#SegoeUI-5b" transform="translate(439.013672 0)"/>
      <use xlink:href="#SegoeUI-30" transform="translate(469.189453 0)"/>
-     <use xlink:href="#SegoeUI-2e" transform="translate(523.095703 0)"/>
+     <use xlink:href="#SegoeUI-2c" transform="translate(523.095703 0)"/>
      <use xlink:href="#SegoeUI-33" transform="translate(544.775391 0)"/>
      <use xlink:href="#SegoeUI-39" transform="translate(598.681641 0)"/>
      <use xlink:href="#SegoeUI-2013" transform="translate(652.587891 0)"/>
      <use xlink:href="#SegoeUI-30" transform="translate(702.587891 0)"/>
-     <use xlink:href="#SegoeUI-2e" transform="translate(756.494141 0)"/>
+     <use xlink:href="#SegoeUI-2c" transform="translate(756.494141 0)"/>
      <use xlink:href="#SegoeUI-36" transform="translate(778.173828 0)"/>
      <use xlink:href="#SegoeUI-39" transform="translate(832.080078 0)"/>
      <use xlink:href="#SegoeUI-5d" transform="translate(885.986328 0)"/>
     </g>
    </g>
    <g id="text_14">
-    <!-- oran 0.72 [0.68–0.77] -->
+    <!-- oran 0,72 [0,68–0,77] -->
     <g style="fill: #52514e" transform="translate(136.354844 79.201109) scale(0.075 -0.075)">
      <use xlink:href="#SegoeUI-6f"/>
      <use xlink:href="#SegoeUI-72" transform="translate(58.59375 0)"/>
@@ -1775,25 +1764,25 @@ z
      <use xlink:href="#SegoeUI-6e" transform="translate(144.238281 0)"/>
      <use xlink:href="#SegoeUI-20" transform="translate(200.830078 0)"/>
      <use xlink:href="#SegoeUI-30" transform="translate(228.222656 0)"/>
-     <use xlink:href="#SegoeUI-2e" transform="translate(282.128906 0)"/>
+     <use xlink:href="#SegoeUI-2c" transform="translate(282.128906 0)"/>
      <use xlink:href="#SegoeUI-37" transform="translate(303.808594 0)"/>
      <use xlink:href="#SegoeUI-32" transform="translate(357.714844 0)"/>
      <use xlink:href="#SegoeUI-20" transform="translate(411.621094 0)"/>
      <use xlink:href="#SegoeUI-5b" transform="translate(439.013672 0)"/>
      <use xlink:href="#SegoeUI-30" transform="translate(469.189453 0)"/>
-     <use xlink:href="#SegoeUI-2e" transform="translate(523.095703 0)"/>
+     <use xlink:href="#SegoeUI-2c" transform="translate(523.095703 0)"/>
      <use xlink:href="#SegoeUI-36" transform="translate(544.775391 0)"/>
      <use xlink:href="#SegoeUI-38" transform="translate(598.681641 0)"/>
      <use xlink:href="#SegoeUI-2013" transform="translate(652.587891 0)"/>
      <use xlink:href="#SegoeUI-30" transform="translate(702.587891 0)"/>
-     <use xlink:href="#SegoeUI-2e" transform="translate(756.494141 0)"/>
+     <use xlink:href="#SegoeUI-2c" transform="translate(756.494141 0)"/>
      <use xlink:href="#SegoeUI-37" transform="translate(778.173828 0)"/>
      <use xlink:href="#SegoeUI-37" transform="translate(832.080078 0)"/>
      <use xlink:href="#SegoeUI-5d" transform="translate(885.986328 0)"/>
     </g>
    </g>
    <g id="text_15">
-    <!-- oran 0.79 [0.65–1.00] -->
+    <!-- oran 0,79 [0,65–1,00] -->
     <g style="fill: #52514e" transform="translate(113.676632 32.581109) scale(0.075 -0.075)">
      <use xlink:href="#SegoeUI-6f"/>
      <use xlink:href="#SegoeUI-72" transform="translate(58.59375 0)"/>
@@ -1801,18 +1790,18 @@ z
      <use xlink:href="#SegoeUI-6e" transform="translate(144.238281 0)"/>
      <use xlink:href="#SegoeUI-20" transform="translate(200.830078 0)"/>
      <use xlink:href="#SegoeUI-30" transform="translate(228.222656 0)"/>
-     <use xlink:href="#SegoeUI-2e" transform="translate(282.128906 0)"/>
+     <use xlink:href="#SegoeUI-2c" transform="translate(282.128906 0)"/>
      <use xlink:href="#SegoeUI-37" transform="translate(303.808594 0)"/>
      <use xlink:href="#SegoeUI-39" transform="translate(357.714844 0)"/>
      <use xlink:href="#SegoeUI-20" transform="translate(411.621094 0)"/>
      <use xlink:href="#SegoeUI-5b" transform="translate(439.013672 0)"/>
      <use xlink:href="#SegoeUI-30" transform="translate(469.189453 0)"/>
-     <use xlink:href="#SegoeUI-2e" transform="translate(523.095703 0)"/>
+     <use xlink:href="#SegoeUI-2c" transform="translate(523.095703 0)"/>
      <use xlink:href="#SegoeUI-36" transform="translate(544.775391 0)"/>
      <use xlink:href="#SegoeUI-35" transform="translate(598.681641 0)"/>
      <use xlink:href="#SegoeUI-2013" transform="translate(652.587891 0)"/>
      <use xlink:href="#SegoeUI-31" transform="translate(702.587891 0)"/>
-     <use xlink:href="#SegoeUI-2e" transform="translate(756.494141 0)"/>
+     <use xlink:href="#SegoeUI-2c" transform="translate(756.494141 0)"/>
      <use xlink:href="#SegoeUI-30" transform="translate(778.173828 0)"/>
      <use xlink:href="#SegoeUI-30" transform="translate(832.080078 0)"/>
      <use xlink:href="#SegoeUI-5d" transform="translate(885.986328 0)"/>
@@ -2503,7 +2492,7 @@ z
    <g id="legend_1">
     <g id="PathCollection_3">
      <g>
-      <use xlink:href="#m53e36fab08" x="393.733906" y="33.054844" style="fill: #eb6834; stroke: #ffffff; stroke-width: 1.5"/>
+      <use xlink:href="#mcc219f71ad" x="393.733906" y="33.054844" style="fill: #eb6834; stroke: #ffffff; stroke-width: 1.5"/>
      </g>
     </g>
     <g id="text_17">
@@ -2539,7 +2528,7 @@ z
     </g>
     <g id="PathCollection_4">
      <g>
-      <use xlink:href="#mbc8f5221f6" x="454.522187" y="33.054844" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5"/>
+      <use xlink:href="#m20016112be" x="454.522187" y="33.054844" style="fill: #2a78d6; stroke: #ffffff; stroke-width: 1.5"/>
      </g>
     </g>
     <g id="text_18">
@@ -2780,6 +2769,17 @@ Q 756 25 611 73
 Q 466 122 378 181 
 z
 " transform="scale(0.015625)"/>
+     <path id="SegoeUI-2e" d="M 697 -69 
+Q 553 -69 451 34 
+Q 350 138 350 281 
+Q 350 425 451 529 
+Q 553 634 697 634 
+Q 844 634 947 529 
+Q 1050 425 1050 281 
+Q 1050 138 947 34 
+Q 844 -69 697 -69 
+z
+" transform="scale(0.015625)"/>
     </defs>
     <use xlink:href="#SegoeUI-4b"/>
     <use xlink:href="#SegoeUI-61" transform="translate(58.007812 0)"/>
@@ -2902,7 +2902,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p2fe1d662db">
+  <clipPath id="p38e59fbb69">
    <rect x="58.134062" y="21.343437" width="446.4" height="205.128"/>
   </clipPath>
  </defs>

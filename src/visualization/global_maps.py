@@ -11,9 +11,9 @@ from matplotlib.collections import PolyCollection
 from matplotlib.colors import LogNorm, Normalize
 
 from src.utils.geo_utils import h3_boundary
-from src.utils.license_guard import save_figure, stamp_file
+from src.utils.license_guard import stamp_file
 from src.visualization.style import (AXIS, BLUE, CLASS_COLORS, INK_2, MUTED, ORANGE, SEQ_BLUE, SEQ_ORANGE, map_axes,
-                                     plt)
+                                     plt, save_figure, tr_text)
 
 
 def _hex_collection(cells: Sequence[str], values: np.ndarray, cmap, norm, ax, lw: float = 0.0) -> PolyCollection:
@@ -52,7 +52,7 @@ def h3_speed_map(cells: pd.DataFrame, value_col: str, out: Path, title: str, bou
 def uncertainty_map(cells: pd.DataFrame, out: Path, boundaries=None, bbox=None) -> list[Path]:
     """Relative width of the 95% EB posterior interval per H3 cell (wide = few tests, unreliable)."""
     return h3_speed_map(cells, "ci_rel_width", out, "Belirsizlik: %95 güven aralığı göreli genişliği (az testli hücreler)",
-                        boundaries, bbox, label="(üst - alt) / tahmin", vmin=0.0, vmax=1.5, log=False, cmap=SEQ_ORANGE)
+                        boundaries, bbox, label="(üst − alt) / tahmin", vmin=0.0, vmax=1.5, log=False, cmap=SEQ_ORANGE)
 
 
 def country_gap_chart(rq1: pd.DataFrame, out: Path, net_type: str, quarter: str, names: dict[str, str]) -> list[Path]:
@@ -114,7 +114,7 @@ def lorenz_chart(curves: dict[str, tuple[np.ndarray, np.ndarray]], out: Path, ti
     for (name, (x, y)), col in zip(curves.items(), [ORANGE, BLUE, "#1baf7a"]):
         ax.plot(x, y, color=col, label=name)
     ax.set_xlabel("Nüfusun kümülatif payı (yavaştan hızlıya)")
-    ax.set_ylabel("Hız 'kütlesinin' kümülatif payı")
+    ax.set_ylabel("Hız “kütlesinin” kümülatif payı")
     ax.legend(loc="upper left")
     ax.set_title(title)
     paths = save_figure(fig, out)
@@ -122,28 +122,54 @@ def lorenz_chart(curves: dict[str, tuple[np.ndarray, np.ndarray]], out: Path, ti
     return paths
 
 
+TOOLTIP_LABELS = {"h3": "H3 hücresi", "speed_plot": "Sabit indirme (Mbps)", "tests": "Test sayısı"}
+SPEED_COLORS = ["#cde2fb", "#86b6ef", "#3987e5", "#1c5cab", "#0d366b"]
+
+
+def speed_legend(lo: float, hi: float, caption: str, ticks: Sequence[float] = (2, 5, 10, 20, 50, 100, 300)) -> str:
+    """Fixed HTML legend in Mbps on a log scale; branca's own legend would print the log10 values (0.3 … 2.5)."""
+    span = np.log10(hi) - np.log10(lo)
+    marks = "".join(f'<span style="position:absolute;left:{(np.log10(v) - np.log10(lo)) / span * 100:.1f}%;'
+                    f'transform:translateX(-50%)">{v:g}{"+" if v >= hi else ""}</span>' for v in ticks)
+    return (f'<div style="position:fixed;top:12px;right:12px;z-index:9999;background:rgba(255,255,255,.92);'
+            f'padding:8px 16px 4px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.25);'
+            f'font:13px \'Segoe UI\',Arial,sans-serif;color:#333">'
+            f'<div style="margin-bottom:5px">{caption}</div>'
+            f'<div style="width:340px;height:12px;background:linear-gradient(to right,{",".join(SPEED_COLORS)})"></div>'
+            f'<div style="position:relative;width:340px;height:20px;margin-top:2px">{marks}</div></div>')
+
+
+def _tooltip_text(x) -> str:
+    """Tooltip value in Turkish number format: 12345 -> '12.345', 0.25 -> '0,25'."""
+    if isinstance(x, (bool, np.bool_)) or not isinstance(x, (int, float, np.integer, np.floating)):
+        return str(x)
+    return tr_text(str(int(x)) if isinstance(x, (int, np.integer)) else f"{round(float(x), 2)}")
+
+
 def folium_speed_map(cells: pd.DataFrame, value_col: str, out: Path, center: tuple[float, float] = (39.0, 35.0),
-                     zoom: int = 6, extra_cols: Sequence[str] = ()) -> Path:
+                     zoom: int = 6, extra_cols: Sequence[str] = (),
+                     caption: str = "Sabit indirme hızı (Mbps, log ölçek)") -> Path:
     """Interactive hexagon map (Folium/Leaflet) with tooltip per cell; license footer stamped."""
     import branca.colormap as bcm
     import folium
 
-    vals = cells[value_col].clip(2, 300)
-    cmap = bcm.LinearColormap(["#cde2fb", "#86b6ef", "#3987e5", "#1c5cab", "#0d366b"],
-                              vmin=float(np.log10(2)), vmax=float(np.log10(300)))
-    cmap.caption = f"log10 {value_col} (Mbps)"
-    feats = []
+    lo, hi = 2, 300
+    vals = cells[value_col].clip(lo, hi)
+    cmap = bcm.LinearColormap(SPEED_COLORS, vmin=float(np.log10(lo)), vmax=float(np.log10(hi)))
+    feats, fill = [], {}
     for c, v, *rest in zip(cells["h3"], vals, *[cells[k] for k in extra_cols]):
-        props = {"h3": c, value_col: round(float(v), 1), **{k: (round(float(x), 2) if isinstance(x, (float, np.floating)) else str(x))
-                                                             for k, x in zip(extra_cols, rest)}}
+        v1 = round(float(v), 1)
+        fill[c] = cmap(np.log10(max(v1, lo)))
+        # tooltip text in Turkish number format (45,3); the colour is computed from the number itself
+        props = {"h3": c, value_col: tr_text(f"{v1:.1f}"), **{k: _tooltip_text(x) for k, x in zip(extra_cols, rest)}}
         feats.append({"type": "Feature", "properties": props,
                       "geometry": {"type": "Polygon", "coordinates": [[[round(a, 4), round(b, 4)] for a, b in h3_boundary(c)]]}})
     m = folium.Map(location=center, zoom_start=zoom, tiles="OpenStreetMap")  # key-less basemap
+    fields = ["h3", value_col, *extra_cols]
     folium.GeoJson({"type": "FeatureCollection", "features": feats},
-                   style_function=lambda f: {"fillColor": cmap(np.log10(max(f["properties"][value_col], 2))),
-                                             "color": "none", "fillOpacity": 0.8},
-                   tooltip=folium.GeoJsonTooltip(fields=["h3", value_col, *extra_cols])).add_to(m)
-    cmap.add_to(m)
+                   style_function=lambda f: {"fillColor": fill[f["properties"]["h3"]], "color": "none", "fillOpacity": 0.8},
+                   tooltip=folium.GeoJsonTooltip(fields=fields, aliases=[TOOLTIP_LABELS.get(k, k) for k in fields])).add_to(m)
+    m.get_root().html.add_child(folium.Element(speed_legend(lo, hi, caption)))
     out.parent.mkdir(parents=True, exist_ok=True)
     m.save(str(out))
     stamp_file(out)

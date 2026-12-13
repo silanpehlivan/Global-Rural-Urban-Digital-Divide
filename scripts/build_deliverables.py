@@ -68,8 +68,7 @@ def add_inline(par, text: str) -> None:
             run.font.name = "Consolas"
             run.font.size = Pt(9.5)
         elif part.startswith("$") and part.endswith("$") and len(part) > 2:
-            run = par.add_run(part[1:-1].replace("\\", ""))
-            run.italic = True
+            add_math(par, part[1:-1])
         elif part.startswith("*") and part.endswith("*") and len(part) > 2:
             run = par.add_run(part[1:-1].replace("\\*", "*"))
             run.italic = True
@@ -159,6 +158,49 @@ def column_widths(header: list[str], cells: list[list[str]], total: float = TABL
     return [f * CHAR_CM + spare * e / sum(extra) for f, e in zip(floor, extra)]
 
 
+MATH_SYMBOLS = {r"\theta": "θ", r"\sigma": "σ", r"\mu": "μ", r"\tau": "τ", r"\delta": "δ", r"\rho": "ρ",
+                r"\lambda": "λ", r"\gamma": "γ", r"\beta": "β", r"\epsilon": "ε", r"\phi": "φ", r"\Phi": "Φ",
+                r"\psi": "ψ", r"\sim": "∼", r"\ln": "ln", r"\cdot": "·", r"\times": "×", r"\le": "≤", r"\ge": "≥"}
+MATH_ACCENTS = {"hat": "\u0302", "tilde": "\u0303", "bar": "\u0304"}
+
+
+def add_math(par, tex: str) -> None:
+    """Inline LaTeX ($...$) as italic text with Unicode symbols and real sub/superscripts, e.g. y_i -> y + subscript i."""
+    import unicodedata
+
+    s = re.sub(r"\\(hat|tilde|bar)\{(\w)\}",
+               lambda m: unicodedata.normalize("NFC", m.group(2) + MATH_ACCENTS[m.group(1)]), tex)
+    for cmd in sorted(MATH_SYMBOLS, key=len, reverse=True):
+        s = re.sub(re.escape(cmd) + r"(?![A-Za-z])", MATH_SYMBOLS[cmd], s)
+    s = re.sub(r"\s*<\s*", " < ", s)
+
+    def emit(text: str, sub: bool = False, sup: bool = False) -> None:
+        if text:
+            run = par.add_run(text)
+            run.italic = True
+            if sub:   # set only one: clearing superscript would also drop a subscript (same w:vertAlign)
+                run.font.subscript = True
+            elif sup:
+                run.font.superscript = True
+
+    buf, i = "", 0
+    while i < len(s):
+        c = s[i]
+        if c in "_^" and i + 1 < len(s):
+            emit(buf)
+            buf = ""
+            if s[i + 1] == "{":
+                j = s.index("}", i + 2)
+                group, i = s[i + 2:j], j + 1
+            else:
+                group, i = s[i + 1], i + 2
+            emit(group, sub=c == "_", sup=c == "^")
+        else:
+            buf += c
+            i += 1
+    emit(buf)
+
+
 def add_table(doc: Document, rows: list[list[str]]) -> None:
     """Quiet academic table: horizontal rules only, light header band, soft zebra rows, numbers right-aligned."""
     header, body = rows[0], [r for r in rows[1:] if not all(re.fullmatch(r":?-{2,}:?", c.strip()) for c in r)]
@@ -227,6 +269,31 @@ def add_table(doc: Document, rows: list[list[str]]) -> None:
     gap.paragraph_format.space_after = Pt(4)
 
 
+NOTE_FONT = Pt(10)
+
+
+def style_note(par) -> None:
+    """Notes under tables and figures (<sub> lines): upright 10 pt in the table text colour, one step below the
+    11 pt body text. The older 8.5 pt italics were hard to read; italics written in the text are kept."""
+    for r in par.runs:
+        r.font.size = Pt(9) if r.font.name == "Consolas" else NOTE_FONT
+        r.font.color.rgb = TABLE_TEXT
+
+
+def justify(par) -> None:
+    """Body text is justified (iki yana yaslı); headings, captions, tables and code keep their own alignment."""
+    par.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+
+
+def set_language(r_pr, lang: str) -> None:
+    """Set the proofing language of a style or run (w:lang)."""
+    el = r_pr.find(qn("w:lang"))
+    if el is None:
+        el = OxmlElement("w:lang")
+        r_pr.append(el)
+    el.set(qn("w:val"), lang)
+
+
 def add_page_number(par) -> None:
     """Centred PAGE field in the footer."""
     par.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -245,8 +312,16 @@ def add_page_number(par) -> None:
 
 
 def add_toc(doc: Document) -> None:
-    """Word table of contents field (headings 1-3); Word fills it on open / before PDF export."""
-    doc.add_heading("İçindekiler", level=1)
+    """Word table of contents field (headings 1-3) on a page of its own; Word fills it on open / before PDF export.
+
+    The title is a styled paragraph, not a Heading, so the table of contents does not list itself."""
+    doc.add_page_break()
+    title = doc.add_paragraph()
+    title.paragraph_format.space_after = Pt(12)
+    run = title.add_run("İçindekiler")
+    run.bold = True
+    run.font.size = Pt(16)
+    run.font.color.rgb = RGBColor(0x2E, 0x54, 0x8C)
     p = doc.add_paragraph()
     for kind, text in (("begin", None), (None, 'TOC \\o "1-3" \\h \\z \\u'), ("separate", None),
                        (None, None), ("end", None)):
@@ -271,6 +346,7 @@ def build_docx(md_path: Path, out: Path) -> Path:
     st.font.name = "Calibri"
     st.font.size = Pt(11)
     st.element.rPr.rFonts.set(qn("w:eastAsia"), "Calibri")
+    set_language(st.element.get_or_add_rPr(), "tr-TR")   # Turkish proofing in Word; the Abstract is marked en-US
     for s in doc.sections:
         s.left_margin = s.right_margin = Cm(2.3)
         s.top_margin = s.bottom_margin = Cm(2.0)
@@ -280,6 +356,7 @@ def build_docx(md_path: Path, out: Path) -> Path:
     i, eq_idx = 0, 0
     table_buf: list[list[str]] = []
     in_code, code_buf = False, []
+    english = False   # inside the Abstract section
     while i < len(lines):
         line = lines[i]
         if line.strip().startswith("```"):
@@ -334,8 +411,10 @@ def build_docx(md_path: Path, out: Path) -> Path:
             i += 1
             continue
         h = re.match(r"^(#{1,4})\s+(.*)", line)
+        p = None
         if h:
             level = len(h.group(1))
+            english = h.group(2).strip() == "Abstract"
             if level == 1:
                 doc.add_heading(h.group(2), level=0)
             else:
@@ -343,6 +422,7 @@ def build_docx(md_path: Path, out: Path) -> Path:
         elif re.match(r"^\s*[-*]\s+", line):
             p = doc.add_paragraph(style="List Bullet")
             add_inline(p, re.sub(r"^\s*[-*]\s+", "", line))
+            justify(p)
         elif re.match(r"^\s*\d+\.\s+", line):
             # keep the Markdown number: Word's "List Number" style would continue numbering across separate lists
             num = re.match(r"^\s*(\d+)\.\s+", line).group(1)
@@ -351,12 +431,14 @@ def build_docx(md_path: Path, out: Path) -> Path:
             p.paragraph_format.first_line_indent = Cm(-0.75)
             p.add_run(f"{num}.\t")
             add_inline(p, re.sub(r"^\s*\d+\.\s+", "", line))
+            justify(p)
         elif line.startswith(">"):
             p = doc.add_paragraph()
             p.paragraph_format.left_indent = Cm(0.8)
             add_inline(p, line.lstrip("> "))
             for r in p.runs:
                 r.italic = True
+            justify(p)
         elif line.strip() == "<!-- TOC -->":
             add_toc(doc)
         elif line.strip() == "<!-- PAGEBREAK -->":
@@ -366,14 +448,21 @@ def build_docx(md_path: Path, out: Path) -> Path:
         elif line.strip():
             text = re.sub(r"</?(sub|sup|br)\s*/?>", "", line.strip())
             p = doc.add_paragraph()
+            note = line.strip().startswith("<sub>")
+            if note and text.startswith("Not:"):
+                p.add_run("Not:").bold = True
+                text = text[len("Not:"):]
             add_inline(p, text)
-            if line.strip().startswith("<sub>"):
-                for r in p.runs:
-                    r.font.size = Pt(8.5)
-                    r.italic = True
+            if note:
+                style_note(p)
+            if not text.startswith("**Tablo "):   # table captions stay left-aligned
+                justify(p)
+        if p is not None and english:
+            for r in p.runs:
+                set_language(r._r.get_or_add_rPr(), "en-US")
         i += 1
     cp = doc.core_properties
-    cp.title = "İnternet Hızında Kırsal-Kentsel Uçurum (Dünya & Türkiye)"
+    cp.title = "İnternet Hızında Kırsal-Kentsel Uçurum (Dünya ve Türkiye)"
     cp.author = "Şilan Pehlivan"
     doc.save(str(out))
     lg.stamp_file(out)

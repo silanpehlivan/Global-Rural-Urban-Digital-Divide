@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-07T11:40:21Z",
+  "generated_at_utc": "2026-12-13T23:17:02Z",
   "run": {
     "mode": "sample",
     "started_at_utc": "2026-12-07T10:39:33Z",
@@ -31,6 +31,20 @@
       "finalize"
     ],
     "latest_quarter_discovered_live": "2026Q3",
+    "rerendered_steps": [
+      {
+        "at_utc": "2026-12-13T22:30:27Z",
+        "steps": [
+          "figures"
+        ]
+      },
+      {
+        "at_utc": "2026-12-13T23:16:12Z",
+        "steps": [
+          "figures"
+        ]
+      }
+    ],
     "python": "3.13.7",
     "platform": "Windows-11-10.0.26300-SP0"
   },

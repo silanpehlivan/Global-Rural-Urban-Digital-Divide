@@ -597,7 +597,8 @@ def step_xai(ctx: Ctx) -> None:
             sl = xai.shap_slices(res, Xte["urban"])
             key = "GBT" if name.startswith("GBT") else "RF"
             ctx.table(sl.reset_index(names="feature"), f"xai_shap_slices_{key}")
-            ctx.parquet(res["values"].assign(urban=Xte["urban"].reindex(res["values"].index).to_numpy()),
+            # the flag gets its own column: 'urban' is also a feature, and assign() would overwrite its SHAP values
+            ctx.parquet(res["values"].assign(urban_flag=Xte["urban"].reindex(res["values"].index).to_numpy()),
                         f"xai_shap_values_{key}")
             out[f"shap_{key}"] = {"n_explained": len(res["X"]), "base_value_log": res["base_value"],
                                   "base_value_mbps": float(np.exp(res["base_value"])), "additivity_max_abs_err": add_err,
@@ -687,13 +688,14 @@ def _restore_from_disk(ctx: Ctx) -> None:
     if "cnn" not in ctx.store and "cnn" in ctx.metrics:
         ctx.store["cnn"] = ctx.metrics["cnn"]
         pred = ctx.load("cnn_blindspot_predictions_tr")
-        agg8 = ctx.load("h3_r8_speed_tr")
-        obs = agg8[(agg8["year_quarter"] == ctx.latest) & (agg8["net_type"] == "fixed")][["h3", "speed_mbps"]]
+        # the cells step_cnn mapped (populated cells, min_pop filter applied), not every tested cell in agg8
+        obs = ctx.load("cnn_observed_cells_tr")[["h3", "speed_mbps"]]
         ctx.store["cnn_pred"], ctx.store["cnn_obs"] = pred, obs.rename(columns={"speed_mbps": "fixed_mbps"})
-    if "shap_gbt" not in ctx.store and (ctx.paths.processed / "xai_shap_values_GBT.parquet").exists():
-        v = pd.read_parquet(ctx.paths.processed / "xai_shap_values_GBT.parquet").drop(columns=["urban"])
+    if "shap_gbt" not in ctx.store and (T / "xai_shap_slices_GBT.csv").exists():
+        # The slices table holds mean |SHAP| for every feature. Older values parquets do not: their 'urban'
+        # column is the urban flag written over that feature's SHAP values, so 'urban' would drop out.
         sl = pd.read_csv(T / "xai_shap_slices_GBT.csv").set_index("feature")
-        ctx.store["shap_gbt"] = ({"mean_abs": v.abs().mean().sort_values(ascending=False)}, sl)
+        ctx.store["shap_gbt"] = ({"mean_abs": sl["mean_abs"].sort_values(ascending=False)}, sl)
     if "cnn_xai_examples" not in ctx.store and (ctx.paths.processed / "xai_cnn_examples.npz").exists():
         z = np.load(ctx.paths.processed / "xai_cnn_examples.npz")
         ctx.store["cnn_xai_examples"] = {k: z[k] for k in z.files}
@@ -743,13 +745,13 @@ def step_figures(ctx: Ctx) -> None:
         rq2 = ctx.metrics["rq2"]["fixed"]
         bp.bland_altman_chart(jp, rq2["bland_altman_province"], F / "06_bland_altman_iller",
                               f"Ookla ve M-Lab NDT uyumu: {len(jp)} il ({ctx.join_q}, medyan hız; ≥30 test/yöntem)")
-        bp.distribution_chart(ho, hn, F / "07_ookla_ndt_dagilim", f"Hız dağılımları: Ookla vs M-Lab NDT, Türkiye ({ctx.join_q})",
+        bp.distribution_chart(ho, hn, F / "07_ookla_ndt_dagilim", f"Hız dağılımları: Ookla ve M-Lab NDT, Türkiye ({ctx.join_q})",
                               rq2["ks_tr_pooled"], rq2["wasserstein_tr_pooled_log10"])
     # selection
     if "selection_tr" in ctx.store:
         r = ctx.store["selection_tr"]
         bp.debiasing_chart(r.table, F / "08_secim_yanliligi_duzeltme",
-                           f"'Kırsalda internet yavaş' — naif ve yanlılıktan arındırılmış tahminler (Türkiye, {ctx.latest})")
+                           f"“Kırsalda internet yavaş”: naif ve yanlılıktan arındırılmış tahminler (Türkiye, {ctx.latest})")
         bp.propensity_chart(r.cell_predictions, F / "09_propensity_dagilimi")
     if "ml" in ctx.store:
         ml = ctx.store["ml"]
@@ -762,14 +764,14 @@ def step_figures(ctx: Ctx) -> None:
             {"model": "MLlib RandomForest (uzamsal blok)", "r2_log": ml["RandomForestRegressor"]["metrics"]["r2_log"]},
             {"model": "MLlib GBT (uzamsal blok)", "r2_log": ml["GBTRegressor"]["metrics"]["r2_log"]},
             {"model": "CNN res-8 (uzamsal blok CV)", "r2_log": c["spatial_cv"]["overall"]["r2_log"]},
-            {"model": "CNN res-8 (rastgele CV - sızıntılı)", "r2_log": c["random_cv"]["overall"]["r2_log"]}])
+            {"model": "CNN res-8 (rastgele CV, sızıntılı)", "r2_log": c["random_cv"]["overall"]["r2_log"]}])
         bp.cv_comparison_chart(rows, F / "11_model_dogrulama", "Model başarımı: uzamsal blok CV ve rastgele CV")
     # Türkiye
     if "tr_gdf" in ctx.store:
         g = ctx.store["tr_gdf"]
         td.ddi_choropleth(g, F / "12_tr_ddi_haritasi")
         moran = ctx.metrics["turkey"]["moran_tr_ddi"]
-        td.lisa_map(g, F / "13_tr_ddi_lisa", f"TR-DDI yerel Moran kümeleri (Global I = {moran['I']:.2f}, p = {moran['p_sim']:.4f})")
+        td.lisa_map(g, F / "13_tr_ddi_lisa", f"TR-DDI yerel Moran kümeleri (Global I = {moran['I']:.2f}; p = {moran['p_sim']:.4f})")
         corr = ctx.store["tr_corr"]
         cr = corr[corr["btk_gosterge"] == "sabit_genisbant_100"].iloc[0]
         lm = g.drop(columns="geometry")

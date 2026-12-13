@@ -7,8 +7,7 @@ import numpy as np
 import pandas as pd
 
 from src.etl.mlab_bq_extractor import HIST_EDGES
-from src.utils.license_guard import save_figure
-from src.visualization.style import AQUA, AXIS, BLUE, INK_2, MUTED, ORANGE, plt
+from src.visualization.style import AQUA, AXIS, BLUE, INK_2, MUTED, ORANGE, plt, save_figure
 
 
 def debiasing_chart(table: pd.DataFrame, out: Path, title: str) -> list[Path]:
@@ -39,7 +38,7 @@ def propensity_chart(preds: pd.DataFrame, out: Path) -> list[Path]:
     bins = np.linspace(0, 1, 41)
     for urb, lab, col in ((0, "Kırsal", ORANGE), (1, "Kentsel", BLUE)):
         s = preds.loc[preds["urban"] == urb, "e_hat"]
-        ax.hist(s, bins=bins, color=col, alpha=0.75, label=f"{lab} (n={len(s):,})".replace(",", "."), density=True)
+        ax.hist(s, bins=bins, color=col, alpha=0.75, label=f"{lab} (n={len(s):,})", density=True)
     ax.set_xlabel("ê(X) = P(hücrede en az bir Ookla testi var | X)")
     ax.set_ylabel("Yoğunluk")
     ax.legend()
@@ -77,9 +76,17 @@ def bland_altman_chart(joined: pd.DataFrame, ba: dict, out: Path, title: str) ->
     return paths
 
 
+def _sig3(v: float) -> str:
+    """Three significant digits without an exponent: 1778.3 -> '1,780', 17.78 -> '17.8' (made Turkish at save)."""
+    if v == 0:
+        return "0"
+    nd = 2 - int(np.floor(np.log10(abs(v))))
+    return f"{round(v, nd):,.{max(nd, 0)}f}"
+
+
 def distribution_chart(hist_ookla: np.ndarray, hist_ndt: np.ndarray, out: Path, title: str, ks: dict, w1: float) -> list[Path]:
     """Share of tests per M-Lab half-decade bin + CDFs, Ookla vs NDT."""
-    labels = [f"{HIST_EDGES[i]:.3g}–{HIST_EDGES[i + 1]:.3g}" for i in range(len(HIST_EDGES) - 1)]
+    labels = [f"{_sig3(HIST_EDGES[i])}–{_sig3(HIST_EDGES[i + 1])}" for i in range(len(HIST_EDGES) - 1)]
     po, pn = hist_ookla / hist_ookla.sum(), hist_ndt / hist_ndt.sum()
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.6))
     x = np.arange(len(labels))
@@ -88,15 +95,17 @@ def distribution_chart(hist_ookla: np.ndarray, hist_ndt: np.ndarray, out: Path, 
     axes[0].set_xticks(x, labels, rotation=35, ha="right")
     axes[0].set_xlabel("İndirme hızı aralığı (Mbps)")
     axes[0].set_ylabel("Test payı (%)")
-    axes[0].legend()
+    axes[0].set_ylim(0, max(po.max(), pn.max()) * 100 * 1.3)   # headroom: the legend sits above the tallest bar
+    axes[0].legend(loc="upper right")
     axes[0].grid(axis="x", visible=False)
     axes[1].step(np.r_[0, x + 1], np.r_[0, np.cumsum(po)], where="post", color=BLUE, label="Ookla")
     axes[1].step(np.r_[0, x + 1], np.r_[0, np.cumsum(pn)], where="post", color=AQUA, label="M-Lab NDT")
-    axes[1].set_xticks(x + 1, [f"{HIST_EDGES[i + 1]:.3g}" for i in range(len(labels))])
+    axes[1].set_xticks(x + 1, [_sig3(HIST_EDGES[i + 1]) for i in range(len(labels))])
     axes[1].set_xlabel("Üst sınır (Mbps)")
     axes[1].set_ylabel("Kümülatif pay")
     axes[1].legend(loc="lower right")
-    axes[1].set_title(f"KS D = {ks['ks_d']:.2f} (p={ks['ks_p']:.1e}),  W₁ = {w1:.2f} on yıl", fontsize=9,
+    p_txt = "p < 0.001" if ks["ks_p"] < 0.001 else f"p = {ks['ks_p']:.3f}"   # an underflowed p is not "p = 0"
+    axes[1].set_title(f"KS D = {ks['ks_d']:.2f} ({p_txt}); W₁ = {w1:.2f} onluk (log10 Mbps)", fontsize=9,
                       fontweight="normal", color=INK_2)
     fig.suptitle(title, x=0.01, ha="left", fontsize=11, fontweight="bold")
     paths = save_figure(fig, out)
@@ -127,8 +136,8 @@ def cv_comparison_chart(rows: pd.DataFrame, out: Path, title: str) -> list[Path]
     ax.barh(y, rows["r2_log"], color=cols, height=0.6)
     ax.set_yticks(y, rows["model"])
     for yi, v in zip(y, rows["r2_log"]):
-        ax.text(v, yi, f" {v:.2f}", va="center", fontsize=8, color=INK_2)
-    ax.set_xlabel("R² (log hız, uzamsal ayrık test)")
+        ax.text(max(v, 0), yi, f" {v:.2f}", va="center", fontsize=8, color=INK_2)   # right of 0 for negative R²
+    ax.set_xlabel("R² (log hız; doğrulama türü çubuk adında)")   # bars mix spatial tests and the leaky random CV
     ax.grid(axis="y", visible=False)
     ax.set_title(title)
     paths = save_figure(fig, out)

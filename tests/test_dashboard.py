@@ -29,7 +29,10 @@ def test_sensitivity_slider_recomputes_ratio():
     before = next(m.value for m in at.metric if m.label.startswith("Kırsal / kentsel oran (tüm"))
     at.slider[0].set_value(2.0).run()
     after = next(m.value for m in at.metric if m.label.startswith("Kırsal / kentsel oran (tüm"))
-    assert float(after) > float(before)
+    def num(s):   # the panel prints Turkish numbers (0,250; −0,1)
+        return float(s.replace(".", "").replace(",", ".").replace("\u2212", "-"))
+
+    assert num(after) > num(before)
     assert not at.exception
 
 

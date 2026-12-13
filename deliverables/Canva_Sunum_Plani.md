@@ -108,7 +108,7 @@ Beş parçalı ana fikir ilk 30 saniyede, bu sırayla söylenir. Bulgular veride
 | CC BY-NC-SA 4.0 neyi gerektiriyor? | Atıf (Ookla'nın önerdiği cümle), ticari olmayan kullanım ve türetilmiş ürünlerin aynı lisansla paylaşımı. `license_guard` son denetimde 107 dosyada 0 damgasız dosya buldu. |
 
 ### E3 · Veri, sunum anında kovadan doğrulanabilir (eski S4)
-- `s3://ookla-open-data` anonim · 78 veri seti, 36 canlı çekim · ETag/SHA-256 ile `data_manifest.json` · Streamlit → *Canlı S3 & Soyağacı*
+- `s3://ookla-open-data` anonim · 78 veri seti, 36 canlı çekim · ETag/SHA-256 ile `data_manifest.json` · Streamlit → *Canlı S3 ve Soyağacı*
 
 ### E4 · Nüfus ağırlığı karoları karşılaştırılabilir kır-kent ölçülerine dönüştürüyor (eski S5)
 - Ookla quadkey → H3 r7/r8 → WorldPop nüfus ağırlığı → DEGURBA kır/kent → Empirical Bayes büzülmesi · V̄ = Σ Pᵢ·ṽᵢ / Σ Pᵢ

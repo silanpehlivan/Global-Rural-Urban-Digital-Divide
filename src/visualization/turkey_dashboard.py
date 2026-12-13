@@ -9,10 +9,10 @@ import pandas as pd
 from matplotlib.colors import LogNorm, Normalize
 from matplotlib.patches import Patch
 
-from src.utils.license_guard import FOOTER_SHORT, save_figure, stamp_file
+from src.utils.license_guard import FOOTER_SHORT, stamp_file
 from src.visualization.global_maps import _hex_collection
 from src.visualization.style import (AXIS, BLUE, INK, INK_2, LISA_COLORS, MUTED, ORANGE, SEQ_BLUE, SEQ_ORANGE, map_axes,
-                                     plt)
+                                     plt, save_figure)
 
 
 def ddi_choropleth(gdf, out: Path, col: str = "tr_ddi", title: str = "İl bazında Dijital Uçurum Endeksi (TR-DDI, 0–100)",
@@ -55,7 +55,7 @@ def ddi_vs_btk_scatter(df: pd.DataFrame, out: Path, rho: float, p: float) -> lis
     ax.scatter(df.loc[~flag, "btk_altyapi_endeksi"], df.loc[~flag, "tr_ddi"], s=36, color=BLUE, edgecolors="white",
                linewidths=1, label="İl", zorder=3)
     ax.scatter(df.loc[flag, "btk_altyapi_endeksi"], df.loc[flag, "tr_ddi"], s=60, color=ORANGE, edgecolors="white",
-               linewidths=1.5, label="Son-km darboğazı adayı", zorder=4)
+               linewidths=1.5, label="Son km darboğazı adayı", zorder=4)
     for _, r in df[flag | (df["tr_ddi"] >= df["tr_ddi"].quantile(0.95)) | (df["btk_altyapi_endeksi"] >= df["btk_altyapi_endeksi"].quantile(0.97))].iterrows():
         ax.annotate(r["il_adi"], (r["btk_altyapi_endeksi"], r["tr_ddi"]), xytext=(4, 3), textcoords="offset points",
                     fontsize=7, color=INK_2)
@@ -116,22 +116,27 @@ def plotly_dashboard(gdf, df: pd.DataFrame, out: Path) -> Path:
     geo = json.loads(gdf[["il_kodu", "geometry"]].to_json())
     for f in geo["features"]:
         f["id"] = int(f["properties"]["il_kodu"])
+    # numbers print the Turkish way through layout.separators (0,5 · 1.000); the % sign goes before the number
     hover = ("<b>%{customdata[0]}</b><br>TR-DDI: %{customdata[1]:.1f}<br>Sabit hız: %{customdata[2]:.1f} Mbps"
              "<br>Kır/kent oranı: %{customdata[3]:.2f}<br>Sabit GB/100 kişi: %{customdata[4]:.1f}"
-             "<br>Fiber payı: %{customdata[5]:.0%}<extra></extra>")
-    cd = df[["il_adi", "tr_ddi", "fixed_pop_w_mbps", "fixed_kir_kent_orani", "sabit_genisbant_100", "fiber_payi"]].to_numpy()
+             "<br>Fiber payı: %%{customdata[5]:.0f}<extra></extra>")
+    cd = df[["il_adi", "tr_ddi", "fixed_pop_w_mbps", "fixed_kir_kent_orani", "sabit_genisbant_100"]].assign(
+        fiber_yuzde=df["fiber_payi"] * 100).to_numpy()
     fig = make_subplots(rows=1, cols=2, column_widths=[0.62, 0.38], specs=[[{"type": "choropleth"}, {"type": "xy"}]],
                         subplot_titles=("TR-DDI (0–100)", "TR-DDI ve BTK altyapı endeksi"))
     fig.add_trace(go.Choropleth(geojson=geo, locations=df["il_kodu"], z=df["tr_ddi"], customdata=cd, hovertemplate=hover,
                                 colorscale=[[0, "#fde7dc"], [0.5, "#eb6834"], [1, "#7a2c0e"]], marker_line_color="white",
-                                colorbar=dict(title="TR-DDI", x=0.6)), row=1, col=1)
+                                colorbar=dict(title=dict(text="TR-DDI", side="top"), orientation="h", x=0.29,
+                                              xanchor="center", y=-0.02, yanchor="top", len=0.45, thickness=12)),
+                  row=1, col=1)
     fig.add_trace(go.Scatter(x=df["btk_altyapi_endeksi"], y=df["tr_ddi"], mode="markers", customdata=cd, hovertemplate=hover,
                              marker=dict(size=9, color=np.where(df["son_km_darbogazi"], "#eb6834", "#2a78d6"),
                                          line=dict(color="white", width=1))), row=1, col=2)
     fig.update_geos(fitbounds="locations", visible=False)
-    fig.update_layout(template="plotly_white", height=520, showlegend=False, paper_bgcolor="#fcfcfb",
-                      title=dict(text="Türkiye dijital uçurum panosu — Ookla × BTK × WorldPop", x=0.01),
-                      annotations=list(fig.layout.annotations) + [dict(text=FOOTER_SHORT, x=1, y=-0.08, xref="paper",
+    fig.update_layout(template="plotly_white", height=580, showlegend=False, paper_bgcolor="#fcfcfb", separators=",.",
+                      margin=dict(l=30, r=30, t=80, b=120),
+                      title=dict(text="Türkiye dijital uçurum panosu: Ookla × BTK × WorldPop", x=0.01),
+                      annotations=list(fig.layout.annotations) + [dict(text=FOOTER_SHORT, x=1, y=-0.3, xref="paper",
                                                                         yref="paper", showarrow=False, font=dict(size=9, color="#52514e"),
                                                                         xanchor="right")])
     fig.update_xaxes(title_text="BTK altyapı endeksi (z)", row=1, col=2)

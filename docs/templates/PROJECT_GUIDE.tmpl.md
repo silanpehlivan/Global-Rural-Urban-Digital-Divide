@@ -53,11 +53,11 @@ Türkiye'de sabit genişbantta nüfus ağırlıklı kırsal/kentsel hız oranı 
 
 | Sekme | Ne gösterir |
 |---|---|
-| 🛰️ **Canlı S3 & Soyağacı** | Kovadaki en güncel çeyreği anlık sorgular, Türkiye kutusunu tek tıkla canlı çeker ve `data_manifest.json`'ı (URI, UTC zaman, ETag, satır, temizlenen pay, lisans) tablo olarak gösterir |
-| 🌍 **Küresel & Yöntem Farkı** | Ülke/çeyrek filtreli nüfus ağırlıklı uçurum, 2019–bugün panel, Ookla ile M-Lab Bland-Altman ve dağılım karşılaştırması |
+| 🛰️ **Canlı S3 ve Soyağacı** | Kovadaki en güncel çeyreği anlık sorgular, Türkiye kutusunu tek tıkla canlı çeker ve `data_manifest.json`'ı (URI, UTC zaman, ETag, satır, temizlenen pay, lisans) tablo olarak gösterir |
+| 🌍 **Küresel ve Yöntem Farkı** | Ülke/çeyrek filtreli nüfus ağırlıklı uçurum, 2019–bugün panel, Ookla ile M-Lab Bland-Altman ve dağılım karşılaştırması |
 | ⚖️ **Seçim Yanlılığı Laboratuvarı** | Naif / nüfus / IPW / AIPW / Heckman oranları ve güven aralıkları; δ kaydırıcısıyla gözlenmeyen karıştırıcı senaryosunda oranın canlı yeniden hesabı |
-| 🇹🇷 **Türkiye Köprüsü** | 81 il interaktif harita (TR-DDI, hız, kır/kent oranı, BTK, LISA), BTK tutarlılık grafiği, son-km darboğazları |
-| 🧠 **Modeller & XAI** | Uzamsal doğrulama, SHAP, CNN Saliency/Grad-CAM, model kartı hata dilimleri |
+| 🗺️ **Türkiye Köprüsü (81 il)** | 81 il interaktif harita (TR-DDI, hız, kır/kent oranı, BTK, LISA), BTK tutarlılık grafiği, son km darboğazları |
+| 🧠 **Modeller ve XAI** | Uzamsal doğrulama, SHAP, CNN Saliency/Grad-CAM, model kartı hata dilimleri |
 
 </details>
 
