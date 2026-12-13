@@ -7,7 +7,7 @@ else
 PY ?= .venv/bin/python
 endif
 
-.PHONY: setup test test-fast test-live quick run-sample run-full dashboard notebooks build-deliverables license-audit clean all
+.PHONY: setup test test-fast test-live quick run-sample run-full dashboard notebooks screenshots build-deliverables license-audit clean all
 
 setup:
 	python -m venv .venv
@@ -38,13 +38,16 @@ run-full:
 notebooks:
 	$(PY) scripts/build_notebooks.py --execute
 
+screenshots:
+	$(PY) scripts/capture_screenshots.py
+
 build-deliverables:
 	$(PY) scripts/build_deliverables.py
 
 license-audit:
 	$(PY) -m src.utils.license_guard --audit outputs results deliverables/canva_assets
 
-all: test run-sample notebooks build-deliverables license-audit
+all: test run-sample notebooks screenshots build-deliverables license-audit
 
 clean:
 	rm -rf data/processed outputs spark-warehouse .pytest_cache

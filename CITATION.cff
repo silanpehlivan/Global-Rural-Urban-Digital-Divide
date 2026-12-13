@@ -1,0 +1,66 @@
+cff-version: 1.2.0
+message: "Bu yazılımı ya da sonuçlarını kullanırsanız lütfen aşağıdaki künyeyle atıf yapın."
+type: software
+title: "İnternet Hızında Kırsal-Kentsel Uçurum: Dünya ve Türkiye"
+abstract: >-
+  Canlı Ookla Open Data ve M-Lab NDT ölçümlerini WorldPop nüfusu ve DEGURBA kır/kent
+  sınıfıyla H3 ızgarasında birleştirerek internet hızındaki kırsal-kentsel uçurumu
+  ölçen ve seçim yanlılığına karşı sınayan büyük veri projesi (BMU1417). Raporlanan
+  bulgular örneklem modundan (Türkiye ve sekiz komşu ülke) gelir; sayıların tek kaynağı
+  results/metrics_summary.json dosyasıdır (koşu commit'i 7c4b4df).
+authors:
+  - family-names: "Pehlivan"
+    given-names: "Şilan"
+    affiliation: "BMU1417 Büyük Veri ve Açık Veri Analitiği"
+version: "1.0.0"
+date-released: "2026-12-07"
+license: CC-BY-NC-SA-4.0
+repository-code: "https://github.com/silanpehlivan/Global-Rural-Urban-Digital-Divide"
+keywords:
+  - dijital uçurum
+  - internet hızı
+  - açık veri
+  - Ookla
+  - M-Lab
+  - H3
+  - seçim yanlılığı
+references:
+  - type: data
+    title: "Speedtest by Ookla Global Fixed and Mobile Network Performance Maps"
+    authors:
+      - name: "Ookla"
+    url: "https://github.com/teamookla/ookla-open-data"
+    license: CC-BY-NC-SA-4.0
+  - type: data
+    title: "The M-Lab NDT Data Set"
+    authors:
+      - name: "Measurement Lab"
+    url: "https://measurementlab.net/tests/ndt"
+  - type: data
+    title: "WorldPop nüfus rasterleri (2020, 1 km, UN uyarlamalı)"
+    authors:
+      - name: "WorldPop"
+    url: "https://www.worldpop.org/"
+    license: CC-BY-4.0
+  - type: data
+    title: "GHS-BUILT-S R2023A - GHS built-up surface grid, derived from Sentinel2 composite and Landsat, multitemporal (1975-2030)"
+    authors:
+      - name: "European Commission, Joint Research Centre"
+    url: "https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php"
+    license: CC-BY-4.0
+  - type: data
+    title: "GADM database of Global Administrative Areas, version 4.1"
+    authors:
+      - name: "GADM"
+    url: "https://gadm.org"
+  - type: data
+    title: "Natural Earth 1:10m Cultural Vectors: Roads"
+    authors:
+      - name: "Natural Earth"
+    url: "https://www.naturalearthdata.com/"
+  - type: software
+    title: "H3: A Hexagonal Hierarchical Geospatial Indexing System"
+    authors:
+      - name: "Uber Technologies"
+    url: "https://h3geo.org"
+    license: Apache-2.0

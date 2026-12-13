@@ -66,13 +66,15 @@ viirs:
   local_glob: data/raw/viirs/*.tif
 
 sample:
-  quarters: ["2024Q1", "latest"]  # "latest" = newest quarter discovered live in s3://ookla-open-data
+  # Pinned for the submitted version (run 7c4b4df resolved "latest" -> 2026Q3), so the same command
+  # reproduces the same numbers after Ookla publishes a newer quarter. Use "latest" to follow the bucket.
+  quarters: ["2024Q1", "2026Q3"]
   join_quarter: "2024Q1"          # last quarter with public M-Lab statistics coverage
   bbox: [25.5, 35.7, 45.0, 42.3]  # lon_min, lat_min, lon_max, lat_max
   countries: [TR, GR, BG, GE, AM, AZ, SY, IQ, IR]   # Cyprus lies south of the bbox
 
 panel:                            # longitudinal layer (live, bbox push-down for every quarter)
-  quarters: "2019Q1..latest"
+  quarters: "2019Q1..2026Q3"      # pinned (was "2019Q1..latest"); see sample.quarters
   net_types: [fixed, mobile]
   countries: [TR, GR, GE, AM, IQ]   # comparison countries with enough rural & urban tiles every quarter
 

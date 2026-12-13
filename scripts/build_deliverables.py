@@ -1,5 +1,5 @@
 """Build final deliverables: Markdown report -> Word (.docx) with figures, tables and rendered equations;
-copy 300-DPI figures to ``deliverables/canva_assets``; stamp CC BY-NC-SA 4.0 on everything.
+copy 300-DPI figures and screenshots of the interactive outputs to ``deliverables/canva_assets``; stamp CC BY-NC-SA 4.0 on everything.
 
     python scripts/build_deliverables.py
 """
@@ -20,6 +20,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from docx import Document  # noqa: E402
 from docx.enum.table import WD_TABLE_ALIGNMENT  # noqa: E402
 from docx.enum.text import WD_ALIGN_PARAGRAPH  # noqa: E402
+from docx.oxml import OxmlElement  # noqa: E402
 from docx.oxml.ns import qn  # noqa: E402
 from docx.shared import Cm, Pt, RGBColor  # noqa: E402
 
@@ -50,12 +51,17 @@ def tex_to_mathtext(tex: str) -> str:
     return t.strip()
 
 
+ESC_STAR = "\x00"   # placeholder for a Markdown-escaped asterisk ("FAT\\* '19") so it is not read as italics
+
+
 def add_inline(par, text: str) -> None:
+    text = text.replace("\\*", ESC_STAR)
     for part in INLINE.split(text):
         if not part:
             continue
+        part = part.replace(ESC_STAR, "\\*")
         if part.startswith("**") and part.endswith("**"):
-            run = par.add_run(part[2:-2])
+            run = par.add_run(part[2:-2].replace("\\*", "*"))
             run.bold = True
         elif part.startswith("`") and part.endswith("`"):
             run = par.add_run(part[1:-1])
@@ -65,10 +71,10 @@ def add_inline(par, text: str) -> None:
             run = par.add_run(part[1:-1].replace("\\", ""))
             run.italic = True
         elif part.startswith("*") and part.endswith("*") and len(part) > 2:
-            run = par.add_run(part[1:-1])
+            run = par.add_run(part[1:-1].replace("\\*", "*"))
             run.italic = True
         else:
-            par.add_run(re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", part))
+            par.add_run(re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", part).replace("\\*", "*"))
 
 
 def add_table(doc: Document, rows: list[list[str]]) -> None:
@@ -91,6 +97,27 @@ def add_table(doc: Document, rows: list[list[str]]) -> None:
             for r in cell.paragraphs[0].runs:
                 r.font.size = Pt(9)
     doc.add_paragraph()
+
+
+def add_toc(doc: Document) -> None:
+    """Word table of contents field (headings 1-3); Word fills it on open / before PDF export."""
+    doc.add_heading("İçindekiler", level=1)
+    p = doc.add_paragraph()
+    for kind, text in (("begin", None), (None, 'TOC \\o "1-3" \\h \\z \\u'), ("separate", None),
+                       (None, None), ("end", None)):
+        run = p.add_run()
+        if kind:
+            el = OxmlElement("w:fldChar")
+            el.set(qn("w:fldCharType"), kind)
+            run._r.append(el)
+        elif text:
+            el = OxmlElement("w:instrText")
+            el.set(qn("xml:space"), "preserve")
+            el.text = text
+            run._r.append(el)
+        else:
+            run.text = "İçindekiler tablosu Word'de alan güncellenince (F9) dolar."
+    doc.add_page_break()
 
 
 def build_docx(md_path: Path, out: Path) -> Path:
@@ -174,7 +201,12 @@ def build_docx(md_path: Path, out: Path) -> Path:
             p = doc.add_paragraph(style="List Bullet")
             add_inline(p, re.sub(r"^\s*[-*]\s+", "", line))
         elif re.match(r"^\s*\d+\.\s+", line):
-            p = doc.add_paragraph(style="List Number")
+            # keep the Markdown number: Word's "List Number" style would continue numbering across separate lists
+            num = re.match(r"^\s*(\d+)\.\s+", line).group(1)
+            p = doc.add_paragraph()
+            p.paragraph_format.left_indent = Cm(0.75)
+            p.paragraph_format.first_line_indent = Cm(-0.75)
+            p.add_run(f"{num}.\t")
             add_inline(p, re.sub(r"^\s*\d+\.\s+", "", line))
         elif line.startswith(">"):
             p = doc.add_paragraph()
@@ -182,6 +214,10 @@ def build_docx(md_path: Path, out: Path) -> Path:
             add_inline(p, line.lstrip("> "))
             for r in p.runs:
                 r.italic = True
+        elif line.strip() == "<!-- TOC -->":
+            add_toc(doc)
+        elif line.strip() == "<!-- PAGEBREAK -->":
+            doc.add_page_break()
         elif line.strip() in ("---", "***") or line.strip().startswith("<!--"):
             pass
         elif line.strip():
@@ -201,6 +237,8 @@ def build_docx(md_path: Path, out: Path) -> Path:
     return out
 
 
+TDK_OUTPUTS = {REPORT_MD, DELIV / "Canva_Sunum_Plani.md"}   # deliverables rendered with TDK number typography
+
 TEMPLATES = [  # (template, rendered output) - every number comes from results/metrics_summary.json
     (ROOT / "docs" / "templates" / "README.tmpl.md", ROOT / "README.md"),
     (ROOT / "docs" / "templates" / "PROJECT_GUIDE.tmpl.md", ROOT / "PROJECT_GUIDE.md"),
@@ -217,7 +255,7 @@ def render_templates() -> dict[str, int]:
     used: dict[str, int] = {}
     for tmpl, out in TEMPLATES:
         if tmpl.exists():
-            n = render_document(tmpl, out)
+            n = render_document(tmpl, out, tdk=out in TDK_OUTPUTS, captions=out == REPORT_MD)
             used[str(out.relative_to(ROOT))] = len(n)
             print(f"rendered {out.relative_to(ROOT)} ({len(n)} values from results/metrics_summary.json)")
     return used
@@ -226,7 +264,8 @@ def render_templates() -> dict[str, int]:
 def main() -> int:
     canva = DELIV / "canva_assets"
     canva.mkdir(parents=True, exist_ok=True)
-    for p in sorted((ROOT / "outputs" / "figures").glob("*.png")):
+    # pipeline figures + screenshots of the interactive outputs (scripts/capture_screenshots.py)
+    for p in sorted((ROOT / "outputs" / "figures").glob("*.png")) + sorted((ROOT / "outputs" / "screenshots").glob("*.png")):
         shutil.copy2(p, canva / p.name)
     render_templates()
     if REPORT_MD.exists():
