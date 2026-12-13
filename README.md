@@ -39,6 +39,12 @@ Ookla karoları kimlik bilgisi olmadan doğrudan `s3://ookla-open-data` kovasın
 
 </div>
 
+## YZ Kullanım Beyanı
+
+Kod yazımı, hata ayıklama ve rapor düzenleme süreçlerinde Claude Code ve ChatGPT'den yararlandım. Sonuçları kodları çalıştırarak ve analiz çıktılarıyla karşılaştırarak kontrol ettim. Çalışmanın akademik sorumluluğu tarafıma aittir.
+
+Depoda `.claude/` yapılandırması bulunur; sayılar elle yazılmaz, `results/metrics_summary.json` dosyasından şablonla doldurulur ve Spark toplamları pandas ile çapraz doğrulanmıştır.
+
 ---
 
 <div align="center">
