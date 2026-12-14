@@ -277,7 +277,7 @@ python -m venv .venv
 | Yol | İçerik |
 |---|---|
 | [`deliverables/Akademik_Proje_Raporu.md`](deliverables/Akademik_Proje_Raporu.md) · `.docx` | Akademik proje raporu |
-| [`deliverables/Canva_Sunum_Plani.md`](deliverables/Canva_Sunum_Plani.md) · `canva_assets/` | 16 slaytlık sunum planı ve 300 DPI görseller |
+| [`deliverables/Canva_Sunum_Plani.md`](deliverables/Canva_Sunum_Plani.md) · `canva_assets/` | Sunum planı (8 ana slayt, kapanış sayfası ve ek slaytlar) ve 300 DPI görseller |
 | [`docs/DATASHEET.md`](docs/DATASHEET.md) · [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) | Veri seti datasheet'i ve model kartı |
 | [`results/metrics_summary.json`](results/metrics_summary.json) | Tüm sayıların tek doğruluk kaynağı |
 | [`results/data_manifest.json`](results/data_manifest.json) | Canlı veri soyağacı |
