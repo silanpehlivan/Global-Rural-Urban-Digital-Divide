@@ -16,7 +16,7 @@ Türkiye sabit genişbantta kırsal/kentsel hız oranı **0,31** olarak ölçül
 
 ## Abstract
 
-Claims that rural internet is “slow” usually rest on user-initiated speed tests, and who runs a test is not random. This project joins Ookla Open Data tiles, read live and without credentials from the public `s3://ookla-open-data` bucket (2024Q1, 2026Q3 cross-sections and a 31-quarter panel from 2019Q1 to 2026Q3), with M-Lab NDT statistics, WorldPop population and the DEGURBA rural-urban classification on the Uber H3 grid. All results come from the sample mode, which covers Türkiye and the parts of its eight neighbours inside a bounding box. In Türkiye's fixed broadband the population-weighted, Empirical-Bayes-shrunk rural/urban speed ratio is **0.31** (95% spatial block bootstrap CI [0.28, 0.36], 2026Q3), and it has changed by -8.2% per year since 2019. Only 9.7% of populated rural cells contain any test. Naive (0.25), IPW (0.22), doubly robust AIPW (0.20) and Heckman (0.25) estimates all keep the gap open; untested rural cells would have to be ×11.1 faster than comparable tested cells to close it. The size of the gap depends on the measurement method: at province level the ecological ratio is 0.36 with Ookla and 0.79 with NDT, whose interval includes 1. 25.1 million people (30.6%) live in cells with no fixed test at all. We recommend that the unmeasured population share be monitored as an SDG 10.2 indicator and that investment shift to the last mile.
+Claims that rural internet is “slow” usually rest on user-initiated speed tests, and who runs a test is not random. This project joins Ookla Open Data tiles, read live and without credentials from the public `s3://ookla-open-data` bucket (2024Q1, 2026Q3 cross-sections and a 31-quarter panel from 2019Q1 to 2026Q3), with M-Lab NDT statistics, WorldPop population and the DEGURBA rural-urban classification on the Uber H3 grid. All results come from the sample mode, which covers Türkiye and the parts of its eight neighbours inside a bounding box. In Türkiye's fixed broadband the population-weighted, Empirical-Bayes-shrunk rural/urban speed ratio is **0.31** (95% spatial block bootstrap CI [0.28, 0.36], 2026Q3), and it has changed by −8.2% per year since 2019. Only 9.7% of populated rural cells contain any test. Naive (0.25), IPW (0.22), doubly robust AIPW (0.20) and Heckman (0.25) estimates all keep the gap open; untested rural cells would have to be 11.1 times faster than comparable tested cells to close it. The size of the gap depends on the measurement method: at province level the ecological ratio is 0.36 with Ookla and 0.79 with NDT, whose interval includes 1. 25.1 million people (30.6%) live in cells with no fixed test at all. We recommend that the unmeasured population share be monitored as an SDG 10.2 indicator and that investment shift to the last mile.
 
 **Keywords:** digital divide, broadband speed, selection bias, Heckman, AIPW, Empirical Bayes, H3, open data, SDG 9.c
 
@@ -32,9 +32,9 @@ SKA'nın resmî göstergeleri de bu boşluğu doldurmaz: 9.c.1 göstergesi mobil
 
 ### 1.2 İlgili çalışmalar
 
-**Hız ölçümü.** Bauer, Clark ve Lehr (2010) genişbant hız ölçümünün test yöntemine, sunucunun konumuna ve ev içi ağ koşullarına duyarlı olduğunu gösterir. Feamster ve Livingood (2020), erişim hızları arttıkça darboğazın erişim hattından ev içi kablosuz ağa, cihaza ve uzak sunucuya kaydığını; tek bağlantılı testlerin yüksek hızları olduğundan düşük ölçebildiğini tartışır. Bu nedenle çoklu bağlantılı Ookla ile tek bağlantılı M-Lab NDT'nin aynı düzeyi vermesi beklenmez; asıl soru, **kır/kent oranının** yönteme dayanıklı olup olmadığıdır (AS-2).
+**Hız ölçümü.** Bauer ve ark. (2010) genişbant hız ölçümünün test yöntemine, sunucunun konumuna ve ev içi ağ koşullarına duyarlı olduğunu gösterir. Feamster ve Livingood (2020), erişim hızları arttıkça darboğazın erişim hattından ev içi kablosuz ağa, cihaza ve uzak sunucuya kaydığını; tek bağlantılı testlerin yüksek hızları olduğundan düşük ölçebildiğini tartışır. Bu nedenle çoklu bağlantılı Ookla ile tek bağlantılı M-Lab NDT'nin aynı düzeyi vermesi beklenmez; asıl soru, **kır/kent oranının** yönteme dayanıklı olup olmadığıdır (AS-2).
 
-**Seçim yanlılığı ve eksik veri.** Rubin (1976) eksikliğin gözlenen değişkenlere bağlı olduğu (rastgele eksiklik, MAR) durumla bu koşulun bozulduğu durumu ayırır. Rosenbaum ve Rubin (1983) eğilim skorunu, Robins ve ark. (1994) çift sağlam (AIPW) tahmini, Chernozhukov ve ark. (2018) çapraz uydurmayı tanımlar; bu yöntemler yalnız gözlenen değişkenlere göre seçimi düzeltir. Heckman (1979) seçimin gözlenmeyen etkenlere bağlı olduğu durum için iki aşamalı modeli önerir. Little (1993) örüntü karışımı modelleri, bu raporda kullanılan δ-duyarlılık analizinin dayanağıdır: Eksik birimlerin dağılımı gözlenenlerden bir δ kadar kaydırılır ve sonucun hangi δ'da değiştiği aranır.
+**Seçim yanlılığı ve eksik veri.** Rubin (1976) eksikliğin gözlenen değişkenlere bağlı olduğu (rastgele eksiklik, MAR) durumla bu koşulun bozulduğu durumu ayırır. Rosenbaum ve Rubin (1983) eğilim skorunu, Robins ve ark. (1994) çift sağlam (AIPW) tahmini, Chernozhukov ve ark. (2018) çapraz uydurmayı tanımlar; bu yöntemler yalnız gözlenen değişkenlere göre seçimi düzeltir. Heckman (1979) seçimin gözlenmeyen etkenlere bağlı olduğu durum için iki aşamalı modeli önerir. Little'ın (1993) örüntü karışımı modelleri, bu raporda kullanılan δ-duyarlılık analizinin dayanağıdır: Eksik birimlerin dağılımı gözlenenlerden bir δ kadar kaydırılır ve sonucun hangi δ'da değiştiği aranır.
 
 **Küçük alan tahmini ve mekânsal istatistik.** Az testli karoların gürültüsü Empirical Bayes büzülmesiyle (Morris, 1983) azaltılır. Mekânsal otokorelasyon Moran (1950) ve yerel göstergeler Anselin (1995) ile ölçülür. Komşu birimler birbirine benzediği için rastgele çapraz doğrulama iyimser sonuç verir; Roberts ve ark. (2017) uzamsal blok çapraz doğrulamayı önerir. Sonucun seçilen alan birimine bağlı olması (MAUP; Openshaw, 1984) nedeniyle analiz iki H3 çözünürlüğünde yapılır.
 
@@ -81,7 +81,7 @@ Sorular, sonuçlar görülmeden önce yazılmış karar kurallarıyla sınanabil
 | AS-1 | H1, H2 | Nüfus ağırlıklı EB oranı, küme bootstrap, HAC eğilim, σ/β yakınsama | Ookla kesit ve panel, WorldPop, DEGURBA | 5.1, 5.2 |
 | AS-2 | H3 | Bland-Altman, KS, Wasserstein-1, Goodman ekolojik regresyonu | Ookla, M-Lab NDT (il ve ülke) | 5.3 |
 | H-çürütme | H4, H5 | IPW, AIPW, Heckman, δ ve ρ duyarlılığı, hayal kırıklığı testi | Nüfuslu H3 hücreleri ve kovaryatlar | 5.4 |
-| Kör nokta | Model ölçütü | MLlib GBT/RF, CNN, SHAP, Saliency, Grad-CAM | H3 r7/r8 kovaryatları | 5.5 |
+| Kör nokta | Model ölçütü | MLlib GBT/RF, CNN, SHAP, Saliency, Grad-CAM | H3-r7/r8 kovaryatları | 5.5 |
 | Türkiye köprüsü | H6 | TR-DDI (PCA), Spearman/Pearson, Moran's I, LISA | Ookla il katmanı, BTK bülteni, GADM | 5.6 |
 
 ## 3. Veri, canlı erişim ve soyağacı
@@ -111,6 +111,8 @@ Ookla nesneleri her çalıştırmada kovadan anonim listelenir ve 380 MB'lık do
 | BTK il bülteni | Sabit/fiber/xDSL abone, fiber km | Resmî kamu verisi |
 | GADM 4.1 | 81 il sınırı | Akademik / ticari olmayan |
 
+Bu kaynakların künyeleri Kaynakça'dadır: Ookla (2026), Measurement Lab (t.y.), Tatem (2017), European Commission, Joint Research Centre (2023), Natural Earth (t.y.), Mapzen (t.y.), Uber Technologies (t.y.), BTK (2026) ve GADM (2022).
+
 ### 3.1 Veri hacmi ve coğrafi kapsam
 
 Kesit katmanında sınır kutusu içinde **269.748** Ookla karosu ve bu karolarda **3.615.859** test bulunur. Soyağacına kayıtlı bütün veri setlerinde toplam 4.381.320 ham satır okunmuş, temizlik sonrası 4.381.320 satır kalmıştır; yani geçersiz kayıt nedeniyle satır atılmamıştır. H3 toplulaştırması bölge için 76.867 r7 hücresi, Türkiye için 123.390 r8 hücresi üretir.
@@ -133,13 +135,13 @@ Sınır kutusu Türkiye'yi tamamen, komşuları ise yalnız kısmen içerir. Aş
 
 ### 3.2 Kovaryatlar
 
-Seçim modeli, MLlib ve CNN aynı beş kanaldan beslenir. Ücretsiz hesap gerektiren katmanların yerine açık erişimli eşdeğerleri kullanılmıştır:
+Seçim modeli, MLlib ve CNN aynı beş kanaldan beslenir. Yapılaşma kanalı JRC'nin GHSL yapılaşmış alan katmanıdır (Pesaresi ve ark., 2024). Ücretsiz hesap gerektiren katmanların yerine açık erişimli eşdeğerleri kullanılmıştır:
 
 **Tablo 5.** Kovaryat kanalları ve kaynakları
 
 | Kanal | Kaynak | Not |
 |---|---|---|
-| Nüfus | WorldPop 2020, 1 km, BM düzeltmesiz | Nüfus ağırlığı ve yoğunluk |
+| Nüfus | WorldPop 2020, 1 km, BM tahminlerine uyarlanmış | Nüfus ağırlığı ve yoğunluk |
 | Yapılaşma (kodda `ntl`) | JRC GHSL 2020 yapılaşmış alan | VIIRS gece ışığının yerine |
 | Yol yoğunluğu | Natural Earth 1:10m yollar | OSM ana yol ağının yerine |
 | Yükseklik | AWS Terrain Tiles (terrarium) | Arazi zorluğu |
@@ -151,7 +153,7 @@ Ookla karolarının %75,1 kadarında, kırsal karoların ise %89,3 kadarında 10
 
 ### 3.4 Lisans ve açık veri durumu
 
-Ookla verisi “Open Data” adını taşısa da CC BY-NC-SA 4.0 lisanslıdır. Ticari kullanımı yasaklayan NC koşulu nedeniyle Açık Tanım'a (Open Knowledge Foundation, Open Definition 2.1) göre tam anlamıyla açık veri değil, *ticari olmayan açık erişimli* veridir. GADM'nin ticari olmayan koşulu bu kısıtla çatışmaz; WorldPop ve GHSL (CC BY 4.0) ile Natural Earth (kamu malı) uyumludur. Bu nedenle projenin bütün türetilmiş ürünleri (haritalar, tablolar, tahminler) CC BY-NC-SA 4.0 ile yayımlanır ve `license_guard` her dosyaya lisans damgası basar (son koşuda 107 dosyada 0 damgasız dosya).
+Ookla verisi “Open Data” adını taşısa da CC BY-NC-SA 4.0 lisanslıdır. Ticari kullanımı yasaklayan NC koşulu nedeniyle Açık Tanım'a (Open Definition 2.1; Open Knowledge Foundation, t.y.) göre tam anlamıyla açık veri değil, *ticari olmayan açık erişimli* veridir. GADM'nin ticari olmayan koşulu bu kısıtla çatışmaz; WorldPop ve GHSL (CC BY 4.0) ile Natural Earth (kamu malı) uyumludur. Bu nedenle projenin bütün türetilmiş ürünleri (haritalar, tablolar, tahminler) CC BY-NC-SA 4.0 ile yayımlanır ve `license_guard` her dosyaya lisans damgası basar (son koşuda 107 dosyada 0 damgasız dosya).
 
 ## 4. Yöntem
 
@@ -166,7 +168,7 @@ Veri, bronz/gümüş/altın katmanlarıyla düzenlenir; her katmanın bir kalite
 | Katman | İçerik | Kalite ölçütü ve değeri |
 |---|---|---|
 | Bronz | S3'teki değiştirilmemiş Ookla Parquet dosyaları, M-Lab API yanıtları, BTK bülteni | URI ve ETag/SHA-256 soyağacında; 4.381.320 ham satır |
-| Gümüş | Quadkey → karo merkezi → H3 r7/r8; Hive bölümlü zstd Parquet | 4.381.320 temiz satır; karoların %75,1 kadarında 10'dan az test → EB büzülmesi |
+| Gümüş | Quadkey → karo merkezi → H3-r7/r8; Hive bölümlü zstd Parquet | 4.381.320 temiz satır; karoların %75,1 kadarında 10'dan az test → EB büzülmesi |
 | Altın | Nüfus ağırlıklı oranlar, TR-DDI, `metrics_summary.json` | 76.867 r7 ve 123.390 Türkiye r8 hücresi; Spark–pandas farkı 2,8 × 10⁻¹⁵ |
 
 ### 4.2 Nüfus ağırlıklandırma ve kır/kent sınıfı
@@ -175,7 +177,7 @@ Her karoya WorldPop yoğunluğu × karo alanı olarak $P_i$ atanır; bölgesel h
 
 $$\bar{V}^{pop}_{r,t} = \frac{\sum_{i \in r} P_i \, \tilde{v}_{i,t}}{\sum_{i \in r} P_i}$$
 
-$\tilde{v}_{i,t}$ Empirical Bayes ile stabilize edilmiş karo hızıdır. Kır/kent sınıfı Eurostat DEGURBA birinci aşamasıdır (kent merkezi ≥1.500 kişi/km² ve ≥50.000 nüfus; kentsel küme ≥300 kişi/km² ve ≥5.000 nüfus; diğerleri kırsal). Kır/kent oranı kırsal ve kentsel nüfus ağırlıklı hızların oranıdır; 1 eşitliği, 1'in altındaki değerler kırsalın geride kaldığını gösterir. Ookla'nın yayımladığı özetler test ağırlıklıdır; test kentte yoğunlaştığı için test ağırlıklı oran ayrıca “naif oran” olarak raporlanır.
+$\tilde{v}_{i,t}$ Empirical Bayes ile stabilize edilmiş karo hızıdır. Kır/kent sınıfı DEGURBA yönteminin birinci aşamasıdır (Eurostat, 2021): kent merkezi ≥1.500 kişi/km² ve ≥50.000 nüfus, kentsel küme ≥300 kişi/km² ve ≥5.000 nüfus ister; kalan hücreler kırsaldır. Kır/kent oranı kırsal ve kentsel nüfus ağırlıklı hızların oranıdır; 1 eşitliği, 1'in altındaki değerler kırsalın geride kaldığını gösterir. Ookla'nın yayımladığı özetler test ağırlıklıdır; test kentte yoğunlaştığı için test ağırlıklı oran ayrıca “naif oran” olarak raporlanır.
 
 ### 4.3 Az testli karolarda belirsizlik
 
@@ -183,25 +185,25 @@ Karoların %75,1 kadarında (kırsalda %89,3) 10'dan az test vardır. Log hız i
 
 $$B_i = \frac{\sigma^2 / n_i}{\sigma^2 / n_i + \tau^2}, \qquad \hat{\theta}_i = (1-B_i)\, y_i + B_i \, \mu_s$$
 
-Bölgesel oranların güven aralıkları H3-res4 blokları üzerinde uzamsal küme bootstrap'iyle hesaplanır. Bağımsız birim karo değil bloktur; komşu karolar birbirine benzediği için karo düzeyinde yeniden örnekleme güven aralığını yapay olarak daraltırdı.
+Bölgesel oranların güven aralıkları H3-r4 blokları üzerinde uzamsal küme bootstrap'iyle hesaplanır. Bağımsız birim karo değil bloktur; komşu karolar birbirine benzediği için karo düzeyinde yeniden örnekleme güven aralığını yapay olarak daraltırdı.
 
 ### 4.4 Yöntem farkı (AS-2)
 
-Ookla çoklu TCP bağlantısıyla yakındaki sunucuyu, NDT tek bağlantıyla çoğunlukla transit yol üzerindeki M-Lab sunucusunu ölçer. Kaynaklar `(il, çeyrek)` ve `(ülke, çeyrek)` anahtarlarıyla birleştirilir (BigQuery yolunda `(h3, çeyrek)`). Log ölçekte Bland-Altman, M-Lab'ın sekiz yarım onluk dilimi üzerinde KS, log10 Mbps üzerinde Wasserstein-1 ve her yöntem için kır/kent oranı (Goodman ekolojik regresyonu) hesaplanır. Bland-Altman farkı ve uyum sınırları log ölçekte tanımlanır, sonra çarpan olarak geri çevrilir:
+Ookla çoklu TCP bağlantısıyla yakındaki sunucuyu, NDT tek bağlantıyla çoğunlukla transit yol üzerindeki M-Lab sunucusunu ölçer. Kaynaklar `(il, çeyrek)` ve `(ülke, çeyrek)` anahtarlarıyla birleştirilir (BigQuery yolunda `(h3, çeyrek)`). Log ölçekte Bland-Altman (Bland ve Altman, 1986), M-Lab'ın sekiz yarım onluk dilimi üzerinde KS, log10 Mbps üzerinde Wasserstein-1 ve her yöntem için kır/kent oranı (Goodman ekolojik regresyonu) hesaplanır. Bland-Altman farkı ve uyum sınırları log ölçekte tanımlanır, sonra çarpan olarak geri çevrilir:
 
 $$d_j = \log v^{O}_j - \log v^{N}_j, \qquad \mathrm{oran} = e^{\bar{d}}, \qquad \mathrm{uyum} = e^{\bar{d} \pm 1{,}96\, s_d}$$
 
 Ekolojik regresyonda il $j$'nin log medyan hızı ilin kentsel nüfus payı $u_j$ üzerine regrese edilir; $u_j$ 0'dan 1'e çıkarken beklenen log hız farkı eğimdir ve kır/kent oranı bu eğimden elde edilir:
 
-$$\log \bar{v}_j = a + b\, u_j + \varepsilon_j, \qquad \mathrm{oran}_{kir/kent} = e^{-b}$$
+$$\log \bar{v}_j = a + b\, u_j + \varepsilon_j, \qquad \mathrm{oran}_{\text{kır/kent}} = e^{-b}$$
 
 ### 4.5 Seçim yanlılığı: çürütme motoru
 
-Birim her nüfuslu H3 hücresidir; hücrede test varsa $S_i = 1$ ve hız yalnızca o zaman gözlenir. Beş tahmin karşılaştırılır: (1) naif test ağırlıklı, (2) nüfus ağırlıklı, (3) **IPW** ($w_i = P_i / \hat{e}(X_i)$), (4) çift sağlam ve uzamsal çapraz uydurmalı **AIPW**:
+Birim her nüfuslu H3-r7 hücresidir; hücrede test varsa $S_i = 1$ ve hız yalnızca o zaman gözlenir. Beş tahmin karşılaştırılır: (1) naif test ağırlıklı, (2) nüfus ağırlıklı, (3) **IPW** ($w_i = P_i / \hat{e}(X_i)$), (4) çift sağlam ve uzamsal çapraz uydurmalı **AIPW**:
 
 $$\psi_i = \hat{m}(X_i) + \frac{S_i}{\hat{e}(X_i)} \left( y_i - \hat{m}(X_i) \right)$$
 
-(çıktı modeli ya da eğilim modelinden biri doğruysa tutarlıdır; Robins ve ark. 1994, Chernozhukov ve ark. 2018) ve (5) **Heckman** iki aşamalı model:
+(çıktı modeli ya da eğilim modelinden biri doğruysa tutarlıdır; Robins ve ark., 1994; Chernozhukov ve ark., 2018) ve (5) **Heckman** iki aşamalı model:
 
 $$\lambda_i = \frac{\phi(Z_i \gamma)}{\Phi(Z_i \gamma)}, \qquad y_i = X_i \beta + \rho \sigma_\epsilon \lambda_i + u_i$$
 
@@ -215,13 +217,13 @@ $\delta^{*}$ oranın 1'e ulaştığı δ değeridir; devrilme çarpanı $c^{*}$,
 
 ### 4.6 Makine öğrenmesi, derin öğrenme ve açıklanabilirlik
 
-- **PySpark MLlib:** H3-res7 log hızı için `GBTRegressor` ve `RandomForestRegressor`; öznitelikler nüfus yoğunluğu, yapılaşma (JRC GHSL 2020 yapılaşmış alan katmanı; VIIRS gece ışığı verisinin yerine kullanıldı, kodda `ntl` adını taşır), yol yoğunluğu, kır/kent, yükseklik, eğim, SLX gecikmeleri ve **blok-tutarlı** hedef gecikmesi (yalnızca hücrenin kendi CV bloğu dışındaki eğitim komşuları; böylece eğitim ve test aynı dağılımı görür). Doğrulama %20 uzamsal blok ayrık test + blok `foldCol` CV.
-- **PyTorch CNN:** 5 kanallı 9×9 yamalar; uzamsal blok CV (GroupKFold, H3-res4) ve sızıntıyı göstermek için rastgele CV.
+- **PySpark MLlib:** H3-r7 log hızı için `GBTRegressor` ve `RandomForestRegressor`; öznitelikler nüfus yoğunluğu, yapılaşma (JRC GHSL 2020 yapılaşmış alan katmanı; VIIRS gece ışığı verisinin yerine kullanıldı, kodda `ntl` adını taşır), yol yoğunluğu, kır/kent, yükseklik, eğim, SLX gecikmeleri ve **blok-tutarlı** hedef gecikmesi (yalnızca hücrenin kendi CV bloğu dışındaki eğitim komşuları; böylece eğitim ve test aynı dağılımı görür). Doğrulama %20 uzamsal blok ayrık test + blok `foldCol` CV.
+- **PyTorch CNN:** 5 kanallı 9×9 yamalar; uzamsal blok CV (GroupKFold, H3-r4) ve sızıntıyı göstermek için rastgele CV.
 - **XAI:** MLlib modeline tam **TreeSHAP** (toplanabilirlik hatası 2,7 × 10⁻¹⁵), CNN'e **Saliency** (|gradyan × girdi|) ve **Grad-CAM**; model kartı için kır/kent ve test sayısı hata dilimleri.
 
 ### 4.7 Boylamsal katman: yakınsama
 
-Her çeyrek için nüfus ağırlıklı kır/kent oranı, Gini ve Theil hesaplanır. Log(oran), HAC (Newey-West) hatalarıyla zamana regrese edilir (pozitif eğim = uçurum daralıyor); iller arasında σ-yakınsama (81 ilde SS(log hız)) ve β-yakınsama (Barro ve Sala-i-Martin 1992: $g_i = a + b \ln v_{i,0}$, $b<0$ geride kalanlar hızlı büyüyor) test edilir. β testi il genel hızında 81 ille, kırsal hızda ise 2019Q1 ve 2026Q3 çeyreklerinin ikisinde de kırsal verisi olan 80 ille yapılır.
+Her çeyrek için nüfus ağırlıklı kır/kent oranı, Gini ve Theil hesaplanır. Log(oran), HAC (Newey-West) hatalarıyla zamana regrese edilir (pozitif eğim = uçurum daralıyor); iller arasında σ-yakınsama (81 ilde SS(log hız)) ve β-yakınsama ($g_i = a + b \ln v_{i,0}$; $b<0$ ise geride kalanlar daha hızlı büyür; Barro ve Sala-i-Martin, 1992) test edilir. β testi il genel hızında 81 ille, kırsal hızda ise 2019Q1 ve 2026Q3 çeyreklerinin ikisinde de kırsal verisi olan 80 ille yapılır.
 
 ### 4.8 Türkiye köprüsü
 
@@ -275,7 +277,7 @@ Türkiye, tabloda yer alan ülkeler arasında en düşük orana sahiptir. 2024Q1
 
 **Payda etkisi.** Ookla'nın test ağırlıklı özetiyle hesaplanan naif oran Türkiye'de 2024Q1 için 0,42, 2026Q3 için 0,41 olup nüfus ağırlıklı orandan yüksektir. Testler kentte ve kentin hızlı bölgelerinde yoğunlaştığı için test ağırlığı uçurumu küçük gösterir; soru “bir kişinin yaşadığı hız” olduğunda doğru payda nüfustur. Türkiye'de kırsal karoların %87,8 kadarında 10'dan az test bulunması, EB büzülmesinin neden gerekli olduğunu da gösterir.
 
-![Şekil 2. Bölgede H3 res-7 hücrelerinde nüfus ağırlıklı sabit indirme hızı](canva_assets/01_bolge_h3_sabit_hiz.png)
+![Şekil 2. Bölgede H3-r7 hücrelerinde nüfus ağırlıklı sabit indirme hızı](canva_assets/01_bolge_h3_sabit_hiz.png)
 
 ![Şekil 3. Az testli hücrelerde %95 güven aralığının göreli genişliği](canva_assets/02_belirsizlik_haritasi.png)
 
@@ -329,13 +331,13 @@ Lorenz eğrisinde kırsal eğri, nüfusun bütün dilimlerinde kentsel eğrinin 
 |---|---|---|---|---|---|---|---|---|
 | Ermenistan | Sabit | 0,383 | 0,407 | −3,677 | 0,003 | 30,687 | 29,631 | Iraksama (uçurum açılıyor) |
 | Ermenistan | Mobil | 0,689 | 0,428 | 1,280 | 0,617 | 8,324 | 15,431 | Anlamlı eğilim yok |
-| Gürcistan | Sabit | 0,457 | 0,723 | 2,896 | 0,000 | 20,497 | 13,336 | Yakınsama (uçurum daralıyor) |
+| Gürcistan | Sabit | 0,457 | 0,723 | 2,896 | < 0,001 | 20,497 | 13,336 | Yakınsama (uçurum daralıyor) |
 | Gürcistan | Mobil | 0,894 | 0,578 | −0,216 | 0,895 | 24,604 | 32,068 | Anlamlı eğilim yok |
-| Yunanistan | Sabit | 0,654 | 0,506 | −3,166 | 0,000 | 25,565 | 29,945 | Iraksama (uçurum açılıyor) |
+| Yunanistan | Sabit | 0,654 | 0,506 | −3,166 | < 0,001 | 25,565 | 29,945 | Iraksama (uçurum açılıyor) |
 | Yunanistan | Mobil | 1,124 | 0,898 | −3,930 | 0,057 | 17,463 | 21,030 | Anlamlı eğilim yok |
 | Irak | Sabit | 1,080 | 0,792 | −5,362 | 0,180 | 24,612 | 29,878 | Anlamlı eğilim yok |
 | Irak | Mobil | 0,937 | 1,148 | 7,449 | 0,045 | 30,755 | 27,262 | Yakınsama (uçurum daralıyor) |
-| Türkiye | Sabit | 0,519 | 0,309 | −8,170 | 0,000 | 27,883 | 37,033 | Iraksama (uçurum açılıyor) |
+| Türkiye | Sabit | 0,519 | 0,309 | −8,170 | < 0,001 | 27,883 | 37,033 | Iraksama (uçurum açılıyor) |
 | Türkiye | Mobil | 0,704 | 0,399 | −2,536 | 0,437 | 16,584 | 25,756 | Anlamlı eğilim yok |
 
 ![Şekil 9. Ülkelere göre kır/kent hız oranı, 2019Q1–2026Q3 (sabit ve mobil; Türkiye için %95 GA bandı)](canva_assets/20_panel_kir_kent_orani.png)
@@ -372,6 +374,8 @@ Türkiye'nin yıllık seyri (her yılın ilk çeyreği ve son çeyrek):
 | 2026Q1 | 46.080 | 291.725 | 61,40 | 141,36 | 0,43 | 0,38 | 0,51 | 0,29 |
 | 2026Q3 | 53.259 | 247.608 | 66,99 | 167,83 | 0,40 | 0,37 | 0,43 | 0,22 |
 
+<sub>Not: Panel güven aralıkları kesit analizinden ayrı ve daha az bootstrap tekrarıyla hesaplanır; bu yüzden son çeyreğin sınırları 5.1'deki kesit tablolarından ikinci ondalıkta ayrılabilir.</sub>
+
 ![Şekil 10. Türkiye'de kırsal ve kentsel hız, 2019–bugün (sabit ve mobil)](canva_assets/21_panel_turkiye_hiz.png)
 
 Sabit ağda düşüş 2022'den sonra başlar: Oran 2019Q1–2021Q1 arasında 0,52–0,53 aralığında kalmış, 2022Q1'de 0,50, 2024Q1'de 0,36 düzeyine inmiştir; bu dönemde kentsel hız kırsaldan belirgin biçimde hızlı büyümüştür. Son iki yılda düşüş yavaşlamıştır (2025Q1 0,34, 2026Q1 0,34). Mobil ağda ise tablo farklıdır: Oran 2024Q1'e kadar yükselmiş (0,70 → 0,92), kentsel mobil hız 2025Q1'de 51,8 Mbps iken 2026Q1'de 141,4 Mbps'e sıçramış ve oran 0,86 düzeyinden 0,43 düzeyine inmiştir. Bu kırılma nedeniyle mobil oranı tek bir doğrusal eğilimle özetlemek yanıltıcıdır; nitekim mobil eğilim testi anlamlı değildir. Kırılmanın kaynağı (yeni bir mobil teknolojinin kentlerde yaygınlaşması, test uygulamasının değişmesi ya da başka bir etken) bu veriyle belirlenemez; mobil sonuçlar bu nedenle sabit ağa göre daha temkinli okunmalıdır.
@@ -384,7 +388,7 @@ Sabit ağda düşüş 2022'den sonra başlar: Oran 2019Q1–2021Q1 arasında 0,5
 
 ### 5.3 AS-2: Ookla ve M-Lab NDT
 
-Bland-Altman ortalama oranı 73 ilde **×3,28** (%95 GA [×3,08; ×3,49]), uyum sınırları ×1,94–×5,55; orantısal yanlılık p = 0,997. Türkiye havuzunda KS D = 0,46, Wasserstein-1 = 0,59 onluk. İllerin %100 kadarında iki dağılım arasındaki fark p < 0,001 düzeyinde anlamlıdır. Ülke düzeyinde yöntem farkı:
+Bland-Altman ortalama oranı 73 ilde **×3,28** (%95 GA [×3,08; ×3,49]), uyum sınırları ×1,94–×5,55; orantısal yanlılık p = 0,997. Türkiye havuzunda KS D = 0,46, Wasserstein-1 = 0,59 onluk. İl başına yapılan KS testlerinde iki dağılım arasındaki farkın p < 0,001 düzeyinde anlamlı olduğu illerin payı %100 olarak bulunmuştur. Ülke düzeyinde yöntem farkı:
 
 **Tablo 14.** Ülke düzeyinde Ookla ve M-Lab NDT medyan hızları (2024Q1)
 
@@ -518,9 +522,9 @@ Seçim denkleminde katsayısı en büyük değişken yapılaşmadır (0,531), on
 
 ### 5.5 Kör noktalar, modeller ve açıklanabilirlik
 
-**Tablo 21.** Kör nokta modellerinin uzamsal ayrık doğrulama sonuçları
+**Tablo 21.** Kör nokta modellerinin doğrulama sonuçları (rastgele CV satırı yalnız sızıntıyı göstermek içindir)
 
-| Model (uzamsal ayrık) | R² (log) | RMSE (log) | MAE (Mbps) |
+| Model ve doğrulama düzeni | R² (log) | RMSE (log) | MAE (Mbps) |
 |---|---|---|---|
 | Ortalama (taban) | −0,010 | 1,145 | 51,9 |
 | MLlib GBT | 0,239 | 0,994 | 43,5 |
@@ -572,7 +576,7 @@ Bütün modeller ortalama taban çizgisini yener, ama açıklama gücü sınırl
 
 Kırsal dilimde R² iki modelde de kentsel dilimin çok altındadır. Tek testli hücrelerde R² negatiftir ve yanlılık çarpanı 1'in üstündedir: Bu hücrelerin “gözlenen” hızı tek bir testin gürültüsünü taşır. On ve daha çok testli hücrelerde ise çarpan 1'in altına iner; model hızlı ve çok ölçülen hücreleri biraz düşük tahmin eder. Bu dilimler model kartında da yer alır ve tahminlerin hane ya da abone düzeyinde karar için kullanılamayacağını gösterir.
 
-Türkiye'de **25,1 milyon kişi (%30,6)** hiç sabit test olmayan H3-res8 hücrelerinde yaşar (280.142 hücre); CNN bu hücrelerde medyan sabit hızı kırsalda 25,2, kentte 63,6 Mbps olarak tahmin eder. Karşılaştırma için testli hücrelerin gözlenen medyanı 45,6 Mbps'tir.
+Türkiye'de **25,1 milyon kişi (%30,6)** hiç sabit test olmayan H3-r8 hücrelerinde yaşar (280.142 hücre); CNN bu hücrelerde medyan sabit hızı kırsalda 25,2, kentte 63,6 Mbps olarak tahmin eder. Karşılaştırma için testli hücrelerin gözlenen medyanı 45,6 Mbps'tir.
 
 **SHAP (GBT).** En etkili öznitelikler ve bunların kır/kent yönü (modelin beklenen değeri 44,7 Mbps; 3.000 test hücresi açıklandı):
 
@@ -600,7 +604,7 @@ Türkiye'de **25,1 milyon kişi (%30,6)** hiç sabit test olmayan H3-res8 hücre
 
 İki ağaç modeli de aynı etkenleri öne çıkarır, ama sıralama farklıdır: GBT'de kentsel sınıf tek başına baskınken RandomForest etkiyi nüfus yoğunluğu, kentsel sınıf ve komşu kentsel pay arasında paylaştırır. Bu, ilişkili özniteliklerde tek bir “en önemli değişken” yorumunun modele bağlı olduğunu gösterir. Kırsal hücrelerde bütün yerleşim öznitelikleri tahmini aşağı çeker (işaretli SHAP negatif), kentsel hücrelerde yukarı iter.
 
-![Şekil 18. MLlib GBT öznitelik önemi (H3 res-7)](canva_assets/10_mllib_oznitelik_onemi.png)
+![Şekil 18. MLlib GBT öznitelik önemi (H3-r7)](canva_assets/10_mllib_oznitelik_onemi.png)
 
 **CNN Saliency** kanal payları (Grad-CAM merkez odağı kırsal %31,7, kentsel %18,5):
 
@@ -671,12 +675,12 @@ Uçurumun en yüksek olduğu on ilin dördü Doğu ve Güneydoğu Anadolu'dan (M
 
 | BTK göstergesi | Spearman ρ | p | Pearson r | p |
 |---|---|---|---|---|
-| Sabit genişbant abone / 100 kişi | −0,335 | 0,002 | −0,388 | 0,000 |
-| Fiber abone / 100 kişi | −0,448 | 0,000 | −0,577 | 0,000 |
+| Sabit genişbant abone / 100 kişi | −0,335 | 0,002 | −0,388 | < 0,001 |
+| Fiber abone / 100 kişi | −0,448 | < 0,001 | −0,577 | < 0,001 |
 | Fiber payı | −0,320 | 0,004 | −0,321 | 0,004 |
-| xDSL payı | 0,433 | 0,000 | 0,384 | 0,000 |
+| xDSL payı | 0,433 | < 0,001 | 0,384 | < 0,001 |
 | Fiber km / 10.000 kişi | 0,154 | 0,170 | 0,210 | 0,059 |
-| Fiber km / 100 km² | −0,353 | 0,001 | −0,446 | 0,000 |
+| Fiber km / 100 km² | −0,353 | 0,001 | −0,446 | < 0,001 |
 | Mobil genişbant abone / 100 kişi | −0,169 | 0,132 | −0,295 | 0,008 |
 
 Ölçülen il hızı da BTK göstergeleriyle tutarlıdır: Fiber payı yüksek illerde nüfus ağırlıklı sabit hız yüksektir. Fiber hat uzunluğunun nüfusa oranı ise hızla anlamlı ilişki göstermez; hattın varlığı, abonenin fibere bağlanmış olması kadar belirleyici değildir.
@@ -685,8 +689,8 @@ Uçurumun en yüksek olduğu on ilin dördü Doğu ve Güneydoğu Anadolu'dan (M
 
 | BTK göstergesi | Spearman ρ | p | Pearson r | p |
 |---|---|---|---|---|
-| Sabit genişbant abone / 100 kişi | 0,266 | 0,017 | 0,385 | 0,000 |
-| Fiber payı | 0,470 | 0,000 | 0,446 | 0,000 |
+| Sabit genişbant abone / 100 kişi | 0,266 | 0,017 | 0,385 | < 0,001 |
+| Fiber payı | 0,470 | < 0,001 | 0,446 | < 0,001 |
 | Fiber km / 10.000 kişi | −0,183 | 0,102 | −0,202 | 0,071 |
 
 ![Şekil 23. TR-DDI ile BTK altyapı endeksinin karşılaştırması (81 il; turuncu = son km adayı)](canva_assets/14_tr_ddi_btk_altyapi.png)
@@ -713,7 +717,7 @@ Aynı karşılaştırma etkileşimli bir Plotly panosu olarak da üretilir (`out
 
 ![Şekil 25. TR-DDI için yerel Moran (LISA) kümeleri (81 il, 9.999 permütasyon)](canva_assets/13_tr_ddi_lisa.png)
 
-Yüksek–Yüksek (uçurum kümesi) iller kuzeydoğuda yan yanadır; Düşük–Düşük kümesi ağırlıkla İstanbul ve Doğu Marmara'da toplanır. Bu yapı, bölgesel bir yatırım programının il sınırları yerine komşu illeri birlikte ele alması gerektiğini düşündürür. Yerel testler 81 ilde ve 9.999 permütasyonla yapıldığından %5 düzeyinde birkaç yanlış pozitif beklenebilir; bu nedenle tek tek iller değil, küme örüntüsü yorumlanmalıdır.
+Yüksek–Yüksek (uçurum kümesi) iller kuzeydoğuda yan yanadır; Düşük–Düşük kümesi ağırlıkla İstanbul ve Doğu Marmara'da toplanır. Bu yapı, bölgesel bir yatırım programının il sınırları yerine komşu illeri birlikte ele alması gerektiğini düşündürür. Yerel test 81 ilin her biri için ayrı yapıldığından (çoklu karşılaştırma) %5 düzeyinde yalnız şans eseri birkaç yanlış pozitif beklenebilir; bu nedenle tek tek iller değil, küme örüntüsü yorumlanmalıdır.
 
 ![Şekil 26. Kır-kent uçurumu en derin 15 ilde nüfus ağırlıklı kırsal ve kentsel sabit hız (EB)](canva_assets/15_il_kir_kent_ucurumu.png)
 
@@ -749,7 +753,7 @@ Yüksek–Yüksek (uçurum kümesi) iller kuzeydoğuda yan yanadır; Düşük–
 
 **Açık veri ve veri yönetişimi.** Proje FAIR ilkelerini şöyle karşılar: Veri *bulunabilir* (her veri setinin S3 adresi ve özeti soyağacındadır), *erişilebilir* (Ookla kovası kimlik bilgisi olmadan okunur), *birlikte çalışabilir* (Parquet, H3 ve ISO 3166-2 kodları kullanılır) ve *yeniden kullanılabilir* (lisans damgası, veri künyesi ve model kartı vardır). Bütün metriklerin değeri tek bir dosyada (`metrics_summary.json`) tutulur ve rapor, sunum ile belgeler bu dosyadan doldurulur. Bu yapı, paydası ve filtresi bir kez tanımlanan bir *anlam katmanı* işlevi görür: Aynı “kır/kent oranı” her belgede aynı tanımla ve aynı değerle görünür. Ookla'nın ticari olmayan kullanım koşulu ise bir veri alanında makinece okunur bir kullanım politikasıyla (ör. ODRL) ifade edilebilir; bu, türetilmiş ürünlerin lisans zincirinin otomatik izlenmesini sağlardı.
 
-**Etik.** Tüm veriler toplulaştırılmıştır; kişisel veri yoktur. Az testli karolar büzülme ve güven aralıklarıyla sunulur, ölçülen ve tahmin edilen değerler ayrı katmanlardadır. Ookla lisansı gereği tüm türetilmiş ürünler ticari olmayan ve aynı lisanslıdır; `license_guard` son denetimde 107 dosyada 0 damgasız dosya bulmuştur. Verinin nereden ve ne zaman geldiği `results/data_manifest.json` ile bağımsız olarak doğrulanabilir. M-Lab'ın ham ölçüm tabloları istemci IP adresini içerir; proje yalnız toplulaştırılmış Statistics API histogramlarını kullandığı için bu risk doğmamıştır. Az testli bir karo tek bir hanenin bağlantısını yansıtabileceğinden harita ve tablolarda karo yerine H3 hücresi ve büzülmüş değerler kullanılmıştır.
+**Etik.** Tüm veriler toplulaştırılmıştır; kişisel veri yoktur. Az testli karolar büzülme ve güven aralıklarıyla sunulur, ölçülen ve tahmin edilen değerler ayrı katmanlardadır. Ookla lisansı gereği tüm türetilmiş ürünler ticari olmayan ve aynı lisanslıdır; `license_guard` son pipeline koşusunda 107 dosyada 0 damgasız dosya bulmuştur. Verinin nereden ve ne zaman geldiği `results/data_manifest.json` ile bağımsız olarak doğrulanabilir. M-Lab'ın ham ölçüm tabloları istemci IP adresini içerir; proje yalnız toplulaştırılmış Statistics API histogramlarını kullandığı için bu risk doğmamıştır. Az testli bir karo tek bir hanenin bağlantısını yansıtabileceğinden harita ve tablolarda karo yerine H3 hücresi ve büzülmüş değerler kullanılmıştır.
 
 ### 6.1 Geçerlilik tehditleri
 
@@ -819,7 +823,7 @@ Ayrıntılı sonuçlar ve öneriler:
 ## Lisans ve atıf
 
 - **Bu çalışmanın lisansı:** Rapor, haritalar, tablolar, tahminler ve kod CC BY-NC-SA 4.0 ile paylaşılır (depodaki `LICENSE` dosyası). Bu lisans atıf yapılmasını, ticari olmayan kullanımı ve türetilmiş ürünlerin aynı lisansla paylaşılmasını gerektirir. Ookla verisinin lisansı türetilmiş ürünlere de geçtiği için daha serbest bir lisans seçilemez (bkz. 3.4).
-- **Veri atfı:** Speedtest(R) by Ookla(R) Global Fixed and Mobile Network Performance Maps (Ookla Open Data, CC BY-NC-SA 4.0); Measurement Lab NDT; WorldPop; GADM; Natural Earth; Mapzen/AWS Terrain Tiles. GHSL yapılaşma katmanı ve WorldPop nüfusu CC BY 4.0, H3 kitaplığı Apache 2.0 lisanslıdır; kaynakların tam künyesi Kaynakça bölümündedir.
+- **Veri atfı:** Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps (Ookla Open Data, CC BY-NC-SA 4.0); Measurement Lab NDT; WorldPop; GADM; Natural Earth; Mapzen/AWS Terrain Tiles. GHSL yapılaşma katmanı ve WorldPop nüfusu CC BY 4.0, H3 kitaplığı Apache 2.0 lisanslıdır; kaynakların tam künyesi Kaynakça bölümündedir.
 - **Bu çalışmaya atıf:** Pehlivan, Ş. (2026). *İnternet Hızında Kırsal-Kentsel Uçurum: Dünya ve Türkiye* (sürüm 1.0.0) [yazılım ve rapor]. BMU1417 Büyük Veri ve Açık Veri Analitiği. https://github.com/silanpehlivan/Global-Rural-Urban-Digital-Divide. Makinece okunur künye depodaki `CITATION.cff` dosyasındadır.
 - **Lisans damgası:** `license_guard` her türetilmiş dosyaya lisans bilgisini işler: PNG ve Parquet dosyalarında meta veriye, HTML, SVG ve Markdown dosyalarında metne, JSON dosyalarında `_license` alanına yazar; CSV tablolarının yanına ise lisans ve atıf metnini içeren bir `.LICENSE.txt` dosyası koyar. Denetim damgasız dosyaları ayrıca raporlar.
 
@@ -827,7 +831,7 @@ Ayrıntılı sonuçlar ve öneriler:
 
 Kod yazımı, hata ayıklama ve rapor düzenleme süreçlerinde Claude Code ve ChatGPT'den yararlandım. Sonuçları kodları çalıştırarak ve analiz çıktılarıyla karşılaştırarak kontrol ettim. Çalışmanın akademik sorumluluğu tarafıma aittir.
 
-Proje deposunda `.claude/` yapılandırması bulunur; bu rapordaki sayılar elle yazılmamış, `results/metrics_summary.json` dosyasından şablonla doldurulmuştur ve Spark toplamları pandas ile çapraz doğrulanmıştır.
+Bu rapordaki sayılar elle yazılmamış, `results/metrics_summary.json` dosyasından şablonla doldurulmuştur ve Spark toplamları pandas ile çapraz doğrulanmıştır.
 
 ## Kaynakça
 
@@ -847,16 +851,17 @@ Proje deposunda `.claude/` yapılandırması bulunur; bu rapordaki sayılar elle
 - ITU (2023). *Measuring digital development: Facts and Figures 2023*. International Telecommunication Union, Cenevre.
 - Little, R. J. A. (1993). Pattern-mixture models for multivariate incomplete data. *Journal of the American Statistical Association*, 88(421), 125–134.
 - Lundberg, S. M. et al. (2020). From local explanations to global understanding with explainable AI for trees. *Nature Machine Intelligence*, 2, 56–67.
-- Measurement Lab. *The M-Lab NDT Data Set*, 2024Q1 çeyreği. https://measurementlab.net/tests/ndt
+- Mapzen (t.y.). *Terrain Tiles* [veri seti, terrarium biçimi]. AWS Open Data Registry. https://registry.opendata.aws/terrain-tiles/
+- Measurement Lab (t.y.). *The M-Lab NDT Data Set*, 2024Q1 çeyreği. https://measurementlab.net/tests/ndt
 - Mitchell, M. et al. (2019). Model cards for model reporting. *FAT\* '19*, 220–229.
 - Moran, P. A. P. (1950). Notes on continuous stochastic phenomena. *Biometrika*, 37(1/2), 17–23.
 - Morris, C. N. (1983). Parametric empirical Bayes inference: theory and applications. *JASA*, 78(381), 47–55.
-- Natural Earth. *1:10m Cultural Vectors: Roads* [veri seti, kamu malı]. “Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.”
+- Natural Earth (t.y.). *1:10m Cultural Vectors: Roads* [veri seti, kamu malı]. “Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.”
 - Newey, W. K., & West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. *Econometrica*, 55(3), 703–708.
 - Ookla (2026). *Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps* [veri seti]. https://github.com/teamookla/ookla-open-data. Lisans: CC BY-NC-SA 4.0. Lisansın istediği atıf: “Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps was accessed on 7 December 2026 from AWS. Based on Şilan Pehlivan’s analysis of Speedtest® by Ookla® Global Fixed and Mobile Network Performance Maps for 2019Q1–2026Q3. Ookla trademarks used under license and reprinted with permission.”
-- Open Knowledge Foundation. *The Open Definition*, sürüm 2.1. https://opendefinition.org/od/2.1/
+- Open Knowledge Foundation (t.y.). *The Open Definition*, sürüm 2.1. https://opendefinition.org/od/2.1/
 - Openshaw, S. (1984). *The Modifiable Areal Unit Problem*. Concepts and Techniques in Modern Geography 38. Geo Books, Norwich.
-- Pesaresi, M., Schiavina, M., Politis, P., Freire, S., Krasnodębska, K., Uhl, J. H. et al. (2024). Advances on the Global Human Settlement Layer by joint assessment of Earth Observation and population survey data. *International Journal of Digital Earth*, 17(1). https://doi.org/10.1080/17538947.2024.2390454
+- Pesaresi, M. et al. (2024). Advances on the Global Human Settlement Layer by joint assessment of Earth Observation and population survey data. *International Journal of Digital Earth*, 17(1). https://doi.org/10.1080/17538947.2024.2390454
 - Robins, J. M., Rotnitzky, A., & Zhao, L. P. (1994). Estimation of regression coefficients when some regressors are not always observed. *JASA*, 89(427), 846–866.
 - Roberts, D. R. et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography*, 40(8), 913–929.
 - Robinson, W. S. (1950). Ecological correlations and the behavior of individuals. *American Sociological Review*, 15(3), 351–357.
@@ -866,7 +871,7 @@ Proje deposunda `.claude/` yapılandırması bulunur; bu rapordaki sayılar elle
 - Simonyan, K., Vedaldi, A., & Zisserman, A. (2014). Deep inside convolutional networks: Visualising image classification models and saliency maps. *ICLR Workshop*.
 - Tatem, A. J. (2017). WorldPop, open data for spatial demography. *Scientific Data*, 4, 170004.
 - Theil, H. (1967). *Economics and Information Theory*. North-Holland.
-- Uber Technologies. *H3: A Hexagonal Hierarchical Geospatial Indexing System*. https://h3geo.org (Apache 2.0 lisansı).
+- Uber Technologies (t.y.). *H3: A Hexagonal Hierarchical Geospatial Indexing System*. https://h3geo.org (Apache 2.0 lisansı).
 - Wilkinson, M. D. et al. (2016). The FAIR Guiding Principles for scientific data management and stewardship. *Scientific Data*, 3, 160018.
 
 ## Ek A: Kurulum, çalıştırma ve tekrar üretilebilirlik
@@ -884,7 +889,7 @@ Canlı koşu için kimlik bilgisi gerekmez: Ookla kovası anonim okunur, M-Lab v
 
 **Çalıştırma.** Komutlar bu ekin sonundaki kod bloğundadır; `make all` bütün adımları sırayla çalıştırır. Aşağıdaki maddeler aynı sonuçların nasıl yeniden elde edildiğini açıklar.
 
-- **Tek komut:** `make all` sırasıyla testleri, canlı örneklem koşusunu, defterleri, bu raporu ve lisans denetimini çalıştırır. `make` bulunmayan Windows'ta `Makefile` içindeki komutlar aynı sırayla çalıştırılır.
+- **Tek komut:** `make all` sırasıyla testleri, canlı örneklem koşusunu, defterleri, etkileşimli çıktıların ekran görüntülerini, bu raporu ve lisans denetimini çalıştırır. `make` bulunmayan Windows'ta `Makefile` içindeki komutlar aynı sırayla çalıştırılır.
 - **Kilit dosyası:** `requirements.lock`, sonuçları üreten `.venv` ortamındaki sürümler kısıt olarak verilerek `uv pip compile --universal` ile üretilmiştir; platformdan bağımsızdır (Windows'a özgü paketler ortam işaretleyicisiyle sınırlanır). Kurulum: `uv venv` ve ardından `uv pip sync requirements.lock`. `requirements.txt` yalnız alt sınırları tutar.
 - **Sabit tohum:** `config/pipeline_config.yaml` içinde `models.seed: 42`; bootstrap ve çapraz doğrulama tohumları kodda sabittir.
 - **Sabit çeyrek:** Kesit çeyrekleri 2024Q1 ve 2026Q3, panel 2019Q1–2026Q3 olarak yapılandırmada sabitlenmiştir.
@@ -895,7 +900,7 @@ Canlı koşu için kimlik bilgisi gerekmez: Ookla kovası anonim okunur, M-Lab v
 - **Belge üretimi:** Bu raporun `.md` ve `.docx` sürümleri `deliverables/templates/` altındaki şablondan üretilir; şablonda sayı yerine `results/metrics_summary.json` yolunu gösteren yer tutucular bulunur ve çözülemeyen bir yer tutucu derlemeyi durdurur.
 
 ```
-make all                                      # tek komut: test -> canlı koşu -> defterler -> rapor -> lisans denetimi
+make all                                      # tek komut: test -> canlı koşu -> defterler -> ekran görüntüleri -> rapor -> lisans denetimi
 python -m src.pipeline --mode sample          # yalnız canlı örneklem koşusu
 python -m streamlit run app/dashboard.py      # inceleme paneli
 python -m pytest -q -m "not slow"             # hızlı testler (make test-fast)
@@ -915,7 +920,7 @@ python scripts/build_deliverables.py          # bu rapor (.md + .docx)
 | Naif oran | Ookla'nın test ağırlıklı ortalamalarıyla hesaplanan oran |
 | Uçurum (%) | (1 − oran) × 100 |
 | EB büzülmesi | Az testli karoların log hızının bölge ortalamasına doğru, test sayısıyla ters orantılı çekilmesi |
-| H3 r4 / r7 / r8 | Uber H3 altıgen ızgarasının çözünürlükleri (ortalama hücre alanı yaklaşık 1.770 km², 5,2 km² ve 0,74 km²) |
+| H3-r4 / r7 / r8 | Uber H3 altıgen ızgarasının çözünürlükleri (ortalama hücre alanı yaklaşık 1.770 km², 5,2 km² ve 0,74 km²) |
 | DEGURBA | Eurostat kentleşme derecesi sınıflaması (kent merkezi, kentsel küme, kırsal) |
 | Testli hücre payı | Nüfuslu H3 hücrelerinden en az bir Ookla testi içerenlerin payı |
 | ê(X) | Eğilim skoru: hücrede test olma olasılığının kovaryatlardan tahmini |

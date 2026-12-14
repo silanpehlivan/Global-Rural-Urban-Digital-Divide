@@ -48,7 +48,7 @@ Kır/kent (DEGURBA), hücre başına test sayısı (gürültü), bölge (iç bö
 
 ## 6. Açıklanabilirlik (XAI)
 
-- **SHAP (MLlib GBT):** tam TreeSHAP, toplanabilirlik hatası {{xai.shap_GBT.additivity_max_abs_err|raw}}. En etkili öznitelik:
+- **SHAP (MLlib GBT):** tam TreeSHAP, toplanabilirlik hatası {{xai.shap_GBT.additivity_max_abs_err|sci1}}. En etkili öznitelik:
 
 <!-- TABLE: xai_shap_slices_GBT.csv | feature,mean_abs,Kırsal,Kentsel | nd=3;head=8;headers=Öznitelik,Ort. mutlak SHAP,Kırsal (işaretli),Kentsel (işaretli) -->
 

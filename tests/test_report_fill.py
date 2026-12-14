@@ -66,6 +66,15 @@ def test_table_cells_escape_pipe_labels_and_ints(tmp_path):
     assert rf.label("lag_log_ntl") == "Komşu yapılaşma (log, GHSL)"
 
 
+def test_table_p_value_columns(tmp_path):
+    import pandas as pd
+
+    pd.DataFrame({"g": ["a", "b"], "p": [0.00002, 0.437], "r": [0.0001, 0.5]}).to_csv(tmp_path / "t.csv", index=False)
+    out = rf.render_tables("<!-- TABLE: t.csv | g,p,r | nd=3;p=p -->", tmp_path, tdk=True)
+    assert "| a | < 0,001 | 0,000 |" in out              # only the p column is rewritten
+    assert "| b | 0,437 | 0,500 |" in out
+
+
 def test_number_captions():
     text = ("**Tablo @TABLO@.** A\n\n![Harita](a.png)\n\n**Tablo @TABLO@.** B\n\n"
             "![Grafik](b.png)\n`![not a figure](x.png)`")
@@ -82,6 +91,8 @@ def test_english_formats_and_tokens():
     assert rf.format_value(25_135_344, "enm1") == "25.1"
     assert rf.format_value(3.2818, "enx2") == "×3.28"
     assert rf.format_value(0.0001, "enp") == "< 0.001"
+    assert rf.format_value(-8.1698, "en1", tdk=True) == "−8.2"   # typographic minus in the report
+    assert rf.format_value(-8.1698, "en1") == "-8.2"
     s = {"run": {"quarters_cross_section": ["2024Q1", "2026Q3"], "join_quarter": "2024Q1",
                  "panel_quarters": ["2019Q1", "2026Q3"]}}
     assert rf.expand_tokens("@CS0@ @LATEST@ @FIRST@", s) == "2024Q1 2026Q3 2019Q1"

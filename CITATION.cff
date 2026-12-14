@@ -37,7 +37,7 @@ references:
       - name: "Measurement Lab"
     url: "https://measurementlab.net/tests/ndt"
   - type: data
-    title: "WorldPop nüfus rasterleri (2020, 1 km, UN uyarlamalı)"
+    title: "WorldPop nüfus rasterleri (2020, 1 km, BM tahminlerine uyarlanmış)"
     authors:
       - name: "WorldPop"
     url: "https://www.worldpop.org/"

@@ -17,7 +17,7 @@
 | Katman | Birim | Kapsam |
 |---|---|---|
 | Ookla karoları | zoom-16 quadkey karosu × çeyrek × ağ türü | {{ookla.n_tiles|int}} karo, {{ookla.n_tests|int}} test (kesit), Türkiye + komşular kutusu |
-| Boylamsal panel | ülke × çeyrek × ağ türü | {{panel.n_quarters|raw}} çeyrek ({{panel.quarters.0|raw}} – {{panel.quarters.1|raw}}) |
+| Boylamsal panel | ülke × çeyrek × ağ türü | {{panel.n_quarters|raw}} çeyrek ({{panel.quarters.0|raw}}–{{panel.quarters.1|raw}}) |
 | H3 hücreleri | res-7 (~5,2 km²), Türkiye res-8 (~0,74 km²) | WorldPop nüfuslu tüm hücreler |
 | M-Lab NDT | (ülke / ISO 3166-2 il) × çeyrek histogramı | {{kf.rq2_n_provinces|raw}} il (≥30 test) |
 | BTK il bülteni | il × yıl | 81 il |
@@ -32,10 +32,14 @@
 
 Her kaynak `results/data_manifest.json` içinde URI, UTC çekim zamanı, S3 ETag / SHA-256 parmak izi, ham ve temiz satır
 sayısı ve lisansıyla kayıtlıdır. Ookla nesneleri `s3://ookla-open-data` üzerinden **kimlik bilgisi olmadan** canlı okunur;
-en güncel çeyrek kovadan otomatik keşfedilir ve yalnızca sınır kutusundaki satırlar predicate push-down ile indirilir.
+raporlanan koşuda en güncel çeyrek ({{run.quarters_cross_section.1|raw}}) kovadan otomatik keşfedilmiş, teslim sürümünde
+`config/pipeline_config.yaml` içinde sabitlenmiştir; yalnızca sınır kutusundaki satırlar predicate push-down ile indirilir.
 M-Lab erişim modu: **{{mlab_access.mode|raw}}** ({{mlab_access.reason|raw}}).
 
-<!-- TABLE: manifest | dataset_id,fetched_at_utc,fingerprint_type,rows_raw,rows_clean,cleaned_share,live | nd=4;filter=dataset_id:ookla/fixed/2024Q1|ookla/fixed/2026Q3|ookla/mobile/2026Q3|mlab/ndt/statistics_api|turkey/btk_il_bulteni|worldpop/TUR|covariates/ghsl_built_s_2020;headers=Veri seti,Çekim (UTC),Parmak izi,Ham satır,Temiz satır,Temizlenen pay,Canlı -->
+<!-- TABLE: manifest | dataset_id,fetched_at_utc,fingerprint_type,rows_raw,rows_clean,cleaned_share,live | nd=4;int=rows_raw,rows_clean;filter=dataset_id:ookla/fixed/2024Q1|ookla/fixed/2026Q3|ookla/mobile/2026Q3|mlab/ndt/statistics_api|turkey/btk_il_bulteni|worldpop/TUR|covariates/ghsl_built_s_2020;headers=Veri seti,Çekim (UTC),Parmak izi,Ham satır,Temiz satır,Temizlenen pay,Canlı -->
+
+*Canlı* sütunu, verinin kaynağından ağ üzerinden çekilip çekilmediğini gösterir. Ookla satırlarındaki “hayır”, son koşunun
+aynı ETag'li önceki canlı çekimi yerel önbellekten okuduğu anlamına gelir; çekim zamanı o canlı çekimin zamanıdır.
 
 ## 4. Ön işleme ve temizleme
 
@@ -72,10 +76,10 @@ Tek-iki testli bir kırsal karonun ham ortalaması tek bir kullanıcının anlı
 | WorldPop / GHSL | CC BY 4.0 | Atıf (NC-SA ile uyumlu) |
 | Natural Earth | Kamu malı | — |
 | GADM 4.1 | Akademik/ticari olmayan | NC ile uyumlu |
-| BTK, TÜİK | Resmî kamu verisi | Kaynak gösterimi |
+| BTK il bülteni | Resmî kamu verisi | Kaynak gösterimi |
 
 `src/utils/license_guard.py` her çıktıya lisans damgası basar (Parquet şema üst verisi, PNG tEXt, SVG/HTML/MD altbilgi,
-JSON `_license`, CSV yan dosyası, DOCX özellikleri) ve denetler: son denetim {{license_audit.files|int}} dosya, damgasız {{license_audit.unstamped|int}}.
+JSON `_license`, CSV yan dosyası, DOCX özellikleri) ve denetler: son pipeline koşusunda {{license_audit.files|int}} dosya, damgasız {{license_audit.unstamped|int}}.
 
 ## 8. SKA eşlemesi
 
@@ -88,6 +92,7 @@ JSON `_license`, CSV yan dosyası, DOCX özellikleri) ve denetler: son denetim {
 
 ## 9. Bakım
 
-- Yeni bir Ookla çeyreği yayımlandığında `python -m src.pipeline --mode sample` onu kovadan otomatik keşfeder ve ETag değiştiği için yeniden çeker.
+- Yeni bir Ookla çeyreğini izlemek için `config/pipeline_config.yaml` içindeki `sample.quarters` listesine `"latest"` yazılır;
+  `python -m src.pipeline --mode sample` bu çeyreği kovadan keşfeder ve ETag değiştiği için yeniden çeker.
 - M-Lab için GCP kimlik bilgisi tanımlanırsa (`GOOGLE_APPLICATION_CREDENTIALS`) BigQuery yolu dry-run bütçesiyle otomatik devreye girer.
 - Hata/düzeltme: depo Issues.

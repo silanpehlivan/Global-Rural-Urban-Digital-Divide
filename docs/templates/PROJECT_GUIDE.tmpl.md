@@ -128,7 +128,7 @@ flowchart LR
         OK[(s3://ookla-open-data<br/>anonim, predicate push-down<br/>en güncel çeyrek otomatik)]
         ML[(M-Lab NDT<br/>BigQuery dry-run bütçeli<br/>yoksa Statistics API)]
         WP[(WorldPop · GHSL/VIIRS<br/>NE yollar · AWS DEM)]
-        TR[(BTK il bülteni<br/>TÜİK · GADM)]
+        TR[(BTK il bülteni<br/>GADM il sınırları)]
     end
     PV[(provenance<br/>results/data_manifest.json)]
     subgraph ETL[src/etl]
@@ -171,7 +171,7 @@ flowchart LR
 
 ## Canlı veri ve denetlenebilir soyağacı
 
-- **Keşif:** `src/etl/live_s3.py` kovayı anonim listeler; yapılandırmadaki `"latest"` her çalıştırmada canlı çözülür (bu çalıştırma: **{{run.quarters_cross_section.1|raw}}**).
+- **Keşif:** `src/etl/live_s3.py` kovayı anonim listeler; `"latest"` yazılan çeyrek her çalıştırmada canlı çözülür; raporlanan koşuda bu değer **{{run.quarters_cross_section.1|raw}}** olmuş, teslim sürümü örneklem çeyreklerini yapılandırmada sabitlemiştir.
 - **Push-down:** DuckDB `s3://` (row-group istatistikleri) veya `pyarrow.fs.S3FileSystem(anonymous=True)`. 2023+ dosyalarında `tile_x/tile_y` ile kutu filtresi uygulanır; tek row-group'lu 2019–2022 dosyaları paralel akışla çekilir.
 - **Soyağacı:** `results/data_manifest.json` içinde {{data.n_datasets|raw}} veri seti, {{data.n_live_fetches|raw}} canlı çekim vardır. Her kayıtta S3 URI, UTC zaman, ETag/SHA-256, ham/temiz satır, temizlenen pay, lisans ve doğrulama komutu bulunur.
 - **M-Lab:** BigQuery yolu dry-run ile maliyetini ölçer ve bütçeyi aşan sorguyu reddeder (`maximum_bytes_billed`). Bu çalıştırmada erişim modu **{{mlab_access.mode|raw}}** ({{mlab_access.reason|raw}}).
@@ -195,7 +195,7 @@ Dönen `ETag`, `results/data_manifest.json` içindeki kayıtla aynı olmalıdır
 |---|---|---|---|
 | **Ookla Open Data** | Sabit ve mobil hız testi karoları (Parquet, zoom-16 quadkey), 2019Q1–{{run.quarters_cross_section.1|raw}} | Anonim S3 (`s3://ookla-open-data`) | **CC BY-NC-SA 4.0** |
 | **M-Lab NDT** | ndt7 indirme ölçümleri | BigQuery (`measurement-lab.ndt.unified_downloads`) veya anahtarsız Statistics API | Açık veri (atıf) |
-| **WorldPop** | 1 km nüfus 2020 (UN-adjusted) | Ülke rasterleri | CC BY 4.0 |
+| **WorldPop** | 1 km nüfus 2020 (BM tahminlerine uyarlanmış) | Ülke rasterleri | CC BY 4.0 |
 | **GHSL** | Yapılaşma yüzeyi 2020 (VIIRS yerine) | JRC | CC BY 4.0 |
 | **Natural Earth** | Yol ağı, ülke sınırları | naciscdn | Kamu malı |
 | **AWS Terrain Tiles** | Yükseklik, eğim | `s3://elevation-tiles-prod` | Açık (atıf) |
@@ -277,7 +277,7 @@ python -m venv .venv
 | Yol | İçerik |
 |---|---|
 | [`deliverables/Akademik_Proje_Raporu.md`](deliverables/Akademik_Proje_Raporu.md) · `.docx` | Akademik proje raporu |
-| [`deliverables/Canva_Sunum_Plani.md`](deliverables/Canva_Sunum_Plani.md) · `canva_assets/` | Sunum planı (8 ana slayt, kapanış sayfası ve ek slaytlar) ve 300 DPI görseller |
+| [`deliverables/Canva_Sunum_Plani.md`](deliverables/Canva_Sunum_Plani.md) · `canva_assets/` | Sunum planı (8 ana slayt, ek slaytlar ve kapanış sayfası) ve 300 DPI görseller |
 | [`docs/DATASHEET.md`](docs/DATASHEET.md) · [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) | Veri seti datasheet'i ve model kartı |
 | [`results/metrics_summary.json`](results/metrics_summary.json) | Tüm sayıların tek doğruluk kaynağı |
 | [`results/data_manifest.json`](results/data_manifest.json) | Canlı veri soyağacı |
@@ -295,7 +295,7 @@ python -m venv .venv
 
 ## Lisans ve atıf
 
-Ookla Open Data **CC BY-NC-SA 4.0** lisanslıdır; tüm türetilmiş haritalar, birleşik veri setleri ve tahminler **ticari olmayan** amaçla ve **aynı lisansla** yayımlanır ([LICENSE](LICENSE)). `license_guard` her çıktıyı damgalar ve denetler (son denetim: {{license_audit.files|int}} dosya, damgasız {{license_audit.unstamped|int}}).
+Ookla Open Data **CC BY-NC-SA 4.0** lisanslıdır; tüm türetilmiş haritalar, birleşik veri setleri ve tahminler **ticari olmayan** amaçla ve **aynı lisansla** yayımlanır ([LICENSE](LICENSE)). `license_guard` her çıktıyı damgalar ve denetler (son pipeline koşusunda {{license_audit.files|int}} dosya, damgasız {{license_audit.unstamped|int}}).
 
 <details>
 <summary><strong>BibTeX atfını aç</strong></summary>
@@ -319,7 +319,7 @@ Ookla Open Data **CC BY-NC-SA 4.0** lisanslıdır; tüm türetilmiş haritalar, 
 
 Kod yazımı, hata ayıklama ve rapor düzenleme süreçlerinde Claude Code ve ChatGPT'den yararlandım. Sonuçları kodları çalıştırarak ve analiz çıktılarıyla karşılaştırarak kontrol ettim. Çalışmanın akademik sorumluluğu tarafıma aittir.
 
-Depoda `.claude/` yapılandırması bulunur; sayılar elle yazılmaz, `results/metrics_summary.json` dosyasından şablonla doldurulur ve Spark toplamları pandas ile çapraz doğrulanmıştır.
+Sayılar elle yazılmaz, `results/metrics_summary.json` dosyasından şablonla doldurulur ve Spark toplamları pandas ile çapraz doğrulanmıştır.
 
 ---
 

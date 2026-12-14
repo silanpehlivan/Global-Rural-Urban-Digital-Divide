@@ -15,7 +15,8 @@ Syntax ``{{ <path> | <format> }}``
 
 ``tdk=True`` (used for the report and the Canva plan) also follows TDK typography: the minus sign is U+2212 and the
 percent sign precedes the signed number (``%−8,2``). Table cells never contain a raw ``|`` (it would split a Markdown
-cell), and ``labels=`` / ``int=`` table options map codes to Turkish labels and print counts without decimals.
+cell), and ``labels=`` / ``int=`` / ``p=`` table options map codes to Turkish labels, print counts without decimals
+and print p values as ``< 0,001`` below 0.001.
 """
 from __future__ import annotations
 
@@ -67,17 +68,19 @@ def format_value(v: Any, fmt: str | None, tdk: bool = False) -> str:
     if v is None or (isinstance(v, float) and not math.isfinite(v)):
         raise UnresolvedPlaceholder(f"value is {v}")
     v = float(v)
-    if fmt.startswith("en"):                       # English abstract: decimal point, no TDK typography
+    if fmt.startswith("en"):                       # English abstract: decimal point, "%" after the number
         f = fmt[2:]
         if f.startswith("pct"):
-            return f"{v * 100:.{int(f[3:] or 1)}f}%"
-        if f.startswith("m"):
-            return f"{v / 1e6:.{int(f[1:] or 1)}f}"
-        if f.startswith("x"):
-            return f"×{v:.{int(f[1:] or 2)}f}"
-        if f == "p":
-            return "< 0.001" if v < 0.001 else f"{v:.3f}"
-        return f"{v:,.{int(f or 2)}f}"
+            s = f"{v * 100:.{int(f[3:] or 1)}f}%"
+        elif f.startswith("m"):
+            s = f"{v / 1e6:.{int(f[1:] or 1)}f}"
+        elif f.startswith("x"):
+            s = f"×{v:.{int(f[1:] or 2)}f}"
+        elif f == "p":
+            s = "< 0.001" if v < 0.001 else f"{v:.3f}"
+        else:
+            s = f"{v:,.{int(f or 2)}f}"
+        return s.replace("-", MINUS) if tdk else s   # same typographic minus as the Turkish text
     if fmt == "int":
         return _tr_num(v, 0, tdk)
     if fmt.startswith("pct"):
@@ -224,7 +227,7 @@ def label(v: Any, extra: dict[str, str] | None = None) -> Any:
     return v
 
 
-def _cell(v: Any, nd: int = 3, tdk: bool = False, as_int: bool = False) -> str:
+def _cell(v: Any, nd: int = 3, tdk: bool = False, as_int: bool = False, as_p: bool = False) -> str:
     if isinstance(v, (bool,)) or (hasattr(v, "dtype") and str(getattr(v, "dtype", "")) == "bool"):
         return "evet" if v else "hayır"
     if isinstance(v, (int,)) and not isinstance(v, bool):
@@ -232,6 +235,8 @@ def _cell(v: Any, nd: int = 3, tdk: bool = False, as_int: bool = False) -> str:
     if isinstance(v, float):
         if not math.isfinite(v):
             return "–"
+        if as_p:                                   # APA: never "0,000"
+            return "< 0,001" if v < 0.001 else _tr_num(v, 3, tdk)
         if as_int or (float(v).is_integer() and abs(v) >= 100):
             return _tr_num(v, 0, tdk)
         return _tr_num(v, nd, tdk)
@@ -239,13 +244,13 @@ def _cell(v: Any, nd: int = 3, tdk: bool = False, as_int: bool = False) -> str:
 
 
 def markdown_table(df: pd.DataFrame, cols: list[str], nd: int = 3, headers: list[str] | None = None,
-                   tdk: bool = False, int_cols: set[str] | None = None) -> str:
+                   tdk: bool = False, int_cols: set[str] | None = None, p_cols: set[str] | None = None) -> str:
     hdr = headers or cols
-    int_cols = int_cols or set()
+    int_cols, p_cols = int_cols or set(), p_cols or set()
     lines = ["| " + " | ".join(hdr) + " |", "|" + "|".join(["---"] * len(cols)) + "|"]
     for _, r in df.iterrows():
-        lines.append("| " + " | ".join(_cell(r[c].item() if hasattr(r[c], "item") else r[c], nd, tdk, c in int_cols)
-                                       for c in cols) + " |")
+        lines.append("| " + " | ".join(_cell(r[c].item() if hasattr(r[c], "item") else r[c], nd, tdk, c in int_cols,
+                                             c in p_cols) for c in cols) + " |")
     return "\n".join(lines)
 
 
@@ -253,7 +258,8 @@ def render_tables(text: str, tables_dir: Path | None = None, results_dir: Path |
                   extra_labels: dict[str, str] | None = None) -> str:
     """Replace ``<!-- TABLE: file.csv | col1,col2 | nd=2;filter=col:val;sort=-col;head=10;headers=A,B -->``.
 
-    Extra options: ``labels=col1,col2`` (Turkish labels via :func:`label`), ``int=col1,col2`` (no decimals)."""
+    Extra options: ``labels=col1,col2`` (Turkish labels via :func:`label`), ``int=col1,col2`` (no decimals),
+    ``p=col1,col2`` (p values: ``< 0,001`` below 0.001, otherwise three decimals)."""
     tables_dir = tables_dir or PROJECT_ROOT / "outputs" / "tables"
     results_dir = results_dir or PROJECT_ROOT / "results"
 
@@ -284,7 +290,8 @@ def render_tables(text: str, tables_dir: Path | None = None, results_dir: Path |
         for c in filter(None, opts.get("labels", "").split(",")):
             df = df.assign(**{c: df[c].map(lambda v: label(v, extra_labels))})
         int_cols = set(filter(None, opts.get("int", "").split(",")))
-        return markdown_table(df, cols, int(opts.get("nd", 3)), headers, tdk, int_cols)
+        p_cols = set(filter(None, opts.get("p", "").split(",")))
+        return markdown_table(df, cols, int(opts.get("nd", 3)), headers, tdk, int_cols, p_cols)
 
     return TABLE_DIRECTIVE.sub(sub, text)
 
