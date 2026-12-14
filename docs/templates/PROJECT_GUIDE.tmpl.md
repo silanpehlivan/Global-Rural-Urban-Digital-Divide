@@ -31,6 +31,7 @@
 10. [Çıktılar ve teslimatlar](#çıktılar-ve-teslimatlar)
 11. [Sınırlılıklar](#sınırlılıklar)
 12. [Lisans ve atıf](#lisans-ve-atıf)
+13. [YZ kullanım beyanı](#yz-kullanım-beyanı)
 
 > Başlıklarına tıkladığınız ▸ bölümler açılır. Bu dosyadaki sayıların hiçbiri elle yazılmamıştır: hepsi `results/metrics_summary.json` dosyasından şablonla doldurulur (`scripts/build_deliverables.py`).
 
@@ -313,6 +314,12 @@ Ookla Open Data **CC BY-NC-SA 4.0** lisanslıdır; tüm türetilmiş haritalar, 
 ```
 
 </details>
+
+## YZ kullanım beyanı
+
+Kod yazımı, hata ayıklama ve rapor düzenleme süreçlerinde Claude Code ve ChatGPT'den yararlandım. Sonuçları kodları çalıştırarak ve analiz çıktılarıyla karşılaştırarak kontrol ettim. Çalışmanın akademik sorumluluğu tarafıma aittir.
+
+Depoda `.claude/` yapılandırması bulunur; sayılar elle yazılmaz, `results/metrics_summary.json` dosyasından şablonla doldurulur ve Spark toplamları pandas ile çapraz doğrulanmıştır.
 
 ---
 

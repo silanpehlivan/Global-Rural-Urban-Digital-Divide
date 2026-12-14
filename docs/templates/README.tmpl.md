@@ -32,6 +32,7 @@ Ookla karoları kimlik bilgisi olmadan doğrudan `s3://ookla-open-data` kovasın
 [![Bulgular](https://img.shields.io/badge/TEMEL_BULGULAR-7c3aed?style=for-the-badge)](PROJECT_GUIDE.md#temel-bulgular)
 [![Veri ve lisanslar](https://img.shields.io/badge/VERİ_%26_LİSANSLAR-1baf7a?style=for-the-badge)](PROJECT_GUIDE.md#veri-kaynakları-ve-lisanslar)
 [![Model kartı](https://img.shields.io/badge/MODEL_KARTI-f59e0b?style=for-the-badge)](docs/MODEL_CARD.md)
+[![YZ kullanım beyanı](https://img.shields.io/badge/YZ_BEYANI-db2777?style=for-the-badge)](PROJECT_GUIDE.md#yz-kullanım-beyanı)
 
 <br />
 

@@ -32,18 +32,13 @@ Ookla karoları kimlik bilgisi olmadan doğrudan `s3://ookla-open-data` kovasın
 [![Bulgular](https://img.shields.io/badge/TEMEL_BULGULAR-7c3aed?style=for-the-badge)](PROJECT_GUIDE.md#temel-bulgular)
 [![Veri ve lisanslar](https://img.shields.io/badge/VERİ_%26_LİSANSLAR-1baf7a?style=for-the-badge)](PROJECT_GUIDE.md#veri-kaynakları-ve-lisanslar)
 [![Model kartı](https://img.shields.io/badge/MODEL_KARTI-f59e0b?style=for-the-badge)](docs/MODEL_CARD.md)
+[![YZ kullanım beyanı](https://img.shields.io/badge/YZ_BEYANI-db2777?style=for-the-badge)](PROJECT_GUIDE.md#yz-kullanım-beyanı)
 
 <br />
 
 <sub>Büyük Veri ve Açık Veri Analitiği ders projesi · Ookla × M-Lab × WorldPop × BTK · SKA 9.c & 10.2 · Tüm sayılar <code>results/metrics_summary.json</code> dosyasından</sub>
 
 </div>
-
-## YZ Kullanım Beyanı
-
-Kod yazımı, hata ayıklama ve rapor düzenleme süreçlerinde Claude Code ve ChatGPT'den yararlandım. Sonuçları kodları çalıştırarak ve analiz çıktılarıyla karşılaştırarak kontrol ettim. Çalışmanın akademik sorumluluğu tarafıma aittir.
-
-Depoda `.claude/` yapılandırması bulunur; sayılar elle yazılmaz, `results/metrics_summary.json` dosyasından şablonla doldurulur ve Spark toplamları pandas ile çapraz doğrulanmıştır.
 
 ---
 
