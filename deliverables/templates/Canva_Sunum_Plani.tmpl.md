@@ -1,6 +1,6 @@
 # Canva Sunum Planı (K4) — İnternet Hızında Kırsal-Kentsel Uçurum
 
-**Biçim:** 8 ana slayt · 7 dakika sunum ve demo + 5 dakika savunma (1 dakika kırılma kartı, 4 dakika soru) · 16:9 · ek slaytlar yalnız savunmada açılır.
+**Biçim:** 8 ana slayt ve bir kapanış sayfası · 7 dakika sunum ve demo + 5 dakika savunma (1 dakika kırılma kartı, 4 dakika soru) · 16:9 · ek slaytlar yalnız savunmada açılır.
 **Görseller:** `deliverables/canva_assets/` (300 DPI PNG). **Sayılar:** tamamı `results/metrics_summary.json` dosyasından otomatik doldurulmuştur (koşu commit'i `{{run.git_commit|raw}}`); slayta elle sayı yazılmaz, bu plandan kopyalanır.
 **Hazırlayan:** Şilan Pehlivan · 23080410017 · BMU1417 Büyük Veri ve Açık Veri Analitiği
 
@@ -89,6 +89,12 @@ Beş parçalı ana fikir ilk 30 saniyede, bu sırayla söylenir. Bulgular veride
 - **Sınırlar:** örneklem modu (Türkiye ve sekiz komşu); NDT il düzeyinde (ekolojik çıkarım); karo ortalaması tekil test değil.
 - **Kapanış satırı:** github.com/silanpehlivan/Global-Rural-Urban-Digital-Divide · sayılar `results/metrics_summary.json` dosyasından · CC BY-NC-SA 4.0
 - **YZ Kullanım Beyanı (tek satır):** Kod, hata ayıklama ve metin düzenlemede Claude Code ve ChatGPT kullanıldı; bütün sayılar koddan üretildi ve çıktılarla denetlendi.
+
+## Kapanış sayfası (8. slayttan sonra)
+- **Metin:** “Teşekkürler” · altında “Sorularınız varsa alabilirim.”
+- **Altta küçük harfle:** Şilan Pehlivan · 23080410017 · BMU1417 Büyük Veri ve Açık Veri Analitiği · Aralık 2026
+- **Tasarım:** slayt 1 ile aynı koyu zemin, sağda aynı yeşil ve mavi çizgiler; ana slayt sayısına ve 7 dakikalık süreye girmez.
+- **Savunmaya geçiş:** önce E1 kırılma kartı (1 dakika), sonra sorular (4 dakika); soruya göre ilgili ek slayt açılır.
 
 ## Ek slaytlar (savunma)
 
