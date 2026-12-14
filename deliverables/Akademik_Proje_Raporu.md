@@ -221,7 +221,7 @@ $\delta^{*}$ oranın 1'e ulaştığı δ değeridir; devrilme çarpanı $c^{*}$,
 
 ### 4.7 Boylamsal katman: yakınsama
 
-Her çeyrek için nüfus ağırlıklı kır/kent oranı, Gini ve Theil hesaplanır. Log(oran), HAC (Newey-West) hatalarıyla zamana regrese edilir (pozitif eğim = uçurum daralıyor); 81 il için σ-yakınsama (iller arası SS(log hız)) ve β-yakınsama (Barro ve Sala-i-Martin 1992: $g_i = a + b \ln v_{i,0}$, $b<0$ geride kalanlar hızlı büyüyor) test edilir.
+Her çeyrek için nüfus ağırlıklı kır/kent oranı, Gini ve Theil hesaplanır. Log(oran), HAC (Newey-West) hatalarıyla zamana regrese edilir (pozitif eğim = uçurum daralıyor); iller arasında σ-yakınsama (81 ilde SS(log hız)) ve β-yakınsama (Barro ve Sala-i-Martin 1992: $g_i = a + b \ln v_{i,0}$, $b<0$ geride kalanlar hızlı büyüyor) test edilir. β testi il genel hızında 81 ille, kırsal hızda ise 2019Q1 ve 2026Q3 çeyreklerinin ikisinde de kırsal verisi olan 80 ille yapılır.
 
 ### 4.8 Türkiye köprüsü
 
