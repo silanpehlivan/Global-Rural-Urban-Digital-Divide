@@ -1,0 +1,22 @@
+yontem,olcu,deger,ga95_alt,ga95_ust,anlamli
+Yalnız Türkiye (blok CV),R² (log hız),0.24205477075873938,0.20639963963877786,0.2791415096879305,
+Yalnız Türkiye (blok CV),RMSE (log hız),1.003770120227387,0.9895428241963553,1.0195853704259619,
+Yalnız Türkiye (blok CV),MAE (Mbit/s),42.52711890465533,40.246535201245074,44.909875626208304,
+Yalnız komşu ülkeler,R² (log hız),0.04662939889134465,0.01665937081339965,0.07295849803734365,
+Yalnız komşu ülkeler,RMSE (log hız),1.1257610786915733,1.107916517807996,1.144882331614615,
+Yalnız komşu ülkeler,MAE (Mbit/s),48.849074740915874,45.4418953058226,52.40614351676298,
+"Yalnız komşu ülkeler, önem ağırlıklı",R² (log hız),0.011483252734370897,-0.029571084045673303,0.047444127921560025,
+"Yalnız komşu ülkeler, önem ağırlıklı",RMSE (log hız),1.1463239536032583,1.1291534500034706,1.1649093202636909,
+"Yalnız komşu ülkeler, önem ağırlıklı",MAE (Mbit/s),49.50936200194117,46.551634302546624,52.68098791337696,
+Komşu ülkeler + Türkiye eğitim blokları,R² (log hız),0.23763651022658916,0.20193536042228052,0.27292683515362526,
+Komşu ülkeler + Türkiye eğitim blokları,RMSE (log hız),1.0066914880455184,0.9919513659397069,1.0221891660101938,
+Komşu ülkeler + Türkiye eğitim blokları,MAE (Mbit/s),42.79553790985673,40.48362194464724,45.246532587196015,
+Fark: Yalnız Türkiye (blok CV) − Yalnız komşu ülkeler,R² (log hız),0.19542537186739473,0.1721115116560933,0.2218585874586674,True
+Fark: Yalnız Türkiye (blok CV) − Yalnız komşu ülkeler,RMSE (log hız),-0.12199095846418628,-0.14183416296616155,-0.10548219965244204,True
+Fark: Yalnız Türkiye (blok CV) − Yalnız komşu ülkeler,MAE (Mbit/s),-6.321955836260543,-8.366093190821937,-4.836473949619682,True
+"Fark: Yalnız Türkiye (blok CV) − Yalnız komşu ülkeler, önem ağırlıklı",R² (log hız),0.23057151802436848,0.20735250067511418,0.2536630787070118,True
+"Fark: Yalnız Türkiye (blok CV) − Yalnız komşu ülkeler, önem ağırlıklı",RMSE (log hız),-0.14255383337587135,-0.15852134793420697,-0.12800869356816696,True
+"Fark: Yalnız Türkiye (blok CV) − Yalnız komşu ülkeler, önem ağırlıklı",MAE (Mbit/s),-6.9822430972858385,-8.761757504329063,-5.676692433023437,True
+Fark: Yalnız Türkiye (blok CV) − Komşu ülkeler + Türkiye eğitim blokları,R² (log hız),0.00441826053215022,-0.00042229585146051906,0.009759275472736991,False
+Fark: Yalnız Türkiye (blok CV) − Komşu ülkeler + Türkiye eğitim blokları,RMSE (log hız),-0.0029213678181314595,-0.006454716961661849,0.0002713966660468021,False
+Fark: Yalnız Türkiye (blok CV) − Komşu ülkeler + Türkiye eğitim blokları,MAE (Mbit/s),-0.2684190052014017,-0.4940725203977648,-0.06698422677619831,True

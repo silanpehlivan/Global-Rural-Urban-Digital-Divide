@@ -22,7 +22,9 @@ DEFAULT_PARTITIONS: tuple[str, str] = ("year_quarter", "country_code")
 
 def write_partitioned(df: pd.DataFrame, root: str | Path, partition_cols: Sequence[str] = DEFAULT_PARTITIONS,
                       compression: str = "zstd") -> Path:
-    """Write a pandas DataFrame as a partitioned, license-stamped Parquet dataset (overwrites partitions)."""
+    """Write a pandas DataFrame as a partitioned, license-stamped Parquet dataset (overwrites partitions).
+
+    Rows keep their input order (``preserve_order``), so writing the same frame twice gives byte-identical files."""
     import pyarrow as pa
     import pyarrow.dataset as ds
 
@@ -37,6 +39,7 @@ def write_partitioned(df: pd.DataFrame, root: str | Path, partition_cols: Sequen
     part_schema = pa.schema([table.schema.field(c) for c in partition_cols])
     ds.write_dataset(table, root, format="parquet", partitioning=ds.partitioning(part_schema, flavor="hive"),
                      existing_data_behavior="delete_matching", basename_template="part-{i}.parquet",
+                     preserve_order=True,
                      file_options=ds.ParquetFileFormat().make_write_options(compression=compression))
     (root / "_LICENSE.txt").write_text(NOTICE + "\n", encoding="utf-8")
     log.info("Wrote %d rows -> %s (partitions: %s)", len(df), root, " x ".join(partition_cols))

@@ -354,6 +354,10 @@ with tabs[3]:
         st.dataframe(tr[["il_adi", "tr_ddi", "tr_ddi_rank", "fixed_pop_w_mbps", "fixed_kir_kent_orani", "kor_nokta_nufus_payi",
                          "sabit_genisbant_100", "fiber_payi", "btk_altyapi_endeksi", "lisa", "son_km_darbogazi"]]
                      .sort_values("tr_ddi", ascending=False).round(3), use_container_width=True, height=360)
+    else:
+        st.info("İl sınırları GADM verisinden türetilir ve GADM lisansı yeniden dağıtıma izin vermez; bu yüzden "
+                "`outputs/maps/turkey_provinces_tr_ddi.geojson` depoda yoktur. `make run-sample` bu dosyayı üretince "
+                "sekme açılır.")
 
 # ------------------------------------------------------------------------------------------ 5 models & XAI
 with tabs[4]:

@@ -130,12 +130,17 @@ class LiveOoklaClient:
 
     def fetch_bbox(self, net_type: str, yq: str, bbox: Sequence[float], manifest: DataManifest | None = None,
                    force: bool = False) -> pd.DataFrame:
-        """Raw Ookla rows inside ``bbox`` (centroid test), fetched live or from the ETag-keyed cache."""
+        """Raw Ookla rows inside ``bbox`` (centroid test), fetched live or from the cache.
+
+        The cache is used only when its ``.fetch.json`` records the object's current ETag (and the same bbox, when
+        recorded): a re-published object or another bbox triggers a fresh live read instead of serving stale rows."""
         meta = head_object(net_type, yq)
         data_p, info_p = self._cache_paths(net_type, yq, bbox, meta.etag)
-        if data_p.exists() and info_p.exists() and not force:
+        info = json.loads(info_p.read_text(encoding="utf-8")) if info_p.exists() else {}
+        cache_ok = (data_p.exists() and info.get("etag") == meta.etag
+                    and [float(v) for v in info.get("bbox", bbox)] == [float(v) for v in bbox])
+        if cache_ok and not force:
             raw = pd.read_parquet(data_p)
-            info = json.loads(info_p.read_text(encoding="utf-8"))
             live = False
         else:
             t0 = time.time()
@@ -152,7 +157,7 @@ class LiveOoklaClient:
                                 self.max_attempts, str(err)[:120], wait)
                     time.sleep(wait)
             info = {"fetched_at_utc": utc_now(), "seconds": round(time.time() - t0, 2), "engine": self.engine,
-                    "etag": meta.etag}
+                    "etag": meta.etag, "bbox": [float(v) for v in bbox]}
             data_p.parent.mkdir(parents=True, exist_ok=True)
             raw.to_parquet(data_p, index=False)
             info_p.write_text(json.dumps(info), encoding="utf-8")

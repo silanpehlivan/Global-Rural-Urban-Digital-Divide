@@ -12,6 +12,7 @@
 | Girdiler | nüfus yoğunluğu, ışık/yapılaşma, yol yoğunluğu, kır/kent, yükseklik, eğim + SLX gecikmeleri + eğitim-hücresi hedef gecikmesi | aynı 5 kanal, ~9 km pencere |
 | Doğrulama | %20 uzamsal blok ayrık test + blok tabanlı `foldCol` CV | Spatial Block CV (GroupKFold, H3-res4) |
 | Sürüm / çeyrek | 2026Q3 | 2026Q3 |
+| Kayıtlı model | Kaydedilmez; her koşuda yeniden eğitilir | `outputs/models/cnn_blindspot.pt` (PyTorch `state_dict`) ve `cnn_scaler.npz`; teslim paketinde bulunur, depoda yoktur, `make all` yeniden üretir |
 
 Işık kanalı: GHSL built-up surface 2020 (VIIRS substitute). Yol kanalı: Natural Earth 10m roads (OSM-class major network).
 

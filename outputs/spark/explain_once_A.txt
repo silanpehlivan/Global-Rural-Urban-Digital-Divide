@@ -1,0 +1,52 @@
+== Physical Plan ==
+* HashAggregate (8)
++- Exchange (7)
+   +- * HashAggregate (6)
+      +- * Project (5)
+         +- BatchEvalPython (4)
+            +- * Filter (3)
+               +- * ColumnarToRow (2)
+                  +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [7]: [quadkey#1149, avg_d_kbps#1150L, avg_lat_ms#1152L, tests#1153L, devices#1154L, net_type#1155, year_quarter#1156]
+Batched: true
+Location: InMemoryFileIndex [file:/C:/Users/HP/Desktop/Global-Rural-Urban-Digital-Divide/data/processed/bench/bronze_100pct.parquet]
+PushedFilters: [IsNotNull(avg_d_kbps), IsNotNull(tests), GreaterThan(avg_d_kbps,0), GreaterThan(tests,0)]
+ReadSchema: struct<quadkey:string,avg_d_kbps:bigint,avg_lat_ms:bigint,tests:bigint,devices:bigint,net_type:string,year_quarter:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [7]: [quadkey#1149, avg_d_kbps#1150L, avg_lat_ms#1152L, tests#1153L, devices#1154L, net_type#1155, year_quarter#1156]
+
+(3) Filter [codegen id : 1]
+Input [7]: [quadkey#1149, avg_d_kbps#1150L, avg_lat_ms#1152L, tests#1153L, devices#1154L, net_type#1155, year_quarter#1156]
+Condition : (((isnotnull(avg_d_kbps#1150L) AND isnotnull(tests#1153L)) AND (avg_d_kbps#1150L > 0)) AND (tests#1153L > 0))
+
+(4) BatchEvalPython
+Input [7]: [quadkey#1149, avg_d_kbps#1150L, avg_lat_ms#1152L, tests#1153L, devices#1154L, net_type#1155, year_quarter#1156]
+Arguments: [h3_of_quadkey(quadkey#1149)#1158], [pythonUDF0#1181]
+
+(5) Project [codegen id : 2]
+Output [8]: [quadkey#1149, avg_d_kbps#1150L, avg_lat_ms#1152L, tests#1153L, devices#1154L, net_type#1155, year_quarter#1156, pythonUDF0#1181 AS h3_r7#1159]
+Input [8]: [quadkey#1149, avg_d_kbps#1150L, avg_lat_ms#1152L, tests#1153L, devices#1154L, net_type#1155, year_quarter#1156, pythonUDF0#1181]
+
+(6) HashAggregate [codegen id : 2]
+Input [8]: [quadkey#1149, avg_d_kbps#1150L, avg_lat_ms#1152L, tests#1153L, devices#1154L, net_type#1155, year_quarter#1156, h3_r7#1159]
+Keys [3]: [h3_r7#1159, year_quarter#1156, net_type#1155]
+Functions [5]: [partial_sum(tests#1153L), partial_sum(devices#1154L), partial_count(quadkey#1149), partial_sum((ln((cast(avg_d_kbps#1150L as double) / 1000.0)) * cast(tests#1153L as double))), partial_sum((avg_lat_ms#1152L * tests#1153L))]
+Aggregate Attributes [5]: [sum#1182L, sum#1183L, count#1184L, sum#1185, sum#1186L]
+Results [8]: [h3_r7#1159, year_quarter#1156, net_type#1155, sum#1187L, sum#1188L, count#1189L, sum#1190, sum#1191L]
+
+(7) Exchange
+Input [8]: [h3_r7#1159, year_quarter#1156, net_type#1155, sum#1187L, sum#1188L, count#1189L, sum#1190, sum#1191L]
+Arguments: hashpartitioning(h3_r7#1159, year_quarter#1156, net_type#1155, 200), ENSURE_REQUIREMENTS, [plan_id=4370]
+
+(8) HashAggregate [codegen id : 3]
+Input [8]: [h3_r7#1159, year_quarter#1156, net_type#1155, sum#1187L, sum#1188L, count#1189L, sum#1190, sum#1191L]
+Keys [3]: [h3_r7#1159, year_quarter#1156, net_type#1155]
+Functions [5]: [sum(tests#1153L), sum(devices#1154L), count(quadkey#1149), sum((ln((cast(avg_d_kbps#1150L as double) / 1000.0)) * cast(tests#1153L as double))), sum((avg_lat_ms#1152L * tests#1153L))]
+Aggregate Attributes [5]: [sum(tests#1153L)#1174L, sum(devices#1154L)#1175L, count(quadkey#1149)#1176L, sum((ln((cast(avg_d_kbps#1150L as double) / 1000.0)) * cast(tests#1153L as double)))#1180, sum((avg_lat_ms#1152L * tests#1153L))#1178L]
+Results [8]: [h3_r7#1159, year_quarter#1156, net_type#1155, sum(tests#1153L)#1174L AS tests#1160L, sum(devices#1154L)#1175L AS devices#1161L, count(quadkey#1149)#1176L AS n_tiles#1162L, EXP((sum((ln((cast(avg_d_kbps#1150L as double) / 1000.0)) * cast(tests#1153L as double)))#1180 / cast(sum(tests#1153L)#1174L as double))) AS speed_mbps#1163, (cast(sum((avg_lat_ms#1152L * tests#1153L))#1178L as double) / cast(sum(tests#1153L)#1174L as double)) AS latency_ms#1164]
+
+

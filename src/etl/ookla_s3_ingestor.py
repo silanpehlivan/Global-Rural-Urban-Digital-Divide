@@ -64,15 +64,25 @@ class OoklaS3Ingestor:
         Uses :class:`src.etl.live_s3.LiveOoklaClient` (anonymous S3, predicate push-down, ETag-keyed cache)
         and records rows before/after cleaning in the data manifest.
         """
+        from src.engineering.quality import RULES, gate, gate_context
         from src.etl.live_s3 import LiveOoklaClient
+        from src.utils.license_guard import write_parquet
 
         raw = LiveOoklaClient(self.cache_dir, engine).fetch_bbox(net_type, yq, bbox, manifest, force=force)
-        clean = self.normalize(raw, net_type, yq)
+        # bronze quality gate: rows breaking a "hata" rule go to quarantine instead of the silver layer
+        passed, quarantined, qstats = gate(raw.assign(net_type=net_type, year_quarter=yq),
+                                           {**gate_context(), "bbox": list(bbox)})
+        if len(quarantined):
+            write_parquet(quarantined, Path(self.cache_dir).parents[1] / "processed" / "quarantine"
+                          / f"ookla_{net_type}_{yq}.parquet")
+            log.warning("Ookla %s %s: %d rows quarantined %s", net_type, yq, len(quarantined), qstats["violations"])
+        clean = self.normalize(passed, net_type, yq)
         if manifest is not None:
             e = manifest.entries[f"ookla/{net_type}/{yq}"]
             e.rows_clean = len(clean)
             e.cleaned_share = round(1 - len(clean) / max(len(raw), 1), 6)
             e.extra["cleaning_rule"] = "drop tiles with avg_d_kbps <= 0 or tests <= 0"
+            e.extra["quality_gate"] = {"rules": len(RULES), "quarantined": int(len(quarantined))}
         return clean
 
     @staticmethod

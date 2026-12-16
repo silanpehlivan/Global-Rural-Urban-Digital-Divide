@@ -1,0 +1,6 @@
+varyant,ad,kisa_ad,udf,ayrik,karistirma_bolumu,aqe,olcum,medyan_sn,en_az_sn,en_cok_sn,gorev_sayisi,hizlanma
+A,"Önce: her satıra satır satır Python UDF, 200 karıştırma bölümü, AQE kapalı","satır UDF, 200 bölüm",row,False,200,False,5,36.945,25.484,42.422,217.0,1.0
+B,A + vektörel pandas_udf (Arrow yığınları),+ pandas_udf,pandas,False,200,False,5,21.198,20.758,26.607,217.0,1.7428530993489952
+C,B + 16 karıştırma bölümü (çekirdek sayısı) + AQE açık,"+ 16 bölüm, AQE",pandas,False,16,True,5,30.939,20.036,35.964,49.0,1.1941239212644235
+D,"Sonra: C + H3 yalnız ayrık karolara, yayın (broadcast) birleştirmesiyle","+ ayrık karo, yayın",pandas,True,16,True,5,15.04,14.987,15.441,92.0,2.4564494680851063
+X,"Karşı örnek: B + ayrık karolar, 200 bölüm, AQE kapalı (UDF 200 görevde)","ayrık karo, 200 bölüm",pandas,True,200,False,1,301.43,301.43,301.43,433.0,0.12256576983047474

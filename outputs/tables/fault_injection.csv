@@ -1,0 +1,12 @@
+hata_turu,beklenen_kural,enjekte,beklenen_kuralla_yakalanan,karantinaya_alinan,yakalama_orani
+Negatif indirme hızı,Q07,200,200,200,1.0
+quadkey içinde geçersiz rakam,Q03,200,200,200,1.0
+Kısaltılmış quadkey,Q02,200,200,200,1.0
+Cihaz sayısı > test sayısı,Q12,200,200,200,1.0
+Eksik test sayısı,Q01,200,200,200,1.0
+Kutu dışında karo,Q15,200,200,200,1.0
+Gerçek dışı hız (50 Gbit/s),Q13,200,200,200,1.0
+Geçersiz çeyrek (2031Q5),Q06,200,200,200,1.0
+Yinelenen kayıt,Q04,200,200,200,1.0
+Şema kayması (sütun adı değişti),Şema,20000,20000,20000,1.0
+S3 okuma hatası (2 kez),Yeniden deneme,2,2,0,1.0

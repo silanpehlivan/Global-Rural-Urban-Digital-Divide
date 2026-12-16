@@ -1,6 +1,6 @@
 # Canva Sunum Planı (K4) — İnternet Hızında Kırsal-Kentsel Uçurum
 
-**Biçim:** 8 ana slayt ve bir kapanış sayfası · 7 dakika sunum ve demo + 5 dakika savunma (1 dakika kırılma kartı, 4 dakika soru) · 16:9 · ek slaytlar yalnız savunmada açılır.
+**Biçim:** 11 ana slayt ve bir kapanış sayfası · 7 dakika sunum ve demo + 5 dakika savunma (1 dakika kırılma kartı, 4 dakika soru) · 16:9 · ek slaytlar yalnız savunmada açılır.
 **Görseller:** `deliverables/canva_assets/` (300 DPI PNG). **Sayılar:** tamamı `results/metrics_summary.json` dosyasından otomatik doldurulmuştur (koşu commit'i `{{run.git_commit|raw}}`); slayta elle sayı yazılmaz, bu plandan kopyalanır.
 **Hazırlayan:** Şilan Pehlivan · 23080410017 · BMU1417 Büyük Veri ve Açık Veri Analitiği
 
@@ -22,13 +22,16 @@
 | # | Süre | Birikimli | Başlık (bulgu cümlesi) | Grafik |
 |---|---|---|---|---|
 | 1 | 30 sn | 0:30 | Türkiye'de kırsal internet kentin üçte biri hızında ve uçurum açılıyor. | `01_bolge_h3_sabit_hiz.png` (küçük) |
-| 2 | 45 sn | 1:15 | Kimin hız testi yaptığı rastgele değil: kırsal hücrelerin yalnız {{kf.sel_observed_share_rural|pct1}} kadarı testli. | `09_propensity_dagilimi.png` |
-| 3 | 45 sn | 2:00 | {{ookla.n_tiles|int}} karo ve {{ookla.n_tests|m1}} milyon test nüfusla ağırlıklandırılıp kır ve kent olarak ayrıldı. | `01_bolge_h3_sabit_hiz.png` |
-| 4 | 60 sn | 3:00 | Türkiye'de kırsal hız kentin {{kf.rq1_tr_fixed_ratio_latest|2}} katı; karşılaştırılabilen dört komşunun hepsinden düşük. | `03_ulke_kir_kent_ucurumu_fixed.png` |
-| 5 | 60 sn | 4:00 | Uçurum 2019'dan beri açılıyor: oran {{panel.convergence[country_code=TR,net_type=fixed].ratio_first|2}} düzeyinden {{panel.convergence[country_code=TR,net_type=fixed].ratio_last|2}} düzeyine indi. | `20_panel_kir_kent_orani.png` |
-| 6 | 90 sn | 5:30 | Testsiz kırsal hücreler {{kf.sens_tipping_multiplier|1}} kat hızlı olmadıkça uçurum kapanmıyor. | canlı demo; slaytta `17_duyarlilik_analizi.png`, yedek E9 |
-| 7 | 45 sn | 6:15 | Uçurumun büyüklüğü ölçüm yöntemine bağlı: NDT ile aralık 1'i içeriyor. | `06_bland_altman_iller.png` |
-| 8 | 45 sn | 7:00 | Ölçülmeyen nüfus izlenmeli, yatırım son kilometreye kaymalı. | üç öneri kartı (görsel yok) |
+| 2 | 30 sn | 1:00 | Kimin hız testi yaptığı rastgele değil: kırsal hücrelerin yalnız {{kf.sel_observed_share_rural|pct1}} kadarı testli. | `09_propensity_dagilimi.png` |
+| 3 | 30 sn | 1:30 | {{ookla.n_tiles|int}} karo ve {{ookla.n_tests|m1}} milyon test nüfusla ağırlıklandırılıp kır ve kent olarak ayrıldı. | `01_bolge_h3_sabit_hiz.png` |
+| 4 | 45 sn | 2:15 | Hat tek komutla çalışıyor; {{eng:quality.n_rules|int}} kalite kuralı ve hata enjeksiyonu veriyi güvenceye alıyor. | `00_sistem_mimarisi.png` |
+| 5 | 45 sn | 3:00 | Spark işi {{eng:bench.spark_speedup_A_to_D|1}} kat hızlandı; tek makinede DuckDB ve pandas yine de daha hızlı. | `31_spark_iyilestirme.png`, `30_olcek_merdiveni.png` |
+| 6 | 45 sn | 3:45 | Türkiye'de kırsal hız kentin {{kf.rq1_tr_fixed_ratio_latest|2}} katı; karşılaştırılabilen dört komşunun hepsinden düşük. | `03_ulke_kir_kent_ucurumu_fixed.png` |
+| 7 | 30 sn | 4:15 | Uçurum 2019'dan beri açılıyor: oran {{panel.convergence[country_code=TR,net_type=fixed].ratio_first|2}} düzeyinden {{panel.convergence[country_code=TR,net_type=fixed].ratio_last|2}} düzeyine indi. | `20_panel_kir_kent_orani.png` |
+| 8 | 75 sn | 5:30 | Testsiz kırsal hücreler {{kf.sens_tipping_multiplier|1}} kat hızlı olmadıkça uçurum kapanmıyor. | canlı demo; slaytta `17_duyarlilik_analizi.png`, yedek E9 |
+| 9 | 30 sn | 6:00 | Uçurumun büyüklüğü ölçüm yöntemine bağlı: NDT ile aralık 1'i içeriyor. | `06_bland_altman_iller.png` |
+| 10 | 35 sn | 6:35 | Derin öğrenme ağaç modellerini geçmedi; komşu ülke verisi Türkiye'nin kör noktalarını tahmin etmeye yetmiyor. | `32_dl_mllib_ve_alan_kaymasi.png` |
+| 11 | 25 sn | 7:00 | Ölçülmeyen nüfus izlenmeli, yatırım son kilometreye kaymalı. | üç öneri kartı (görsel yok) |
 | | **420 sn** | **7:00** | | |
 
 ## Ana slaytlar
@@ -49,44 +52,62 @@ Beş parçalı ana fikir ilk 30 saniyede, bu sırayla söylenir. Bulgular veride
 - **Altta küçük harfle:** Şilan Pehlivan · 23080410017 · BMU1417 Büyük Veri ve Açık Veri Analitiği · Aralık 2026
 - **Beş saniye testi:** slaytı birine 5 saniye göster; kime, ne ve ne kadar parçalarını tekrar edebilmeli.
 
-### 2 · Kimin hız testi yaptığı rastgele değil: kırsal hücrelerin yalnız {{kf.sel_observed_share_rural|pct1}} kadarı testli. (45 sn)
+### 2 · Kimin hız testi yaptığı rastgele değil: kırsal hücrelerin yalnız {{kf.sel_observed_share_rural|pct1}} kadarı testli. (30 sn)
 - **Görsel:** `09_propensity_dagilimi.png`
 - **Metin:** Testli hücre payı kırsalda {{kf.sel_observed_share_rural|pct1}}, kentte {{kf.sel_observed_share_urban|pct1}}. **{{kf.blindspot_population|m1}} milyon kişi ({{kf.blindspot_pop_share|pct1}})** hiç sabit test olmayan hücrelerde yaşıyor (SKA 10.2 kapsama sorunu).
 - **Etiket:** testli hücre payı H3-r7, kör nokta nüfusu H3-r8 hücre düzeyinde; Türkiye, sabit ağ, {{run.quarters_cross_section.1|raw}}.
 - **Konuşma:** “Kırsalda internet yavaş” yargısı kendi kendine seçilmiş testlere dayanır; bu yüzden önce kimin ölçüldüğünü ölçtük.
 
-### 3 · {{ookla.n_tiles|int}} karo ve {{ookla.n_tests|m1}} milyon test nüfusla ağırlıklandırılıp kır ve kent olarak ayrıldı. (45 sn)
+### 3 · {{ookla.n_tiles|int}} karo ve {{ookla.n_tests|m1}} milyon test nüfusla ağırlıklandırılıp kır ve kent olarak ayrıldı. (30 sn)
 - **Görsel:** `01_bolge_h3_sabit_hiz.png`
 - **Akış (tek satır):** Ookla karoları `s3://ookla-open-data` kovasından anonim ve push-down ile → M-Lab NDT → WorldPop nüfusu → DEGURBA kır/kent → Uber H3 r7/r8 → {{panel.n_quarters|raw}} çeyreklik panel ({{panel.quarters.0|raw}}–{{panel.quarters.1|raw}}).
 - **Akış kartları ve formül:** Ookla quadkey → H3 r7/r8 → WorldPop nüfus ağırlığı → DEGURBA kır/kent → Empirical Bayes büzülmesi · V̄ = Σ Pᵢ·ṽᵢ / Σ Pᵢ (eski E4'ün içeriği bu slayta taşındı).
 - **Metin:** {{data.n_datasets|raw}} veri seti, {{data.n_live_fetches|raw}} canlı çekim; her biri ETag/SHA-256 ile `results/data_manifest.json` dosyasında.
 - **Kapsam notu (küçük):** örneklem modu: Türkiye ve sekiz komşunun sınır kutusu; küresel sonuç yok.
 
-### 4 · Türkiye'de kırsal hız kentin {{kf.rq1_tr_fixed_ratio_latest|2}} katı; karşılaştırılabilen dört komşunun hepsinden düşük. (60 sn)
+### 4 · Hat tek komutla çalışıyor; {{eng:quality.n_rules|int}} kalite kuralı ve hata enjeksiyonu veriyi güvenceye alıyor. (45 sn)
+- **Görsel:** `00_sistem_mimarisi.png` (tam genişlik).
+- **Metin:** Kalite kapısı {{eng:quality.n_rows|int}} satırı {{eng:quality.n_error_rules|int}} hata ve {{eng:quality.n_warning_rules|int}} uyarı kuralıyla denetledi; karantina oranı {{eng:quality.quarantine_rate|pct1}}. Enjekte edilen {{eng:fault_injection.injected_rows|int}} hatalı satırın {{eng:fault_injection.detected_rows|int}}'ü beklenen kuralla yakalandı, yanlış alarm {{eng:fault_injection.false_positives|int}}; şema kayması durduruldu, iki kez başarısız olan S3 okuması {{eng:fault_injection.s3_retry_attempts|int}}. denemede kurtarıldı. Bronz ve gümüş katman Delta Lake tablosu: Gümüş tabloya MERGE ile yeniden yükleme {{eng:delta.silver_rerun_inserted|int}} satır ekledi, {{eng:delta.silver_rerun_updated|int}} satır güncelledi, yeni sürüm yazmadı.
+- **Etiket:** tek komut `make all`; mühendislik kanıtları `python -m src.engineering` · `outputs/tables/quality_rules.csv`, `fault_injection.csv`, `delta_lakehouse.csv`.
+- **Konuşma:** Kaynak temiz olduğu için kapının çalıştığını hata enjekte ederek kanıtladık.
+
+### 5 · Spark işi {{eng:bench.spark_speedup_A_to_D|1}} kat hızlandı; tek makinede DuckDB ve pandas yine de daha hızlı. (45 sn)
+- **Görsel:** `31_spark_iyilestirme.png` (sol) ve `30_olcek_merdiveni.png` (sağ); savunmada Spark UI planları için `33_spark_ui_once_sonra.png`.
+- **Metin:** {{eng:bench.rows_100|int}} karo satırı (bütün çeyrekler), {{eng:bench.repeat|int}} tekrarın medyanı: A (satır UDF, 200 bölüm) {{eng:bench.spark_opt.A|1}} sn → D (pandas_udf, H3 yalnız ayrık karolarda, yayın birleştirmesi) {{eng:bench.spark_opt.D|1}} sn. Ölçek merdiveni: %1 veride en hızlı pandas, %100 veride DuckDB ({{eng:bench.ladder.duckdb.100|1}} sn); Spark'ın süresi %1'den %100'e {{eng:bench.growth_1_to_100.spark|1}} kat, DuckDB'ninki {{eng:bench.growth_1_to_100.duckdb|1}} kat artıyor.
+- **Etiket:** {{machine:cpu|raw}} · {{machine:logical_cores|int}} mantıksal çekirdek · {{machine:ram_gib|1}} GiB · Spark {{machine:spark|raw}} `local[*]` · `outputs/tables/spark_optimization.csv`, `scale_ladder.csv`.
+- **Konuşma:** Kazanç Python işçilerine giden işi azaltmaktan geliyor; bölüm sayısını azaltmak ve AQE (C) B'ye göre kazanç getirmedi ({{eng:bench.spark_opt.C|1}} sn). Spark'ın avantajı süresinin veriyle daha yavaş artması.
+
+### 6 · Türkiye'de kırsal hız kentin {{kf.rq1_tr_fixed_ratio_latest|2}} katı; karşılaştırılabilen dört komşunun hepsinden düşük. (45 sn)
 - **Görsel:** `03_ulke_kir_kent_ucurumu_fixed.png`
 - **Büyük sayı:** {{kf.rq1_tr_fixed_ratio_latest|2}} [{{kf.rq1_tr_fixed_ratio_ci_low|2}}; {{kf.rq1_tr_fixed_ratio_ci_high|2}}] · kırsal {{kf.rq1_tr_fixed_rural_mbps_latest|0}} / kentsel {{kf.rq1_tr_fixed_urban_mbps_latest|0}} Mbps
 - **Komşular:** {{country_names.AM|raw}} {{csv:rq1_country_rural_urban_gap.csv[country_code=AM,net_type=fixed,year_quarter=@LATEST@].oran|2}} · {{country_names.GR|raw}} {{csv:rq1_country_rural_urban_gap.csv[country_code=GR,net_type=fixed,year_quarter=@LATEST@].oran|2}} · {{country_names.GE|raw}} {{csv:rq1_country_rural_urban_gap.csv[country_code=GE,net_type=fixed,year_quarter=@LATEST@].oran|2}} · {{country_names.IQ|raw}} {{csv:rq1_country_rural_urban_gap.csv[country_code=IQ,net_type=fixed,year_quarter=@LATEST@].oran|2}}
 - **Etiket (oranın altında):** karo düzeyi, nüfus ağırlıklı, EB; GA: H3-r4 blokları üzerinde uzamsal küme bootstrap. Yalnız her sınıfta en az 50 nüfuslu karo ve 5 blok olan komşular gösterilir.
 
-### 5 · Uçurum 2019'dan beri açılıyor: oran {{panel.convergence[country_code=TR,net_type=fixed].ratio_first|2}} düzeyinden {{panel.convergence[country_code=TR,net_type=fixed].ratio_last|2}} düzeyine indi. (60 sn)
+### 7 · Uçurum 2019'dan beri açılıyor: oran {{panel.convergence[country_code=TR,net_type=fixed].ratio_first|2}} düzeyinden {{panel.convergence[country_code=TR,net_type=fixed].ratio_last|2}} düzeyine indi. (30 sn)
 - **Görsel:** `20_panel_kir_kent_orani.png`
 - **Metin:** Oranın eğilimi yılda **{{kf.panel_tr_fixed_ratio_trend_pct_yr|pc1}}** (p {{kf.panel_tr_fixed_trend_p|p}}). Kırsal hız yılda {{kf.panel_tr_fixed_rural_cagr_pct|pc1}}, kentsel hız yılda {{kf.panel_tr_fixed_urban_cagr_pct|pc1}} büyüyor: kent daha hızlı büyüdüğü için mutlak iyileşme göreli uçurumu kapatmıyor.
 - **Etiket:** ülke düzeyi, nüfus ağırlıklı, {{panel.n_quarters|raw}} çeyrek; eğilim log(oran) üzerine HAC (Newey-West) regresyonu.
 
-### 6 · Testsiz kırsal hücreler {{kf.sens_tipping_multiplier|1}} kat hızlı olmadıkça uçurum kapanmıyor. (90 sn, canlı demo)
+### 8 · Testsiz kırsal hücreler {{kf.sens_tipping_multiplier|1}} kat hızlı olmadıkça uçurum kapanmıyor. (75 sn, canlı demo)
 - **Tek soru:** “Testsiz kırsal hücreler ne kadar hızlı olsaydı uçurum kapanırdı?”
 - **Demo yolu:** Streamlit → *Seçim Yanlılığı Laboratuvarı* → δ kaydırıcısını oran 1'e ulaşana kadar sağa çek → yanıt: **{{kf.sens_tipping_multiplier|1}} kat**.
 - **Ekrandaki oranlar:** naif {{kf.sel_naive_ratio|2}} · IPW {{kf.sel_ipw_ratio|2}} · AIPW {{kf.sel_aipw_ratio|2}} · Heckman {{kf.sel_heckman_ratio|2}}
-- **Etiket:** hücre düzeyi, geometrik ortalama; slayt 4'teki {{kf.rq1_tr_fixed_ratio_latest|2}} ile aynı ölçekte değil.
+- **Etiket:** hücre düzeyi, geometrik ortalama; slayt 6'daki {{kf.rq1_tr_fixed_ratio_latest|2}} ile aynı ölçekte değil.
 - **Görsel:** `17_duyarlilik_analizi.png` (δ ve ρ duyarlılığı).
 - **Yedek (demo açılmazsa):** bu slayttaki grafik, ek slayt E9 (`08_secim_yanliligi_duzeltme.png`) ve panelin açılış ekranı için `26_streamlit_inceleme_paneli.png`.
 
-### 7 · Uçurumun büyüklüğü ölçüm yöntemine bağlı: NDT ile aralık 1'i içeriyor. (45 sn)
+### 9 · Uçurumun büyüklüğü ölçüm yöntemine bağlı: NDT ile aralık 1'i içeriyor. (30 sn)
 - **Görsel:** `06_bland_altman_iller.png`
 - **Metin:** Ookla il medyanları NDT'nin {{kf.rq2_ookla_over_ndt_ratio|2}} katı ({{kf.rq2_n_provinces|raw}} il). Aynı ekolojik yöntemle kır/kent oranı Ookla'da **{{kf.rq2_ratio_ookla_ecological|2}}** [{{kf.rq2_ookla_ratio_ci_low|2}}; {{kf.rq2_ookla_ratio_ci_high|2}}], NDT'de **{{kf.rq2_ratio_ndt_ecological|2}}** [{{kf.rq2_ndt_ratio_ci_low|2}}; {{kf.rq2_ndt_ratio_ci_high|2}}]; aralıklar örtüşüyor ve NDT'nin aralığı 1'i içeriyor.
 - **Etiket:** il düzeyi, ekolojik (Goodman) regresyon, {{run.join_quarter|raw}}; bağımsız birim: il.
 
-### 8 · Ölçülmeyen nüfus izlenmeli, yatırım son kilometreye kaymalı. (45 sn)
+### 10 · Derin öğrenme ağaç modellerini geçmedi; komşu ülke verisi Türkiye'nin kör noktalarını tahmin etmeye yetmiyor. (35 sn)
+- **Görsel:** `32_dl_mllib_ve_alan_kaymasi.png`
+- **Metin:** Aynı uzamsal bölmede ({{eng:models.same_split.n_cells|int}} Türkiye H3-r8 hücresi, log hız) R²: CNN {{eng:models.same_split.ci.CNN (derin öğrenme).r2_log.value|2}}, MLlib GBT {{eng:models.same_split.ci.MLlib GBT.r2_log.value|2}}, rastgele orman {{eng:models.same_split.ci.MLlib rastgele orman.r2_log.value|2}}; CNN − GBT farkı {{eng:models.same_split.diff.MLlib GBT.r2_log.value|3}} [{{eng:models.same_split.diff.MLlib GBT.r2_log.low|3}}; {{eng:models.same_split.diff.MLlib GBT.r2_log.high|3}}] sıfırı içeriyor. Türkiye'de R², Türkiye verisiyle (blok CV) {{eng:models.domain_shift.ci.Yalnız Türkiye (blok CV).r2_log.value|3}}, yalnız komşu ülkelerde eğitilen modelle {{eng:models.domain_shift.ci.Yalnız komşu ülkeler.r2_log.value|3}}; önem ağırlıklandırması düzeltmiyor (R² {{eng:models.domain_shift.ci.Yalnız komşu ülkeler, önem ağırlıklı.r2_log.value|3}}).
+- **Etiket:** %95 GA: {{eng:models.same_split.n_blocks|int}} H3-r4 bloğu üzerinde {{eng:models.same_split.bootstrap|int}} tekrarlı blok bootstrap · `outputs/tables/dl_vs_mllib_same_split.csv`, `domain_shift_transfer.csv`.
+- **Konuşma:** Model ölçümün yerini tutmuyor; bu yüzden ilk öneri Türkiye'de ölçümü genişletmek.
+
+### 11 · Ölçülmeyen nüfus izlenmeli, yatırım son kilometreye kaymalı. (25 sn)
 - **Görsel:** yok; üç numaralı öneri kartı (01 Ölçümü genişlet · 02 Yöntemi açıkla · 03 Son kilometreyi hedefle). TR-DDI haritası ek slayt E8'dedir.
 - **Öneri (yorum):** (1) kör nokta nüfus payı ({{kf.blindspot_pop_share|pct1}}) SKA 10.2 izleme setine eklensin; (2) resmî izleme Ookla ve NDT'yi birlikte, nüfus ağırlıklı ve güven aralıklı raporlasın; (3) son kilometre adayı illerde yatırım köy erişim ağına kaysın: {{turkey.last_mile_provinces|raw}}.
 - **Sınırlar:** örneklem modu (Türkiye ve sekiz komşu); NDT il düzeyinde (ekolojik çıkarım); karo ortalaması tekil test değil.
@@ -129,7 +150,7 @@ Beş parçalı ana fikir ilk 30 saniyede, bu sırayla söylenir. Bulgular veride
 
 ### E7 · {{kf.blindspot_population|m1}} milyon kişi hiç ölçülmüyor
 - **Görsel:** `16_kor_nokta_cnn.png` (tam genişlik)
-- **Metin:** Nüfusun {{kf.blindspot_pop_share|pct1}} kadarı testsiz hücrelerde. CNN uzamsal blok CV R² {{kf.cnn_spatial_r2|2}} (rastgele CV {{kf.cnn_random_r2|2}}: sızıntı). MLlib ve CNN farklı çözünürlük ve test düzeninde ölçüldüğü için doğrudan karşılaştırılmaz. Tahminler ölçümün yerine geçmez.
+- **Metin:** Nüfusun {{kf.blindspot_pop_share|pct1}} kadarı testsiz hücrelerde. CNN uzamsal blok CV R² {{kf.cnn_spatial_r2|2}} (rastgele CV {{kf.cnn_random_r2|2}}: sızıntı). Aynı uzamsal bölmede MLlib ile kıyası ana slayt 10'dadır. Tahminler ölçümün yerine geçmez.
 
 ### E8 · TR-DDI son kilometre darboğazını görünür kılıyor
 - **Görsel:** `12_tr_ddi_haritasi.png`

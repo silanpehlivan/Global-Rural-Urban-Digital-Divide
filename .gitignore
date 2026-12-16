@@ -18,6 +18,10 @@ data/raw/
 data/processed/
 data/cache/
 outputs/models/
+# GADM-derived province boundaries: the GADM licence allows no redistribution without permission, so the
+# public repository leaves them out; `make run-sample` writes them and the course package carries them
+outputs/maps/turkey_provinces_tr_ddi.geojson
+outputs/maps/turkiye_dijital_ucurum_panosu.html
 
 # Credentials (BigQuery service accounts etc.)
 *.json.key

@@ -1,0 +1,10 @@
+adim,tablo,surum,eklenen,guncellenen,satir_sayisi,icerik_ozeti,sure_sn
+"1. Bronz: ilk alım (62 nesne, ekleme)",bronz,0,3858348,0,3858348,3cab05c176afff21,4.23
+2. Bronz: aynı nesnelerle yeniden alım,bronz,0,0,0,3858348,3cab05c176afff21,0.4
+3. Gümüş: ilk yükleme (MERGE),gümüş,1,3858348,0,3858348,ed5333023f0c602e,1.39
+4. Gümüş: aynı veriyle yeniden yükleme (MERGE),gümüş,1,0,0,3858348,ed5333023f0c602e,1.4
+"5. Gümüş: düzeltilmiş nesne (100 satır değişti, MERGE)",gümüş,2,0,100,3858348,2ec691779476981c,0.64
+6. Gümüş: özgün değerlere dönüş (MERGE),gümüş,3,0,100,3858348,ed5333023f0c602e,0.63
+7. Zaman yolculuğu: sürüm 2 okundu,gümüş,2,0,0,3858348,2ec691779476981c,0.0
+8. Şema zorlaması: sütun adı değişmiş nesne reddedildi,bronz,0,0,0,3858348,3cab05c176afff21,0.0
+9. Denetim: DuckDB gümüş tablosu (lakehouse adımı),DuckDB,,0,0,3858348,ed5333023f0c602e,0.0

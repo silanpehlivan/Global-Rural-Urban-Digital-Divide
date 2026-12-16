@@ -1,0 +1,252 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "spdx": "http://spdx.org/rdf/terms#"
+  },
+  "@type": [
+    "Dataset",
+    "dcat:Dataset"
+  ],
+  "name": "İnternet Hızında Kırsal-Kentsel Uçurum: H3 hız paneli ve il düzeyi TR-DDI",
+  "description": "Ookla Speedtest açık verisinden türetilmiş, H3 çözünürlük 7 hücrelerinde sabit ve mobil indirme hızı ile 81 il için Türkiye Dijital Uçurum Endeksi. Karolar hücrelere test ağırlıklı geometrik ortalamayla toplulaştırılmıştır; 3 cihazdan az ölçülen hücreler yayımlanmaz.",
+  "inLanguage": "tr",
+  "version": "1.0.0",
+  "dateCreated": "2026-12-15",
+  "dct:issued": "2026-12-15",
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "dct:license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "isAccessibleForFree": true,
+  "url": "https://github.com/silanpehlivan/Global-Rural-Urban-Digital-Divide",
+  "creator": {
+    "@type": "Person",
+    "name": "Şilan Pehlivan"
+  },
+  "keywords": [
+    "dijital uçurum",
+    "kırsal",
+    "kentsel",
+    "internet hızı",
+    "Ookla",
+    "H3",
+    "SKA 9.c",
+    "SKA 10.2"
+  ],
+  "temporalCoverage": "2024-01-01/2026-09-30",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Türkiye ve komşu ülkeler (çalışma kutusu)",
+    "geo": {
+      "@type": "GeoShape",
+      "box": "35.7 25.5 42.3 45.0"
+    }
+  },
+  "measurementTechnique": "Ookla Speedtest karoları (yakınlaştırma 16) → H3 r7, test ağırlıklı log ortalama",
+  "isBasedOn": [
+    {
+      "@type": "Dataset",
+      "name": "AWS Terrain Tiles (terrarium, zoom 7)",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "license": "AWS Terrain Tiles (multi-source, attribution)"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Ookla Open Data (Speedtest Intelligence tiles)",
+      "url": "s3://ookla-open-data/parquet/performance/type=fixed/year=2019/quarter=1/2019-01-01_performance_fixed_tiles.parquet",
+      "license": "CC BY-NC-SA 4.0"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Elektronik Haberleşme Sektörüne İlişkin İl Bazında Yıllık İstatistik Bülteni (2020-2025)",
+      "url": "https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/e708565d-ed2c-4863-a0d0-65c5b1755551.xlsx",
+      "license": "Resmî kamu verisi - kaynak gösterilerek kullanılır"
+    },
+    {
+      "@type": "Dataset",
+      "name": "WorldPop 2020 1 km UN-adjusted",
+      "url": "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2020/ARM/arm_ppp_2020_1km_Aggregated_UNadj.tif",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "conditionsOfAccess": "Ticari olmayan kullanım, aynı lisansla paylaşım (Ookla açık veri lisansı gereği). Gizlilik önlemi: 3 cihazdan az ölçülen hücreler çıkarılmıştır.",
+  "distribution": [
+    {
+      "@type": [
+        "DataDownload",
+        "dcat:Distribution"
+      ],
+      "name": "H3 r7 hız paneli (CSV)",
+      "contentUrl": "h3_r7_hiz_paneli.csv",
+      "dcat:downloadURL": "h3_r7_hiz_paneli.csv",
+      "encodingFormat": "text/csv",
+      "dcat:mediaType": "text/csv",
+      "contentSize": "1715561 B",
+      "dcat:byteSize": 1715561,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "spdx:checksum": {
+        "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+        "spdx:checksumValue": "ec7d1630de96b78d59b7d3b8b11e6459c131780cf32d3146a5eed29f76e50c64"
+      },
+      "description": "32400 satır",
+      "variableMeasured": [
+        {
+          "@type": "PropertyValue",
+          "name": "h3",
+          "description": "H3 hücre kimliği (çözünürlük 7, yaklaşık 5,2 km²)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "country_code",
+          "description": "ISO 3166-1 alfa-2 ülke kodu"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "year_quarter",
+          "description": "Ookla yayın çeyreği (YYYYQn)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "net_type",
+          "description": "Ağ türü: fixed (sabit) ya da mobile (mobil)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "tests",
+          "description": "Hücredeki toplam test sayısı",
+          "unitText": "test"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "devices",
+          "description": "Hücredeki toplam benzersiz cihaz sayısı",
+          "unitText": "cihaz"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "n_tiles",
+          "description": "Hücreye düşen Ookla karosu sayısı",
+          "unitText": "karo"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "speed_mbps",
+          "description": "Test ağırlıklı geometrik ortalama indirme hızı",
+          "unitText": "Mbit/s"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "latency_ms",
+          "description": "Test ağırlıklı ortalama gecikme",
+          "unitText": "ms"
+        }
+      ]
+    },
+    {
+      "@type": [
+        "DataDownload",
+        "dcat:Distribution"
+      ],
+      "name": "81 il TR-DDI tablosu (CSV)",
+      "contentUrl": "tr_il_dijital_ucurum.csv",
+      "dcat:downloadURL": "tr_il_dijital_ucurum.csv",
+      "encodingFormat": "text/csv",
+      "dcat:mediaType": "text/csv",
+      "contentSize": "17686 B",
+      "dcat:byteSize": 17686,
+      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "spdx:checksum": {
+        "spdx:algorithm": "spdx:checksumAlgorithm_sha256",
+        "spdx:checksumValue": "a29df90d9534967517eef7c63786a458272b2abb0b6a24c5c1d68d8a3381be3a"
+      },
+      "description": "81 satır",
+      "variableMeasured": [
+        {
+          "@type": "PropertyValue",
+          "name": "il_kodu",
+          "description": "Plaka kodu"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "il_adi",
+          "description": "İl adı"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "nuts1",
+          "description": "İBBS-1 bölgesi"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "fixed_pop_w_mbps",
+          "description": "Nüfus ağırlıklı sabit indirme hızı",
+          "unitText": "Mbit/s"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "fixed_kirsal_mbps",
+          "description": "Kırsal hücrelerde sabit indirme hızı (medyan)",
+          "unitText": "Mbit/s"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "fixed_kentsel_mbps",
+          "description": "Kentsel hücrelerde sabit indirme hızı (medyan)",
+          "unitText": "Mbit/s"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "fixed_kir_kent_orani",
+          "description": "Sabit hızda kırsal/kentsel oranı",
+          "unitText": "oran"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mobile_pop_w_mbps",
+          "description": "Nüfus ağırlıklı mobil indirme hızı",
+          "unitText": "Mbit/s"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "mobile_kir_kent_orani",
+          "description": "Mobil hızda kırsal/kentsel oranı",
+          "unitText": "oran"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "kor_nokta_nufus_payi",
+          "description": "Hiç test olmayan hücrelerde yaşayan nüfus payı",
+          "unitText": "oran"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "yavas_nufus_payi",
+          "description": "25 Mbit/s altı hücrelerde yaşayan nüfus payı",
+          "unitText": "oran"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "tr_ddi",
+          "description": "Türkiye Dijital Uçurum Endeksi (0–100, yüksek = büyük uçurum)",
+          "unitText": "endeks"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "tr_ddi_rank",
+          "description": "TR-DDI sırası (1 = en büyük uçurum)",
+          "unitText": "sıra"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "lisa",
+          "description": "Yerel Moran (LISA) kümesi"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "son_km_darbogazi",
+          "description": "Altyapı iyi, ölçülen uçurum yüksek (son kilometre darboğazı)"
+        }
+      ]
+    }
+  ]
+}

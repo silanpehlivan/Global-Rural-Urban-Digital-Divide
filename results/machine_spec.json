@@ -1,0 +1,28 @@
+{
+  "recorded_utc": "2026-12-15T08:45:59Z",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+  "physical_cores": 12,
+  "logical_cores": 16,
+  "cpu_max_mhz": 2500.0,
+  "ram_gib": 31.7,
+  "disk_total_gib": 476.0,
+  "disk_free_gib": 53.0,
+  "disk_media": "SSD",
+  "python": "3.13.7",
+  "java": "openjdk version \"17.0.21.1\" 2026-11-17",
+  "spark": "4.2.0",
+  "spark_master": "local[*]",
+  "duckdb": "2.0.1",
+  "pandas": "2.3.3",
+  "numpy": "2.2.6",
+  "torch": "2.10.0+cpu",
+  "gpu_used": false,
+  "_license": {
+    "grudd_license": "CC BY-NC-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Speedtest(R) by Ookla(R) Global Fixed and Mobile Network Performance Maps (Ookla Open Data, CC BY-NC-SA 4.0); Measurement Lab NDT; WorldPop; GADM; Natural Earth; Mapzen/AWS Terrain Tiles",
+    "commercial_use": "prohibited",
+    "share_alike": "required"
+  }
+}

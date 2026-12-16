@@ -1,0 +1,8 @@
+olcu,yontem,medyan_sn,en_buyuk_goreli_hata,ortalama_goreli_hata,grup,kesine_gore_sure
+Hücre sayısı (count distinct),Kesin,0.782,0.0,0.0,62,1.0
+Hücre sayısı (count distinct),"approx_count_distinct, rsd = 0,05",0.289,0.09667889160554197,0.033659980998395796,62,0.3695652173913043
+Hücre sayısı (count distinct),"approx_count_distinct, rsd = 0,01",1.562,0.014688844753392917,0.004222185453802932,62,1.9974424552429668
+Medyan indirme hızı (percentile),Kesin,1.332,0.0,0.0,62,1.0
+Medyan indirme hızı (percentile),"percentile_approx, doğruluk = 100",0.51,0.03147471256728916,0.012382203909308135,62,0.38288288288288286
+Medyan indirme hızı (percentile),"percentile_approx, doğruluk = 1.000",0.541,0.0028616297330308848,0.0014349402450607404,62,0.40615615615615613
+Medyan indirme hızı (percentile),"percentile_approx, doğruluk = 10.000",0.555,0.000545117563687902,0.0001695003690756688,62,0.4166666666666667

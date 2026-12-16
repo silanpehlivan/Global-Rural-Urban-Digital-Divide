@@ -1,3 +1,4 @@
+import pandas as pd
 import pytest
 
 from src.utils import report_fill as rf
@@ -85,6 +86,76 @@ def test_number_captions():
     assert rf.label("HH") == "Yüksek–Yüksek"
 
 
+def test_labels_refs_and_citation_check():
+    text = ("Mimari @REF:mimari@ ve sonuçlar (@REF:sonuc@).\n\n![@SEKIL:mimari@ Akış](a.png)\n\n"
+            "**Tablo @TABLO:sonuc@.** Sonuçlar\n\n**Tablo @TABLO:ek@.** Ek")
+    with pytest.raises(ValueError, match="Tablo 2"):          # Tablo 2 is never cited in the text
+        rf.number_captions(text, require_refs=True)
+    out = rf.number_captions(text + "\n\nAyrıca @REF:ek@.", require_refs=True)
+    assert out.startswith("Mimari Şekil 1 ve sonuçlar (Tablo 1).")
+    assert "![Şekil 1. Akış](a.png)" in out and "**Tablo 2.** Ek" in out and "Ayrıca Tablo 2." in out
+    with pytest.raises(rf.UnresolvedPlaceholder):
+        rf.number_captions("@REF:yok@")
+    with pytest.raises(ValueError, match="Şekil 1"):           # unlabeled figures cannot be cited
+        rf.number_captions("![Harita](a.png)", require_refs=True)
+
+
+def test_ieee_citations():
+    text = ("Giriş [@b] ve [@a, @c, @b, @d].\n\n## Kaynaklar\n\n- [@a] A. Yazar, “A,” 2020.\n"
+            "- [@b] B. Yazar, “B,” 2021.\n- [@c] C.\n- [@d] D.\n\n## Ek A\n\nEk metin [@a].")
+    out = rf.cite_ieee(text)
+    assert out.startswith("Giriş [1] ve [1]–[4].")             # numbered by first appearance, range compacted
+    assert "[1] B. Yazar, “B,” 2021.\n\n[2] A. Yazar, “A,” 2020.\n\n[3] C.\n\n[4] D." in out
+    assert out.rstrip().endswith("Ek metin [2].") and "- [@" not in out
+    assert rf._cite_group([5, 2]) == "[2], [5]"
+    with pytest.raises(rf.UnresolvedPlaceholder):
+        rf.cite_ieee("x [@yok]\n\n- [@a] A.")
+    with pytest.raises(ValueError, match="never cited"):
+        rf.cite_ieee("x [@a]\n\n- [@a] A.\n- [@b] B.")
+
+
+def test_manifest_paths_and_unit_formats(tmp_path):
+    import json
+
+    man = {"datasets": [{"dataset_id": "ookla/fixed/2026Q3", "fetched_at_utc": "2026-12-07T10:41:02Z",
+                         "bytes_source": 3_000_000_000, "rows_raw": 10},
+                        {"dataset_id": "worldpop/TUR", "fetched_at_utc": "2026-11-30T16:00:00Z",
+                         "bytes_source": 500_000_000, "rows_raw": None}]}
+    (tmp_path / "data_manifest.json").write_text(json.dumps(man), encoding="utf-8")
+    t, _ = rf.fill("{{manifest:datasets[dataset_id=ookla/fixed/2026Q3].fetched_at_utc|date}} · "
+                   "{{manifest:totals.bytes_source|gb1}} GB · {{manifest:totals.ookla_objects|int}} · "
+                   "{{manifest:datasets[dataset_id=worldpop/TUR].bytes_source|mb0}} MB", S, results_dir=tmp_path)
+    assert t == "07.12.2026 · 3,5 GB · 1 · 500 MB"
+    with pytest.raises(rf.UnresolvedPlaceholder):
+        rf.fill("{{manifest:datasets[dataset_id=yok].bytes_source|gb1}}", S, results_dir=tmp_path)
+    out = rf.render_tables("<!-- TABLE: manifest | dataset_id,fetched_at_utc,bytes_source | "
+                           "date=fetched_at_utc;trunc=dataset_id:8;int=bytes_source -->", results_dir=tmp_path)
+    assert "| ookla/fi… | 07.12.2026 | 3.000.000.000 |" in out
+    assert rf.format_value({"a": 1.26, "b": 2}, "sum1") == "3,3" and rf.format_value([1, 2], "sum0") == "3"
+    pd.DataFrame({"kural": ["U01", "Q01"], "oran": [0.3339, float("nan")]}).to_csv(tmp_path / "k.csv", index=False)
+    out = rf.render_tables("<!-- TABLE: k.csv | kural,oran | pct=oran -->", tables_dir=tmp_path, tdk=True)
+    assert "| U01 | %33,4 |" in out and "| Q01 | – |" in out
+    pd.DataFrame({"m": ["CNN"], "lo": [0.2412], "hi": [0.2956]}).to_csv(tmp_path / "ci.csv", index=False)
+    out = rf.render_tables("<!-- TABLE: ci.csv | m,ga | nd=3;range=ga:lo:hi -->", tables_dir=tmp_path, tdk=True)
+    assert "| CNN | [0,241; 0,296] |" in out
+
+
+def test_engineering_and_machine_prefixes(tmp_path):
+    import json
+
+    (tmp_path / "engineering_summary.json").write_text(json.dumps(
+        {"quality": {"n_rules": 20, "quarantine_rate": 0.0},
+         "bench": {"ladder": {"spark": {"100": 12.345}}}}), encoding="utf-8")
+    (tmp_path / "machine_spec.json").write_text(json.dumps({"logical_cores": 16, "ram_gib": 31.7}), encoding="utf-8")
+    t, used = rf.fill("{{eng:quality.n_rules|int}} kural, karantina {{eng:quality.quarantine_rate|pct1}}, "
+                      "Spark {{eng:bench.ladder.spark.100|1}} sn, {{machine:logical_cores|int}} çekirdek, "
+                      "{{machine:ram_gib|1}} GiB", S, tdk=True, results_dir=tmp_path)
+    assert t == "20 kural, karantina %0,0, Spark 12,3 sn, 16 çekirdek, 31,7 GiB"
+    assert "eng:quality.n_rules" in used
+    with pytest.raises(rf.UnresolvedPlaceholder):
+        rf.fill("{{eng:quality.yok|int}}", S, results_dir=tmp_path)
+
+
 def test_english_formats_and_tokens():
     assert rf.format_value(0.3092, "en2") == "0.31"
     assert rf.format_value(0.0966, "enpct1") == "9.7%"
@@ -96,3 +167,17 @@ def test_english_formats_and_tokens():
     s = {"run": {"quarters_cross_section": ["2024Q1", "2026Q3"], "join_quarter": "2024Q1",
                  "panel_quarters": ["2019Q1", "2026Q3"]}}
     assert rf.expand_tokens("@CS0@ @LATEST@ @FIRST@", s) == "2024Q1 2026Q3 2019Q1"
+
+
+def test_number_suffixes_follow_the_number_as_read_aloud():
+    from src.utils.report_fill import fix_number_suffixes, tr_last_word, tr_number_word
+    assert [tr_last_word(n) for n in (0, 1, 14, 30, 150, 2019, 2000, 1_000_000)] == \
+        ["sıfır", "bir", "dört", "otuz", "elli", "dokuz", "bin", "milyon"]
+    assert tr_number_word("3.858.348") == "sekiz" and tr_number_word("0,150") == "elli"
+    assert tr_number_word("6.4") == "dört" and tr_number_word("17.00") == "yedi" and tr_number_word("0,05") == "beş"
+    text = ("Tablo 14'de, Şekil 6'de, oran 0,150'tür, 2019'den, %100'a, 1'in, 3'ın, 2'e, 40'ye, "
+            "6.4'deki, 9'üncü, 2'ler, `kod 14'de`, **0,31**'tır ve 21.12.2026'de")
+    fixed, changes = fix_number_suffixes(text)
+    assert fixed == ("Tablo 14'te, Şekil 6'da, oran 0,150'dir, 2019'dan, %100'e, 1'in, 3'ün, 2'ye, 40'a, "
+                     "6.4'teki, 9'uncu, 2'ler, `kod 14'de`, **0,31**'dir ve 21.12.2026'da")
+    assert len(changes) == 12

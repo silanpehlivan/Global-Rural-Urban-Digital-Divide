@@ -1,0 +1,7 @@
+tablo,surum,zaman_utc,islem,eklenen_satir,guncellenen_satir,eklenen_dosya,cikarilan_dosya
+bronz,0,2026-12-15T21:34:36Z,WRITE,3858348,0,62,0
+gümüş,0,2026-12-15T21:34:54Z,WRITE,0,0,0,0
+gümüş,1,2026-12-15T21:34:57Z,MERGE,3858348,0,62,0
+gümüş,2,2026-12-15T21:35:00Z,MERGE,0,100,50,50
+gümüş,3,2026-12-15T21:35:01Z,MERGE,0,100,50,50
+karantina,0,2026-12-15T21:34:54Z,WRITE,0,0,0,0

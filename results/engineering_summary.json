@@ -1,0 +1,711 @@
+{
+  "quality": {
+    "n_rules": 20,
+    "n_error_rules": 15,
+    "n_warning_rules": 5,
+    "n_objects": 62,
+    "n_rows": 3858348,
+    "n_quarantined": 0,
+    "quarantine_rate": 0.0,
+    "n_flagged_warning": 1290539,
+    "single_test_share": 0.3338941951322172,
+    "seconds": 9.27,
+    "rows_per_second": 416197.0
+  },
+  "updated_utc": "2026-12-15T21:54:29Z",
+  "git_revision": "ed637fd-dirty",
+  "fault_injection": {
+    "sample_rows": 20000,
+    "rows_per_fault": 200,
+    "n_fault_types": 11,
+    "n_row_fault_types": 9,
+    "injected_rows": 1800,
+    "detected_rows": 1800,
+    "detection_rate": 1.0,
+    "false_positives": 0,
+    "clean_pool_quarantined": 0,
+    "schema_drift_detected": true,
+    "s3_retry_attempts": 3,
+    "s3_recovered": true
+  },
+  "idempotency": {
+    "silver_rows": 3858348,
+    "silver_build_seconds": 16.9,
+    "first_inserted": 3858348,
+    "rerun_inserted": 0,
+    "rerun_updated": 0,
+    "rerun_same_fingerprint": true,
+    "corrected_rows": 100,
+    "corrected_updated": 100,
+    "corrected_row_count_same": true,
+    "restored_same_fingerprint": true,
+    "append_rows_after_two_loads": 7716696,
+    "parquet_files": 62,
+    "parquet_rewrite_identical": true,
+    "parquet_sha256": "64ef920231d7cf4e53b4986e16c719b35263f59f3c6ad64b80fecd1675e343cd"
+  },
+  "open_data": {
+    "min_devices": 3,
+    "h3_rows": 32400,
+    "h3_rows_before": 76867,
+    "suppressed_rows": 44467,
+    "suppressed_share": 0.5784927211937503,
+    "suppressed_tests_share": 0.03366309361067453,
+    "suppressed_share_rural": 0.7387796663272499,
+    "suppressed_share_urban": 0.2561228888279321,
+    "province_rows": 81,
+    "files": [
+      "h3_r7_hiz_paneli.csv",
+      "tr_il_dijital_ucurum.csv",
+      "metadata.jsonld",
+      "README.md"
+    ],
+    "h3_sha256": "ec7d1630de96b78d59b7d3b8b11e6459c131780cf32d3146a5eed29f76e50c64",
+    "province_sha256": "a29df90d9534967517eef7c63786a458272b2abb0b6a24c5c1d68d8a3381be3a",
+    "h3_bytes": 1715561,
+    "province_bytes": 17686,
+    "quarters": [
+      "2024Q1",
+      "2026Q3"
+    ],
+    "sources": 4
+  },
+  "journal": {
+    "weeks": [
+      "2026-W49",
+      "2026-W50",
+      "2026-W51"
+    ],
+    "n_weeks": 3,
+    "n_commits": 29,
+    "n_experiments": 18,
+    "files": [
+      "GUNLUK.md",
+      "docs\\DENEY_GUNLUGU.md"
+    ]
+  },
+  "bench": {
+    "rows_100": 3858348,
+    "rows_10": 385835,
+    "rows_1": 38583,
+    "repeat": 5,
+    "spark_session_start_s": 10.0,
+    "ladder": {
+      "pandas": {
+        "1": 0.145,
+        "10": 0.884,
+        "100": 4.55
+      },
+      "duckdb": {
+        "1": 0.217,
+        "10": 0.673,
+        "100": 2.649
+      },
+      "spark": {
+        "1": 3.129,
+        "10": 4.551,
+        "100": 17.847
+      }
+    },
+    "ladder_rows_per_s_100": {
+      "pandas": 847988.5714285715,
+      "duckdb": 1456530.0113250283,
+      "spark": 216190.2840813582
+    },
+    "growth_1_to_100": {
+      "pandas": 31.379310344827587,
+      "duckdb": 12.2073732718894,
+      "spark": 5.703739213806328
+    },
+    "fastest_100": "duckdb",
+    "fastest_1": "pandas",
+    "spark_opt": {
+      "A": 36.945,
+      "B": 21.198,
+      "C": 30.939,
+      "D": 15.04,
+      "X": 301.43
+    },
+    "spark_speedup_A_to_D": 2.4564494680851063,
+    "spark_speedup_A_to_B": 1.7428530993489952,
+    "spark_tasks_per_run": {
+      "A": 217.0,
+      "B": 217.0,
+      "C": 49.0,
+      "D": 92.0,
+      "X": 433.0
+    },
+    "checks": {
+      "pandas_vs_duckdb": {
+        "rows_a": 1068267,
+        "rows_b": 1068267,
+        "unmatched": 0,
+        "max_rel_diff_speed": 2.8360634500291093e-15,
+        "tests_equal": true
+      },
+      "pandas_vs_spark": {
+        "rows_a": 1068267,
+        "rows_b": 1068267,
+        "unmatched": 0,
+        "max_rel_diff_speed": 2.8360634500291093e-15,
+        "tests_equal": true
+      },
+      "variant_A_vs_pandas": {
+        "rows_a": 1068267,
+        "rows_b": 1068267,
+        "unmatched": 0,
+        "max_rel_diff_speed": 2.8360634500291093e-15,
+        "tests_equal": true
+      },
+      "variant_B_vs_pandas": {
+        "rows_a": 1068267,
+        "rows_b": 1068267,
+        "unmatched": 0,
+        "max_rel_diff_speed": 2.8360634500291093e-15,
+        "tests_equal": true
+      },
+      "variant_C_vs_pandas": {
+        "rows_a": 1068267,
+        "rows_b": 1068267,
+        "unmatched": 0,
+        "max_rel_diff_speed": 2.8360634500291093e-15,
+        "tests_equal": true
+      },
+      "variant_D_vs_pandas": {
+        "rows_a": 1068267,
+        "rows_b": 1068267,
+        "unmatched": 0,
+        "max_rel_diff_speed": 2.8360634500291093e-15,
+        "tests_equal": true
+      },
+      "variant_X_vs_pandas": {
+        "rows_a": 1068267,
+        "rows_b": 1068267,
+        "unmatched": 0,
+        "max_rel_diff_speed": 2.8360634500291093e-15,
+        "tests_equal": true
+      }
+    },
+    "exact_vs_approx": [
+      {
+        "olcu": "Hücre sayısı (count distinct)",
+        "yontem": "Kesin",
+        "medyan_sn": 0.782,
+        "en_buyuk_goreli_hata": 0.0,
+        "ortalama_goreli_hata": 0.0,
+        "grup": 62,
+        "kesine_gore_sure": 1.0
+      },
+      {
+        "olcu": "Hücre sayısı (count distinct)",
+        "yontem": "approx_count_distinct, rsd = 0,05",
+        "medyan_sn": 0.289,
+        "en_buyuk_goreli_hata": 0.09667889160554197,
+        "ortalama_goreli_hata": 0.033659980998395796,
+        "grup": 62,
+        "kesine_gore_sure": 0.3695652173913043
+      },
+      {
+        "olcu": "Hücre sayısı (count distinct)",
+        "yontem": "approx_count_distinct, rsd = 0,01",
+        "medyan_sn": 1.562,
+        "en_buyuk_goreli_hata": 0.014688844753392917,
+        "ortalama_goreli_hata": 0.004222185453802932,
+        "grup": 62,
+        "kesine_gore_sure": 1.9974424552429668
+      },
+      {
+        "olcu": "Medyan indirme hızı (percentile)",
+        "yontem": "Kesin",
+        "medyan_sn": 1.332,
+        "en_buyuk_goreli_hata": 0.0,
+        "ortalama_goreli_hata": 0.0,
+        "grup": 62,
+        "kesine_gore_sure": 1.0
+      },
+      {
+        "olcu": "Medyan indirme hızı (percentile)",
+        "yontem": "percentile_approx, doğruluk = 100",
+        "medyan_sn": 0.51,
+        "en_buyuk_goreli_hata": 0.03147471256728916,
+        "ortalama_goreli_hata": 0.012382203909308135,
+        "grup": 62,
+        "kesine_gore_sure": 0.38288288288288286
+      },
+      {
+        "olcu": "Medyan indirme hızı (percentile)",
+        "yontem": "percentile_approx, doğruluk = 1.000",
+        "medyan_sn": 0.541,
+        "en_buyuk_goreli_hata": 0.0028616297330308848,
+        "ortalama_goreli_hata": 0.0014349402450607404,
+        "grup": 62,
+        "kesine_gore_sure": 0.40615615615615613
+      },
+      {
+        "olcu": "Medyan indirme hızı (percentile)",
+        "yontem": "percentile_approx, doğruluk = 10.000",
+        "medyan_sn": 0.555,
+        "en_buyuk_goreli_hata": 0.000545117563687902,
+        "ortalama_goreli_hata": 0.0001695003690756688,
+        "grup": 62,
+        "kesine_gore_sure": 0.4166666666666667
+      }
+    ],
+    "spark_ui": {
+      "screenshots": [
+        "27_spark_ui_plan_once.png",
+        "28_spark_ui_plan_sonra.png",
+        "29_spark_ui_isler.png"
+      ],
+      "sql_executions": 73,
+      "plan_A_ms": 34070,
+      "plan_D_ms": 15045
+    }
+  },
+  "models": {
+    "same_split": {
+      "n_cells": 35497,
+      "n_blocks": 474,
+      "folds": 5,
+      "bootstrap": 1000,
+      "features": [
+        "pop_merkez",
+        "pop_3x3",
+        "pop_9x9",
+        "pop_9x9_ss",
+        "ntl_merkez",
+        "ntl_3x3",
+        "ntl_9x9",
+        "ntl_9x9_ss",
+        "road_merkez",
+        "road_3x3",
+        "road_9x9",
+        "road_9x9_ss",
+        "elev_merkez",
+        "elev_3x3",
+        "elev_9x9",
+        "elev_9x9_ss",
+        "slope_merkez",
+        "slope_3x3",
+        "slope_9x9",
+        "slope_9x9_ss"
+      ],
+      "n_features": 20,
+      "params": {
+        "GBT": {
+          "maxDepth": 3,
+          "maxIter": 80
+        },
+        "RF": {
+          "numTrees": 120,
+          "maxDepth": 10
+        }
+      },
+      "fit_seconds": 277.1,
+      "split_check": {
+        "n_test": [
+          7100,
+          7100,
+          7099,
+          7099,
+          7099
+        ],
+        "n_test_stored": [
+          7100,
+          7100,
+          7099,
+          7099,
+          7099
+        ],
+        "max_abs_r2_diff": 0.0
+      },
+      "point": {
+        "CNN (derin öğrenme)": {
+          "r2_log": 0.2681971889336374,
+          "rmse_log": 1.0711446389218897,
+          "mae_mbps": 64.77787148507888
+        },
+        "MLlib GBT": {
+          "r2_log": 0.26245360616445523,
+          "rmse_log": 1.0753398835140862,
+          "mae_mbps": 65.11468333576276
+        },
+        "MLlib rastgele orman": {
+          "r2_log": 0.27810365698365647,
+          "rmse_log": 1.0638698536412055,
+          "mae_mbps": 64.47440884182544
+        },
+        "Ortalama (taban çizgisi)": {
+          "r2_log": -0.08852744160012804,
+          "rmse_log": 1.3063837595819752,
+          "mae_mbps": 80.6543460228335
+        }
+      },
+      "ci": {
+        "CNN (derin öğrenme)": {
+          "r2_log": {
+            "value": 0.2681971889336374,
+            "low": 0.22386865625638447,
+            "high": 0.30727570847516295
+          },
+          "rmse_log": {
+            "value": 1.0711446389218897,
+            "low": 1.0499190853785025,
+            "high": 1.0902005094948717
+          },
+          "mae_mbps": {
+            "value": 64.77787148507888,
+            "low": 61.0032123930061,
+            "high": 68.78163795449197
+          }
+        },
+        "MLlib GBT": {
+          "r2_log": {
+            "value": 0.26245360616445523,
+            "low": 0.21912952997116125,
+            "high": 0.300985267934652
+          },
+          "rmse_log": {
+            "value": 1.0753398835140862,
+            "low": 1.055543545556731,
+            "high": 1.094726413882159
+          },
+          "mae_mbps": {
+            "value": 65.11468333576276,
+            "low": 61.19924705839289,
+            "high": 69.22867055842607
+          }
+        },
+        "MLlib rastgele orman": {
+          "r2_log": {
+            "value": 0.27810365698365647,
+            "low": 0.23430671013174892,
+            "high": 0.31832030786443094
+          },
+          "rmse_log": {
+            "value": 1.0638698536412055,
+            "low": 1.0428074059072996,
+            "high": 1.0843967880147216
+          },
+          "mae_mbps": {
+            "value": 64.47440884182544,
+            "low": 60.619110766333975,
+            "high": 68.53784430672049
+          }
+        },
+        "Ortalama (taban çizgisi)": {
+          "r2_log": {
+            "value": -0.08852744160012804,
+            "low": -0.14175808889091565,
+            "high": -0.04793223172344526
+          },
+          "rmse_log": {
+            "value": 1.3063837595819752,
+            "low": 1.2862425626209206,
+            "high": 1.328546495684351
+          },
+          "mae_mbps": {
+            "value": 80.6543460228335,
+            "low": 75.22112055444008,
+            "high": 86.61311604435623
+          }
+        }
+      },
+      "diff": {
+        "MLlib GBT": {
+          "r2_log": {
+            "value": 0.005743582769182187,
+            "low": -0.0029582636707112,
+            "high": 0.014523723050598493
+          },
+          "rmse_log": {
+            "value": -0.004195244592196445,
+            "low": -0.01058538477180696,
+            "high": 0.002140000928432604
+          },
+          "mae_mbps": {
+            "value": -0.33681185068388686,
+            "low": -0.9932385051826568,
+            "high": 0.32377313063178687
+          }
+        },
+        "MLlib rastgele orman": {
+          "r2_log": {
+            "value": -0.009906468050019046,
+            "low": -0.018811982709198524,
+            "high": -0.0013716150437097787
+          },
+          "rmse_log": {
+            "value": 0.0072747852806842594,
+            "low": 0.001020111229736731,
+            "high": 0.013629413297334894
+          },
+          "mae_mbps": {
+            "value": 0.3034626432534395,
+            "low": -0.2936035346442461,
+            "high": 0.9538007259772431
+          }
+        },
+        "Ortalama (taban çizgisi)": {
+          "r2_log": {
+            "value": 0.35672463053376546,
+            "low": 0.32600252990494194,
+            "high": 0.3910652272611681
+          },
+          "rmse_log": {
+            "value": -0.23523912066008545,
+            "low": -0.2582097336464884,
+            "high": -0.21291877961339337
+          },
+          "mae_mbps": {
+            "value": -15.876474537754618,
+            "low": -19.033485618295845,
+            "high": -13.106636388231497
+          }
+        }
+      }
+    },
+    "inference": {
+      "rows": 280142,
+      "missing": 0,
+      "partitions": 32,
+      "repeat": 3,
+      "broadcast_mb": 37.1,
+      "single_median_s": 10.131669700000202,
+      "spark_median_s": 59.380282300000545,
+      "spark_first_s": 60.59529720000137,
+      "max_abs_diff_spark": 2.384185791015625e-07,
+      "max_abs_diff_single": 0.0,
+      "torch_threads_single": 12
+    },
+    "domain_shift": {
+      "quarter": "2026Q3",
+      "n_source": 4118,
+      "n_target": 18131,
+      "n_source_countries": 7,
+      "n_target_blocks": 476,
+      "domain_auc": 0.8286773564653274,
+      "importance_ess": 805.4707720617724,
+      "importance_ess_share": 0.19559756485230026,
+      "max_psi_feature": "yükselti (km)",
+      "max_psi": 0.27040645331991336,
+      "target_shift_smd": 0.0437528043046142,
+      "target_shift_psi": 0.12744569806113695,
+      "fit_seconds": 482.0,
+      "params": {
+        "maxDepth": 3,
+        "maxIter": 80
+      },
+      "ci": {
+        "Yalnız Türkiye (blok CV)": {
+          "r2_log": {
+            "value": 0.24205477075873938,
+            "low": 0.20639963963877786,
+            "high": 0.2791415096879305
+          },
+          "rmse_log": {
+            "value": 1.003770120227387,
+            "low": 0.9895428241963553,
+            "high": 1.0195853704259619
+          },
+          "mae_mbps": {
+            "value": 42.52711890465533,
+            "low": 40.246535201245074,
+            "high": 44.909875626208304
+          }
+        },
+        "Yalnız komşu ülkeler": {
+          "r2_log": {
+            "value": 0.04662939889134465,
+            "low": 0.01665937081339965,
+            "high": 0.07295849803734365
+          },
+          "rmse_log": {
+            "value": 1.1257610786915733,
+            "low": 1.107916517807996,
+            "high": 1.144882331614615
+          },
+          "mae_mbps": {
+            "value": 48.849074740915874,
+            "low": 45.4418953058226,
+            "high": 52.40614351676298
+          }
+        },
+        "Yalnız komşu ülkeler, önem ağırlıklı": {
+          "r2_log": {
+            "value": 0.011483252734370897,
+            "low": -0.029571084045673303,
+            "high": 0.047444127921560025
+          },
+          "rmse_log": {
+            "value": 1.1463239536032583,
+            "low": 1.1291534500034706,
+            "high": 1.1649093202636909
+          },
+          "mae_mbps": {
+            "value": 49.50936200194117,
+            "low": 46.551634302546624,
+            "high": 52.68098791337696
+          }
+        },
+        "Komşu ülkeler + Türkiye eğitim blokları": {
+          "r2_log": {
+            "value": 0.23763651022658916,
+            "low": 0.20193536042228052,
+            "high": 0.27292683515362526
+          },
+          "rmse_log": {
+            "value": 1.0066914880455184,
+            "low": 0.9919513659397069,
+            "high": 1.0221891660101938
+          },
+          "mae_mbps": {
+            "value": 42.79553790985673,
+            "low": 40.48362194464724,
+            "high": 45.246532587196015
+          }
+        }
+      },
+      "diff": {
+        "Yalnız komşu ülkeler": {
+          "r2_log": {
+            "value": 0.19542537186739473,
+            "low": 0.1721115116560933,
+            "high": 0.2218585874586674
+          },
+          "rmse_log": {
+            "value": -0.12199095846418628,
+            "low": -0.14183416296616155,
+            "high": -0.10548219965244204
+          },
+          "mae_mbps": {
+            "value": -6.321955836260543,
+            "low": -8.366093190821937,
+            "high": -4.836473949619682
+          }
+        },
+        "Yalnız komşu ülkeler, önem ağırlıklı": {
+          "r2_log": {
+            "value": 0.23057151802436848,
+            "low": 0.20735250067511418,
+            "high": 0.2536630787070118
+          },
+          "rmse_log": {
+            "value": -0.14255383337587135,
+            "low": -0.15852134793420697,
+            "high": -0.12800869356816696
+          },
+          "mae_mbps": {
+            "value": -6.9822430972858385,
+            "low": -8.761757504329063,
+            "high": -5.676692433023437
+          }
+        },
+        "Komşu ülkeler + Türkiye eğitim blokları": {
+          "r2_log": {
+            "value": 0.00441826053215022,
+            "low": -0.00042229585146051906,
+            "high": 0.009759275472736991
+          },
+          "rmse_log": {
+            "value": -0.0029213678181314595,
+            "low": -0.006454716961661849,
+            "high": 0.0002713966660468021
+          },
+          "mae_mbps": {
+            "value": -0.2684190052014017,
+            "low": -0.4940725203977648,
+            "high": -0.06698422677619831
+          }
+        }
+      }
+    }
+  },
+  "timings_s": {
+    "models": 997.9,
+    "architecture": 1.2,
+    "checksums": 0.7,
+    "machine": 6.1,
+    "quality": 9.7,
+    "faults": 1.8,
+    "lakehouse": 42.8,
+    "journal": 0.2,
+    "delta": 31.6
+  },
+  "raw_data": {
+    "n_files": 261,
+    "total_bytes": 336926589,
+    "by_folder": {
+      "boundaries": 1,
+      "ghsl": 1,
+      "mlab": 88,
+      "ookla/fixed": 62,
+      "ookla/mobile": 62,
+      "roads": 1,
+      "terrain": 32,
+      "turkey": 4,
+      "worldpop": 10
+    },
+    "ookla_parquet_files": 62,
+    "ookla_parquet_rows": 3858348,
+    "ookla_source_objects": 62,
+    "ookla_source_bytes": 15684184784,
+    "ookla_source_rows_bbox": 3858348,
+    "file": "results/raw_data_sha256.csv"
+  },
+  "delta": {
+    "deltalake_version": "1.7.0",
+    "bronze_table": "data/processed/delta/bronze_ookla",
+    "silver_table": "data/processed/delta/silver_ookla",
+    "quarantine_table": "data/processed/delta/quarantine_ookla",
+    "partition_columns": [
+      "net_type",
+      "year_quarter"
+    ],
+    "lineage_columns": [
+      "_source_object",
+      "_source_sha256",
+      "_s3_etag",
+      "_fetched_at_utc",
+      "_ingested_at_utc"
+    ],
+    "bronze_objects": 62,
+    "bronze_rows": 3858348,
+    "bronze_files": 62,
+    "bronze_version": 0,
+    "bronze_ingest_seconds": 4.23,
+    "bronze_rerun_added": 0,
+    "bronze_rerun_skipped_objects": 62,
+    "bronze_rerun_new_version": false,
+    "quarantine_rows": 0,
+    "silver_build_seconds": 17.2,
+    "silver_rows": 3858348,
+    "silver_first_inserted": 3858348,
+    "silver_first_merge_seconds": 1.39,
+    "silver_rerun_inserted": 0,
+    "silver_rerun_updated": 0,
+    "silver_rerun_new_version": false,
+    "silver_rerun_same_fingerprint": true,
+    "silver_rerun_merge_seconds": 1.4,
+    "corrected_rows": 100,
+    "corrected_updated": 100,
+    "corrected_files_rewritten": 50,
+    "corrected_row_count_same": true,
+    "restored_updated": 100,
+    "restored_same_fingerprint": true,
+    "time_travel_version": 2,
+    "time_travel_ok": true,
+    "schema_drift_refused": true,
+    "schema_drift_error": "SchemaMismatchError",
+    "silver_latest_version": 3,
+    "silver_versions": 4,
+    "silver_equals_duckdb": true
+  },
+  "_license": {
+    "grudd_license": "CC BY-NC-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "attribution": "Speedtest(R) by Ookla(R) Global Fixed and Mobile Network Performance Maps (Ookla Open Data, CC BY-NC-SA 4.0); Measurement Lab NDT; WorldPop; GADM; Natural Earth; Mapzen/AWS Terrain Tiles",
+    "commercial_use": "prohibited",
+    "share_alike": "required"
+  }
+}

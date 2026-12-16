@@ -1,0 +1,21 @@
+kural,tanim,onem,kontrol_edilen,ihlal,ihlal_orani
+Q01,Zorunlu alanlarda boş değer yok,hata,3858348,0,0.0
+Q02,quadkey 16 haneli (yakınlaştırma düzeyi 16),hata,3858348,0,0.0
+Q03,quadkey yalnız 0–3 rakamlarından oluşur,hata,3858348,0,0.0
+Q04,"Anahtar tekil (ağ türü, çeyrek, quadkey)",hata,3858348,0,0.0
+Q05,Ağ türü sabit ya da mobil,hata,3858348,0,0.0
+Q06,Çeyrek biçimi YYYYQn ve 2019Q1–2026Q3 aralığında,hata,3858348,0,0.0
+Q07,İndirme hızı pozitif,hata,3858348,0,0.0
+Q08,Yükleme hızı negatif değil,hata,3858348,0,0.0
+Q09,Gecikme negatif değil,hata,3858348,0,0.0
+Q10,Test sayısı en az 1,hata,3858348,0,0.0
+Q11,Cihaz sayısı en az 1,hata,3858348,0,0.0
+Q12,Cihaz sayısı test sayısını aşmaz,hata,3858348,0,0.0
+Q13,İndirme hızı 10 Gbit/s fiziksel üst sınırının altında,hata,3858348,0,0.0
+Q14,Gecikme 10.000 ms üst sınırının altında,hata,3858348,0,0.0
+Q15,Karo merkezi çalışma kutusunun içinde,hata,3858348,0,0.0
+U01,"Tek testli karo (güvenilirlik düşük, EB ile büzülür)",uyarı,3858348,1288280,0.3338941951322172
+U02,İndirme hızı 256 kbit/s altında (genişbant altı),uyarı,3858348,14796,0.003834801837470337
+U03,İndirme hızı 1 Gbit/s üstünde (doğrulanmalı),uyarı,3858348,817,0.00021174865512390276
+U04,Gecikme 0 ms (yuvarlama ya da yerel sunucu),uyarı,3858348,192,4.9762229845519376e-05
+U05,Gecikme 2.000 ms üstünde,uyarı,3858348,237,6.142525246556298e-05

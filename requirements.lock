@@ -8,6 +8,7 @@ affine==3.0.1
 altair==5.5.0
 anyio==4.11.0
 appnope==1.0.0 ; sys_platform == 'darwin'
+arro3-core==0.9.1
 asttokens==3.0.0
 attrs==25.4.0
 beautifulsoup4==4.14.2
@@ -29,6 +30,8 @@ db-dtypes==1.9.0
 debugpy==1.8.14
 decorator==5.2.1
 defusedxml==0.7.1
+deltalake==1.7.0
+deprecated==3.0.1
 duckdb==2.0.1
 executing==2.2.1
 fastjsonschema==2.21.2

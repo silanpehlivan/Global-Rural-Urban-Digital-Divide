@@ -194,7 +194,7 @@ Dönen `ETag`, `results/data_manifest.json` içindeki kayıtla aynı olmalıdır
 | Kaynak | Kapsam | Erişim | Lisans |
 |---|---|---|---|
 | **Ookla Open Data** | Sabit ve mobil hız testi karoları (Parquet, zoom-16 quadkey), 2019Q1–{{run.quarters_cross_section.1|raw}} | Anonim S3 (`s3://ookla-open-data`) | **CC BY-NC-SA 4.0** |
-| **M-Lab NDT** | ndt7 indirme ölçümleri | BigQuery (`measurement-lab.ndt.unified_downloads`) veya anahtarsız Statistics API | Açık veri (atıf) |
+| **M-Lab NDT** | ndt7 indirme ölçümleri | BigQuery (`measurement-lab.ndt.unified_downloads`) veya anahtarsız Statistics API | CC0 1.0 (atıf istenir) |
 | **WorldPop** | 1 km nüfus 2020 (BM tahminlerine uyarlanmış) | Ülke rasterleri | CC BY 4.0 |
 | **GHSL** | Yapılaşma yüzeyi 2020 (VIIRS yerine) | JRC | CC BY 4.0 |
 | **Natural Earth** | Yol ağı, ülke sınırları | naciscdn | Kamu malı |
@@ -206,13 +206,13 @@ Lisans kırılmasının ayrıntısı: [docs/DATASHEET.md §7](docs/DATASHEET.md#
 
 ## Kurulum ve çalıştırma
 
-Gereksinimler: Python 3.11+, Java 17/21 (PySpark), ~3 GB disk.
+Gereksinimler: Python 3.13 (sonuçların üretildiği sürüm), Java 17 (PySpark), ~3 GB disk. Sürümler `requirements.lock` dosyasında sabitlenmiştir.
 
 ```powershell
 git clone https://github.com/silanpehlivan/Global-Rural-Urban-Digital-Divide.git
 cd Global-Rural-Urban-Digital-Divide
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m pip install -r requirements.lock
 ```
 
 <details>
@@ -225,12 +225,14 @@ python -m venv .venv
 .venv\Scripts\python.exe -m pytest -q -m live                           # yalnızca canlı S3 testi
 .venv\Scripts\python.exe -m src.pipeline --mode sample --quick          # 15-20 dk duman testi (tüm adımlar)
 .venv\Scripts\python.exe -m src.pipeline --mode sample                  # tam canlı çalışma (~2 sa)
+.venv\Scripts\python.exe -m src.engineering                           # mühendislik kanıtları (önbellekteki veriyle, ağsız)
+.venv\Scripts\python.exe -m src.engineering --steps verify            # ham verinin SHA-256 doğrulaması
 .venv\Scripts\python.exe -m streamlit run app/dashboard.py              # inceleme paneli
 .venv\Scripts\python.exe scripts\build_deliverables.py                  # README, rehber, rapor, DATASHEET, MODEL_CARD (+ .docx)
 .venv\Scripts\python.exe -m src.pipeline --mode full --dry-run          # küresel küme planı
 ```
 
-`make` bulunan sistemlerde: `make setup | test | test-live | quick | run-sample | dashboard | build-deliverables | license-audit`.
+`make` bulunan sistemlerde: `make setup | test | test-live | quick | run-sample | engineering | verify-data | dashboard | build-deliverables | license-audit | package`; hepsi birden `make all`.
 
 </details>
 
@@ -251,7 +253,7 @@ python -m venv .venv
 | `config/` | Pipeline, Spark ve Türkiye kaynak ayarları |
 | `results/` | `metrics_summary.json`, `data_manifest.json` |
 | `outputs/` | Tablolar, şekiller, haritalar |
-| `docs/` | DATASHEET, MODEL_CARD ve tüm şablonlar |
+| `docs/` | DATASHEET, MODEL_CARD, proje önerisi, plan ve risk belgesi ve tüm şablonlar |
 | `deliverables/` | Akademik rapor, Canva sunum planı ve görselleri |
 | `notebooks/` | Çalıştırılmış 3 analiz defteri |
 | `tests/` | pytest testleri |
@@ -267,6 +269,7 @@ python -m venv .venv
 | `src/models/mllib_regressor.py` | GBT/RF, blok `foldCol` CV, blok-tutarlı hedef gecikmesi |
 | `src/models/cnn_blindspot.py` · `xai.py` | CNN + uzamsal blok CV; TreeSHAP, Saliency, Grad-CAM, hata dilimleri |
 | `src/turkey_bridge/*` | 81 il, BTK ayrıştırıcı, TR-DDI, Spearman/Pearson, Moran's I, LISA, son-km |
+| `src/engineering/delta_lake.py` · `lakehouse.py` | Delta Lake bronz, gümüş ve karantina tabloları (MERGE, sürüm günlüğü, zaman yolculuğu, şema zorlaması); denetim için DuckDB gümüş tablosu |
 | `src/utils/metrics_summary.py` · `report_fill.py` | Tek doğruluk kaynağı ve şablon doldurucu |
 | `app/dashboard.py` | Streamlit inceleme paneli (5 sekme, `AppTest` ile test edilir) |
 
@@ -276,11 +279,15 @@ python -m venv .venv
 
 | Yol | İçerik |
 |---|---|
-| [`deliverables/Akademik_Proje_Raporu.md`](deliverables/Akademik_Proje_Raporu.md) · `.docx` | Akademik proje raporu |
-| [`deliverables/Canva_Sunum_Plani.md`](deliverables/Canva_Sunum_Plani.md) · `canva_assets/` | Sunum planı (8 ana slayt, ek slaytlar ve kapanış sayfası) ve 300 DPI görseller |
+| [`deliverables/Akademik_Proje_Raporu.md`](deliverables/Akademik_Proje_Raporu.md) · [`BMU1417_23080410017_92_Rapor.docx`](deliverables/BMU1417_23080410017_92_Rapor.docx) | Akademik proje raporu (Word sürümü hocanın rapor şablonunda) |
+| [`deliverables/Canva_Sunum_Plani.md`](deliverables/Canva_Sunum_Plani.md) · `canva_assets/` | Sunum planı (11 ana slayt, ek slaytlar ve kapanış sayfası) ve 300 DPI görseller |
 | [`docs/DATASHEET.md`](docs/DATASHEET.md) · [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) | Veri seti datasheet'i ve model kartı |
+| [`docs/ONERI_HEILMEIER.md`](docs/ONERI_HEILMEIER.md) · [`docs/PLAN_RISK_KVKK.md`](docs/PLAN_RISK_KVKK.md) | Proje önerisi (Heilmeier soruları, sayısal ölçütler ve sonuçları); plan, risk kaydı ve KVKK ön değerlendirmesi |
 | [`results/metrics_summary.json`](results/metrics_summary.json) | Tüm sayıların tek doğruluk kaynağı |
-| [`results/data_manifest.json`](results/data_manifest.json) | Canlı veri soyağacı |
+| [`results/data_manifest.json`](results/data_manifest.json) · [`results/raw_data_sha256.csv`](results/raw_data_sha256.csv) | Canlı veri soyağacı ve ham dosyaların SHA-256 özetleri |
+| [`results/engineering_summary.json`](results/engineering_summary.json) · [`results/bench/`](results/bench) · [`results/machine_spec.json`](results/machine_spec.json) | Mühendislik kanıtlarının özeti, ham ölçümler ve makine künyesi |
+| [`results/experiment_log.jsonl`](results/experiment_log.jsonl) · [`GUNLUK.md`](GUNLUK.md) | Deney günlüğü ve tarihli çalışma günlüğü |
+| [`outputs/open_data/`](outputs/open_data) | Açık türetilmiş veri seti (CSV) ve DCAT metaverisi |
 | `outputs/tables/` · `outputs/figures/` · `outputs/maps/` | CSV tablolar, 300 DPI şekiller, etkileşimli haritalar |
 | `notebooks/` | Çalıştırılmış 3 analiz defteri |
 

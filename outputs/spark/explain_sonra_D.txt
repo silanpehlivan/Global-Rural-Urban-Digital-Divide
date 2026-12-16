@@ -1,0 +1,109 @@
+== Physical Plan ==
+AdaptiveSparkPlan (17)
++- HashAggregate (16)
+   +- Exchange (15)
+      +- HashAggregate (14)
+         +- Project (13)
+            +- BroadcastHashJoin Inner BuildRight (12)
+               :- Filter (2)
+               :  +- Scan parquet  (1)
+               +- BroadcastExchange (11)
+                  +- Project (10)
+                     +- ArrowEvalPython (9)
+                        +- HashAggregate (8)
+                           +- Exchange (7)
+                              +- HashAggregate (6)
+                                 +- Project (5)
+                                    +- Filter (4)
+                                       +- Scan parquet  (3)
+
+
+(1) Scan parquet 
+Output [7]: [quadkey#2033, avg_d_kbps#2034L, avg_lat_ms#2036L, tests#2037L, devices#2038L, net_type#2039, year_quarter#2040]
+Batched: true
+Location: InMemoryFileIndex [file:/C:/Users/HP/Desktop/Global-Rural-Urban-Digital-Divide/data/processed/bench/bronze_100pct.parquet]
+PushedFilters: [IsNotNull(avg_d_kbps), IsNotNull(tests), GreaterThan(avg_d_kbps,0), GreaterThan(tests,0), IsNotNull(quadkey)]
+ReadSchema: struct<quadkey:string,avg_d_kbps:bigint,avg_lat_ms:bigint,tests:bigint,devices:bigint,net_type:string,year_quarter:string>
+
+(2) Filter
+Input [7]: [quadkey#2033, avg_d_kbps#2034L, avg_lat_ms#2036L, tests#2037L, devices#2038L, net_type#2039, year_quarter#2040]
+Condition : ((((isnotnull(avg_d_kbps#2034L) AND isnotnull(tests#2037L)) AND (avg_d_kbps#2034L > 0)) AND (tests#2037L > 0)) AND isnotnull(quadkey#2033))
+
+(3) Scan parquet 
+Output [3]: [quadkey#2044, avg_d_kbps#2045L, tests#2048L]
+Batched: true
+Location: InMemoryFileIndex [file:/C:/Users/HP/Desktop/Global-Rural-Urban-Digital-Divide/data/processed/bench/bronze_100pct.parquet]
+PushedFilters: [IsNotNull(avg_d_kbps), IsNotNull(tests), GreaterThan(avg_d_kbps,0), GreaterThan(tests,0), IsNotNull(quadkey)]
+ReadSchema: struct<quadkey:string,avg_d_kbps:bigint,tests:bigint>
+
+(4) Filter
+Input [3]: [quadkey#2044, avg_d_kbps#2045L, tests#2048L]
+Condition : ((((isnotnull(avg_d_kbps#2045L) AND isnotnull(tests#2048L)) AND (avg_d_kbps#2045L > 0)) AND (tests#2048L > 0)) AND isnotnull(quadkey#2044))
+
+(5) Project
+Output [1]: [quadkey#2044]
+Input [3]: [quadkey#2044, avg_d_kbps#2045L, tests#2048L]
+
+(6) HashAggregate
+Input [1]: [quadkey#2044]
+Keys [1]: [quadkey#2044]
+Functions: []
+Aggregate Attributes: []
+Results [1]: [quadkey#2044]
+
+(7) Exchange
+Input [1]: [quadkey#2044]
+Arguments: hashpartitioning(quadkey#2044, 16), ENSURE_REQUIREMENTS, [plan_id=5563]
+
+(8) HashAggregate
+Input [1]: [quadkey#2044]
+Keys [1]: [quadkey#2044]
+Functions: []
+Aggregate Attributes: []
+Results [2]: [quadkey#2044, quadkey#2044]
+
+(9) ArrowEvalPython
+Input [2]: [quadkey#2044, quadkey#2044]
+Arguments: [to_h3(quadkey#2044)#2042], [pythonUDF0#2074], 200
+
+(10) Project
+Output [2]: [quadkey#2044, pythonUDF0#2074 AS h3_r7#2043]
+Input [3]: [quadkey#2044, quadkey#2044, pythonUDF0#2074]
+
+(11) BroadcastExchange
+Input [2]: [quadkey#2044, h3_r7#2043]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=5568]
+
+(12) BroadcastHashJoin
+Left keys [1]: [quadkey#2033]
+Right keys [1]: [quadkey#2044]
+Join type: Inner
+Join condition: None
+
+(13) Project
+Output [8]: [quadkey#2033, avg_d_kbps#2034L, avg_lat_ms#2036L, tests#2037L, devices#2038L, net_type#2039, year_quarter#2040, h3_r7#2043]
+Input [9]: [quadkey#2033, avg_d_kbps#2034L, avg_lat_ms#2036L, tests#2037L, devices#2038L, net_type#2039, year_quarter#2040, quadkey#2044, h3_r7#2043]
+
+(14) HashAggregate
+Input [8]: [quadkey#2033, avg_d_kbps#2034L, avg_lat_ms#2036L, tests#2037L, devices#2038L, net_type#2039, year_quarter#2040, h3_r7#2043]
+Keys [3]: [h3_r7#2043, year_quarter#2040, net_type#2039]
+Functions [5]: [partial_sum(tests#2037L), partial_sum(devices#2038L), partial_count(quadkey#2033), partial_sum((ln((cast(avg_d_kbps#2034L as double) / 1000.0)) * cast(tests#2037L as double))), partial_sum((avg_lat_ms#2036L * tests#2037L))]
+Aggregate Attributes [5]: [sum#2075L, sum#2076L, count#2077L, sum#2078, sum#2079L]
+Results [8]: [h3_r7#2043, year_quarter#2040, net_type#2039, sum#2080L, sum#2081L, count#2082L, sum#2083, sum#2084L]
+
+(15) Exchange
+Input [8]: [h3_r7#2043, year_quarter#2040, net_type#2039, sum#2080L, sum#2081L, count#2082L, sum#2083, sum#2084L]
+Arguments: hashpartitioning(h3_r7#2043, year_quarter#2040, net_type#2039, 16), ENSURE_REQUIREMENTS, [plan_id=5573]
+
+(16) HashAggregate
+Input [8]: [h3_r7#2043, year_quarter#2040, net_type#2039, sum#2080L, sum#2081L, count#2082L, sum#2083, sum#2084L]
+Keys [3]: [h3_r7#2043, year_quarter#2040, net_type#2039]
+Functions [5]: [sum(tests#2037L), sum(devices#2038L), count(quadkey#2033), sum((ln((cast(avg_d_kbps#2034L as double) / 1000.0)) * cast(tests#2037L as double))), sum((avg_lat_ms#2036L * tests#2037L))]
+Aggregate Attributes [5]: [sum(tests#2037L)#2067L, sum(devices#2038L)#2068L, count(quadkey#2033)#2069L, sum((ln((cast(avg_d_kbps#2034L as double) / 1000.0)) * cast(tests#2037L as double)))#2073, sum((avg_lat_ms#2036L * tests#2037L))#2071L]
+Results [8]: [h3_r7#2043, year_quarter#2040, net_type#2039, sum(tests#2037L)#2067L AS tests#2053L, sum(devices#2038L)#2068L AS devices#2054L, count(quadkey#2033)#2069L AS n_tiles#2055L, EXP((sum((ln((cast(avg_d_kbps#2034L as double) / 1000.0)) * cast(tests#2037L as double)))#2073 / cast(sum(tests#2037L)#2067L as double))) AS speed_mbps#2056, (cast(sum((avg_lat_ms#2036L * tests#2037L))#2071L as double) / cast(sum(tests#2037L)#2067L as double)) AS latency_ms#2057]
+
+(17) AdaptiveSparkPlan
+Output [8]: [h3_r7#2043, year_quarter#2040, net_type#2039, tests#2053L, devices#2054L, n_tiles#2055L, speed_mbps#2056, latency_ms#2057]
+Arguments: isFinalPlan=false
+
+

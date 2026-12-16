@@ -1,0 +1,6 @@
+adim,eklenen,guncellenen,satir_sayisi,icerik_ozeti,sure_sn
+1. İlk yükleme (MERGE),3858348,0,3858348,ed5333023f0c602e,11.92
+2. Aynı nesnelerle yeniden yükleme (MERGE),0,0,3858348,ed5333023f0c602e,0.6
+"3. Düzeltilmiş nesne (100 satır değişti, MERGE)",0,100,3858348,2ec691779476981c,0.19
+4. Özgün değerlere dönüş (MERGE),0,100,3858348,ed5333023f0c602e,0.18
+Karşı örnek: anahtarsız tabloya iki kez INSERT,7716696,0,7716696,daa666047e18c05c,2.8

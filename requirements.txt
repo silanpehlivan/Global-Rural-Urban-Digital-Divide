@@ -1,8 +1,12 @@
+# Doğrudan bağımlılıklar ve alt sürüm sınırları. Sonuçları üreten ortamın sabit sürümleri requirements.lock
+# dosyasındadır; kurulum: pip install -r requirements.lock (make setup da bunu çalıştırır).
+
 # Core data stack
 numpy>=2.0
 pandas>=2.2
 pyarrow>=16.0
 duckdb>=1.0
+deltalake>=1.0                  # Delta Lake bronze and silver tables (delta-rs, as in the course labs)
 pyyaml>=6.0
 requests>=2.31
 
@@ -36,6 +40,9 @@ streamlit>=1.40
 # Live M-Lab NDT via BigQuery (used automatically when GCP credentials exist; otherwise public API fallback)
 google-cloud-bigquery>=3.20
 db-dtypes>=1.2
+
+# Engineering evidence (machine spec of the measurements)
+psutil>=5.9
 
 # Testing
 pytest>=8.0
