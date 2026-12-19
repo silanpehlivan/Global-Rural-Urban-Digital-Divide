@@ -24,66 +24,13 @@
 [![Projeyi keşfet](https://img.shields.io/badge/PROJEYİ_KEŞFET-0891b2?style=for-the-badge)](https://github.com/silanpehlivan/Global-Rural-Urban-Digital-Divide/tree/main)
 [![Kurulum](https://img.shields.io/badge/KURULUM_&_TEKNİK_NOTLAR-334155?style=for-the-badge)](PROJECT_GUIDE.md)
 
+[![Kurulum ve tek komut](https://img.shields.io/badge/KURULUM_&_TEK_KOMUT-2563eb?style=for-the-badge)](PROJECT_GUIDE.md#kurulum-ve-çalıştırma)
+[![Veri kaynakları ve lisans matrisi](https://img.shields.io/badge/VERİ_KAYNAKLARI_&_LİSANS_MATRİSİ-1baf7a?style=for-the-badge)](PROJECT_GUIDE.md#veri-kaynakları-ve-lisanslar)
+
+[![Kanıt dosyaları](https://img.shields.io/badge/KANIT_DOSYALARI-7c3aed?style=for-the-badge)](PROJECT_GUIDE.md#çıktılar-ve-teslimatlar)
+[![Yapay zekâ kullanım beyanı](https://img.shields.io/badge/YAPAY_ZEKÂ_KULLANIM_BEYANI-db2777?style=for-the-badge)](PROJECT_GUIDE.md#yz-kullanım-beyanı)
+
 </div>
-
-<details>
-<summary><b>Kurulum ve tek komut</b></summary>
-
-Gereksinimler: Python 3.13 (sonuçlar bu sürümle üretildi), PySpark için Java 17 ve yaklaşık 3 GB disk. Ortam `requirements.lock` dosyasında sürümleriyle sabitlenmiştir.
-
-```powershell
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.lock
-make all
-```
-
-`make all` sırasıyla testleri, canlı veri hattını, mühendislik kanıtlarını, defterleri ve teslimatları çalıştırır; `make` bulunmayan Windows'ta [`Makefile`](Makefile) içindeki komutlar aynı sırayla çalıştırılır. Ham veri pakette yoktur: hat ilk adımlarında indirir (`src/etl/`, anahtarsız S3 ve HTTPS), indirilen dosyaların SHA-256 özetleri [`results/raw_data_sha256.csv`](results/raw_data_sha256.csv) dosyasındadır ve `make verify-data` diskteki dosyaları bu listeyle karşılaştırır. Önbellekteki veriyle yalnız mühendislik kanıtlarını üretmek için `python -m src.engineering`, panoyu açmak için `make dashboard` (`http://localhost:8501`, çevrim dışı) yeterlidir.
-
-</details>
-
-<details>
-<summary><b>Veri kaynakları ve lisans matrisi</b></summary>
-
-| Kaynak | Erişim | Lisans | Ticari kullanım | Aynı lisans şartı | Projeyle uyum |
-|---|---|---|---|---|---|
-| Ookla Open Data | Anonim S3, `s3://ookla-open-data` | CC BY-NC-SA 4.0 | Hayır | Evet | Belirleyici lisans |
-| M-Lab NDT | Statistics API (anahtarsız) | CC0 1.0 (atıf istenir) | Evet | Hayır | Uyumlu |
-| WorldPop | `data.worldpop.org` | CC BY 4.0 | Evet | Hayır | Uyumlu |
-| GHSL (JRC) | `jeodpp.jrc.ec.europa.eu` | CC BY 4.0 | Evet | Hayır | Uyumlu |
-| Natural Earth | `naturalearthdata.com` | Kamu malı | Evet | Hayır | Uyumlu |
-| AWS Terrain Tiles | Anonim S3, `s3://elevation-tiles-prod` | Çok kaynaklı, atıflı | Evet | Hayır | Uyumlu |
-| BTK il bülteni | `btk.gov.tr` (Excel) | Resmî kamu verisi | Kaynak gösterilerek | Hayır | Uyumlu |
-| GADM 4.1 | `gadm.org` | Akademik, ticari olmayan | Hayır | Hayır | Uyumlu (NC) |
-
-En kısıtlayıcı koşul Ookla'nınkidir; bu yüzden türetilmiş bütün çıktılar CC BY-NC-SA 4.0 ile yayımlanır. Kaynakların tam künyesi ve erişim tarihleri raporun 3.1 bölümünde ve [`results/data_manifest.json`](results/data_manifest.json) soyağacındadır.
-
-</details>
-
-<details>
-<summary><b>Kanıt dosyaları</b></summary>
-
-| Ne | Nerede |
-|---|---|
-| Testler | [`tests/`](tests) (`make test`) |
-| Ölçüm betikleri, ham ölçümler, makine künyesi | [`src/engineering/`](src/engineering), [`results/bench/`](results/bench), [`results/machine_spec.json`](results/machine_spec.json) |
-| Delta Lake bronz ve gümüş tabloları | [`src/engineering/delta_lake.py`](src/engineering/delta_lake.py), [`outputs/tables/delta_lakehouse.csv`](outputs/tables/delta_lakehouse.csv), [`outputs/tables/delta_history.csv`](outputs/tables/delta_history.csv) |
-| Deney günlüğü | [`results/experiment_log.jsonl`](results/experiment_log.jsonl), [`docs/DENEY_GUNLUGU.md`](docs/DENEY_GUNLUGU.md) |
-| Öneri, plan, risk ve KVKK ön değerlendirmesi | [`docs/ONERI_HEILMEIER.md`](docs/ONERI_HEILMEIER.md), [`docs/PLAN_RISK_KVKK.md`](docs/PLAN_RISK_KVKK.md) |
-| Çalışma günlüğü | [`GUNLUK.md`](GUNLUK.md) |
-| Model kartı ve veri künyesi | [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md), [`docs/DATASHEET.md`](docs/DATASHEET.md) |
-| Eğitilmiş DL modeli | `outputs/models/cnn_blindspot.pt` ve `cnn_scaler.npz` (teslim paketinde bulunur; depoda yoktur, `make all` yeniden üretir) |
-| Açık türetilmiş veri ve metaveri | [`outputs/open_data/`](outputs/open_data) (CSV ve DCAT `metadata.jsonld`) |
-| Gösterge paneli | [`app/dashboard.py`](app/dashboard.py) |
-| Rapor (hocanın şablonunda) | [`deliverables/BMU1417_23080410017_92_Rapor.docx`](deliverables/BMU1417_23080410017_92_Rapor.docx), Markdown sürümü [`deliverables/Akademik_Proje_Raporu.md`](deliverables/Akademik_Proje_Raporu.md) |
-
-</details>
-
-<details>
-<summary><b>Yapay zekâ kullanım beyanı</b></summary>
-
-Kod yazımı, hata ayıklama ve rapor düzenleme süreçlerinde Claude Code ve ChatGPT'den yararlandım. Sonuçları kodları çalıştırarak ve analiz çıktılarıyla karşılaştırarak kontrol ettim. Çalışmanın akademik sorumluluğu tarafıma aittir. Araç, kullanım yeri ve doğrulama yöntemine göre döküm raporun Ek B bölümündedir.
-
-</details>
 
 ---
 
